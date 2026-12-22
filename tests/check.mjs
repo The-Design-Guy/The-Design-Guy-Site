@@ -25,7 +25,8 @@ for (; end < html.length; end++) {
 }
 const data = JSON.parse(html.slice(start, end + 1));
 const projects = JSON.parse(data['dg-projects']);
-const pages = JSON.parse(data['dg-pages']).map((page) => page.id);
+const pageData = JSON.parse(data['dg-pages']);
+const pages = pageData.map((page) => page.id);
 
 const checkLink = (href, where) => {
   if (href.startsWith('#project/')) check(pages.includes(href.slice(9)), `${where}: no project page for ${href}`);
@@ -42,7 +43,12 @@ for (const group of JSON.parse(data['dg-footer'])) {
     checkLink(item.href, 'Footer');
   }
 }
-for (const [path] of html.matchAll(/\.\/(?:images|icons)\/[\w.-]+/g)) check(existsSync(root + path.slice(2)), `Missing file ${path}`);
+for (const page of pageData) {
+  const next = page.sections.find((section) => section.id === 'p-next');
+  if (next) check(next.href && next.href !== `#project/${page.id}`, `${page.name}: next project has no link`);
+  if (next?.href) checkLink(next.href, `${page.name}: next project`);
+}
+for (const [path] of html.matchAll(/\.\/(?:images|icons)\/(?:[\w-]+\/)*[\w.-]+\.\w+/g)) check(existsSync(root + path.slice(2)), `Missing file ${path}`);
 
 if (problems.length) {
   console.error(problems.join('\n'));

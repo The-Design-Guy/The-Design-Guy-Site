@@ -519,6 +519,15 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-clsl]{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;container-type:size}
 [data-clsl] > div{position:relative;width:min(100cqw,100cqh);aspect-ratio:1;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 80%,transparent 100%);mask-composite:intersect}
 [data-clsl] img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease}
+[data-partkey="1"] :is([data-syol] > li,[data-imcard]){pointer-events:none}
+[data-parthint]{position:fixed;left:50%;bottom:12px;translate:-50% 8px;z-index:60;display:flex;flex-direction:column;align-items:center;padding:4px 12px;border:none;background:transparent;opacity:0;pointer-events:none;transition:opacity .4s ease,translate .4s ease}
+[data-parthint][data-on="1"]{opacity:1;pointer-events:auto;translate:-50% 0}
+[data-parthint] img{width:28px;height:28px;filter:invert(1);opacity:.75}
+[data-parthint] i{width:9px;height:9px;margin-top:-3px;background:url(./icons/down-chevron.svg) center/contain no-repeat;filter:invert(1);animation:chev 600ms linear infinite}
+[data-parthint] i:nth-of-type(2){animation-delay:200ms}
+[data-parthint] i:nth-of-type(3){animation-delay:400ms}
+[data-parthint]:not([data-dev="Desktop"]) img{display:none}
+[data-parthint][data-dev="Mobile"]{bottom:64px}
 [data-svstrip] [data-title]{font-size:var(--svcardfs,clamp(16px,1.25vw,21px)) !important}
 </style>
 </helmet>
@@ -3014,7 +3023,7 @@ class Component extends DCLogic {
       ['P2 Overview', 'P3 Problem', 'P4 System', 'P7 Impact', 'P8 Client'].forEach((lb) => {
         const sec = root.querySelector('[data-screen-label="' + lb + '"]'); if (!sec) return;
         const r = sec.getBoundingClientRect(); const on = r.top < vh * 0.55 && r.bottom > vh * 0.45;
-        if (on && !iv[lb]) {
+        if (on && !iv[lb] && this._partHold !== lb) {
           if (lb === 'P2 Overview') { this.setState({ ovActive: 0 }); this.ovRestart && this.ovRestart(); }
           if (lb === 'P4 System') { this._syRotT = Date.now(); this.setState({ pjSyImg: 0 }); }
           if (lb === 'P7 Impact') this.setState({ pjImAuto: 0 });
@@ -3087,6 +3096,7 @@ class Component extends DCLogic {
     this._onInfoKey = (e) => { if (e.key === 'Escape') this.closeInfoPanels(); };
     window.addEventListener('keydown', this._onInfoKey);
     this._onWheel = (e) => {
+      const tail = this._wheelTail(e);
       if (this.state.introStage === 'wave' && !this.isProjectView) { e.preventDefault(); if (e.deltaY > 4) { if (this.state.introHintOn) this.introToWork(); else this.introGo(); } return; }
       if (this.state.tsOpen || this.state.pjIm != null) { e.preventDefault(); return; }
       if (this.device !== 'Desktop' && !(e.target && e.target.closest && e.target.closest('aside:not([data-snapsheet])'))) {
@@ -3094,7 +3104,7 @@ class Component extends DCLogic {
         if (Math.abs(e.deltaY) < 6) return;
         e.preventDefault();
         const now = Date.now();
-        if (this._snapAt && now - this._snapAt < 1000) return;
+        if (tail || (this._snapAt && now - this._snapAt < 1000)) return;
         this._snapAt = now;
         this.snapStep(e.deltaY > 0 ? 1 : -1);
         return;
@@ -3144,7 +3154,7 @@ class Component extends DCLogic {
         const next = hero.nextElementSibling;
         e.preventDefault();
         const now2 = Date.now();
-        if (this._snapAt && now2 - this._snapAt < 1000) return;
+        if (tail || (this._snapAt && now2 - this._snapAt < 1000)) return;
         // in the manifesto section, the first couple of wheel nudges only drift the copy
         this._snapAt = now2;
         this.snapStep(e.deltaY > 0 ? 1 : -1);
@@ -3165,6 +3175,33 @@ class Component extends DCLogic {
       }
     };
     window.addEventListener('wheel', this._onWheel, { passive: false });
+    // the keyboard follows the same rule as the wheel
+    this._onStepKey = (e) => {
+      const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
+      if (!dir || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target;
+      if (t && t.closest && (t.isContentEditable || t.closest('input,textarea,select,video,audio,aside,[role="dialog"],[role="slider"]') || (e.key === ' ' && t.closest('button,a,[role="button"],summary')))) return;
+      if (this.state.introStage === 'wave' && !this.isProjectView) return;
+      if (this.state.menu || this.state.tsOpen || this.state.pjIm != null || this.state.pjSyFull || this.state.pjBaFull || this.state.adminOpen || this.state.miniGame) return;
+      e.preventDefault(); this._wlAt = 0;
+      this._onWheel({ deltaY: dir * 120, target: document.body, preventDefault() {} });
+    };
+    window.addEventListener('keydown', this._onStepKey);
+    // after a step, hover effects wait until the mouse really moves
+    this._onPartMove = (e) => {
+      const root = this.rootRef.current; if (!root || root.getAttribute('data-partkey') !== '1') { this._pmX = null; return; }
+      if (this._pmX == null) { this._pmX = e.clientX; this._pmY = e.clientY; return; }
+      if (Math.abs(e.clientX - this._pmX) + Math.abs(e.clientY - this._pmY) > 6) { this._pmX = null; root.setAttribute('data-partkey', '0'); }
+    };
+    window.addEventListener('pointermove', this._onPartMove, { passive: true });
+    window.addEventListener('pointerdown', () => { const root = this.rootRef.current; if (root) root.setAttribute('data-partkey', '0'); }, { passive: true, capture: true });
+    {
+      const h = document.createElement('button'); h.type = 'button'; h.setAttribute('data-parthint', '1'); h.setAttribute('aria-label', 'Scroll to the next section');
+      h.innerHTML = '<img src="./icons/mouse.svg" alt="">' + '<i></i>'.repeat(3);
+      h.onclick = () => { const i = this.currentSection(); this.glideTo(i + 1); };
+      document.body.appendChild(h); this._partHint = h;
+      this._partT = setInterval(() => this._partTick(), 200);
+    }
     this._onTsKey = (e) => {
       if (!this.state.tsOpen) {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -3221,6 +3258,16 @@ class Component extends DCLogic {
       if (Math.abs(dy) < 45 || dx > Math.abs(dy)) return;
       this.snapStep(dy > 0 ? 1 : -1);
     };
+    // while a section still has parts to go through, a vertical swipe turns the part and the page stays put
+    this._onTouchMove = (e) => {
+      const t = e.touches && e.touches[0];
+      if (!t || e.touches.length > 1 || this._tY == null || this._tInModal || this.state.menu || this.state.pjIm != null || !e.cancelable) return;
+      const dy = this._tY - t.clientY;
+      if (Math.abs(dy) <= Math.abs(this._tX - t.clientX)) return;
+      const els = this.sectionEls, el = els[this.currentSection()];
+      if (el && el.contains(e.target) && Math.abs(el.getBoundingClientRect().top - this.headOffset()) < 4 && this.partSpec(el)) e.preventDefault();
+    };
+    window.addEventListener('touchmove', this._onTouchMove, { passive: false });
     window.addEventListener('touchstart', this._onTouchStart, { passive: true });
     // tap anywhere outside an open card sheet closes it
     this._sheetOutside = (e) => {
@@ -3771,7 +3818,7 @@ class Component extends DCLogic {
     };
     this._baCopyFit = () => { const root = this.rootRef.current; if (!root) return; const sec = root.querySelector('[data-screen-label="P5 Before After"]'); const c = sec && sec.querySelector('[data-bacopy]'); const h = sec && sec.querySelector('h2'); if (!c || !h) return; if (this.device !== 'Desktop') { root.style.removeProperty('--baCopyMt'); return; } const grid = c.parentElement.getBoundingClientRect(); const pad = parseFloat(getComputedStyle(c.parentElement).paddingTop) || 0; const sc = (sec.getBoundingClientRect().width / sec.offsetWidth) || 1; const want = Math.round((h.getBoundingClientRect().bottom - grid.top) / sc - pad + 20); const cur = parseFloat(root.style.getPropertyValue('--baCopyMt')) || 0; if (Math.abs(cur - want) > 0.5) root.style.setProperty('--baCopyMt', want + 'px'); };
     this._clSlT = setInterval(() => { if (this.isProjectView && !document.hidden && this._clSlN > 1 && this._secIn('P8 Client')) this.setState({ pjClSl: ((this.state.pjClSl || 0) + 1) % this._clSlN }); }, 4000);
-    this._imRot = setInterval(() => { if (!this.isProjectView || document.hidden || !this._imN || !this._secIn(this._imLabel) || this.state.pjImH != null || this.state.pjIm != null) return; this.setState({ pjImAuto: ((this.state.pjImAuto || 0) + 1) % this._imN }); }, 5000);
+    this._imRot = setInterval(() => { if (Date.now() - (this._imT || 0) < 6000) return; if (!this.isProjectView || document.hidden || !this._imN || !this._secIn(this._imLabel) || this.state.pjImH != null || this.state.pjIm != null) return; this.setState({ pjImAuto: ((this.state.pjImAuto || 0) + 1) % this._imN }); }, 5000);
     this._ctCols = () => {
       const root = this.rootRef.current; const sec = root && root.querySelector('#talk'); if (!sec) return;
       const colEl = sec.querySelector('[data-talkcol]');
@@ -4086,6 +4133,7 @@ class Component extends DCLogic {
     clearTimeout(this._hintT);
     clearInterval(this._riseFallback);
     clearInterval(this._micT);
+    window.removeEventListener('keydown', this._onStepKey); window.removeEventListener('pointermove', this._onPartMove); clearInterval(this._partT); clearInterval(this._clSlT); if (this._partHint) this._partHint.remove();
     clearInterval(this._ovT);
     window.removeEventListener('keydown', this._onUndoKey, true);
     if (this._micPlace) { window.removeEventListener('scroll', this._micPlace, true); window.removeEventListener('resize', this._micPlace); }
@@ -4113,6 +4161,7 @@ class Component extends DCLogic {
     if (this._onTsKey) window.removeEventListener('keydown', this._onTsKey);
     if (this._onTouchStart) window.removeEventListener('touchstart', this._onTouchStart);
     if (this._sheetOutside) document.removeEventListener('pointerdown', this._sheetOutside, true);
+    if (this._onTouchMove) window.removeEventListener('touchmove', this._onTouchMove);
     if (this._onTouchEnd) window.removeEventListener('touchend', this._onTouchEnd);
   }
 
@@ -6249,6 +6298,7 @@ class Component extends DCLogic {
             sc2DBd: on3 ? 'rgba(255,255,255,.18)' : 'var(--accent)', sc3DBd: on3 ? 'var(--accent)' : 'rgba(255,255,255,.18)',
             sc2DHint: 'none', sc3DHint: 'none', sc3DBlink: !on3 && !this.state.scTried ? 'scBlink 1.1s ease-in-out infinite' : 'none'
           }; })(),
+          part: { n, cur: scOn ? scI : act, first: scOn ? 0 : -1, go: (k) => { if (k < 0) this.setState({ pjSy: null, pjSyImg: 0 }); else go(k); } },
           scPrev: () => { if (scI > 0) go(scI - 1); }, scNext: () => { if (scI < n - 1) go(scI + 1); },
           scPrevDis: scI <= 0, scNextDis: scI >= n - 1, scPrevDisOp: scI <= 0 ? '.25' : '1', scNextDisOp: scI >= n - 1 ? '.25' : '1', scPrevDisCur: scI <= 0 ? 'default' : 'pointer', scNextDisCur: scI >= n - 1 ? 'default' : 'pointer',
           scOnAttr: scItem ? '1' : '0', scWomanOp: this.state.scWoman ? '1' : '0', scManOp: this.state.scWoman ? '0' : '1',
@@ -6946,8 +6996,7 @@ class Component extends DCLogic {
     });
   }
   ovNext(fromTimer) {
-    const n = ((this.page || {}).sections || []).find((x) => x.id === 'p-overview');
-    const count = Math.max(1, ((n && n.paras) || []).filter((t) => String(t).trim()).length);
+    const count = this.ovCount;
     this.setState((st) => ({ ovActive: ((st.ovActive || 0) + 1) % count }));
     if (!fromTimer) this.ovRestart();
   }
@@ -7359,7 +7408,68 @@ class Component extends DCLogic {
   snapStep(dir) {
     this.closeInfoPanels();
     if (this._gliding) return;
-    this.glideTo(this.currentSection() + dir);
+    const els = this.sectionEls, i = this.currentSection();
+    if (this.partStep(els[i], dir)) return;
+    const next = els[i + dir];
+    if (next) {
+      // scrolling down enters a section at its first part, scrolling up at its last
+      const sp = this.partSpec(next); this._partSec = next; this._partSeen = new Set();
+      if (sp) { const k = dir > 0 ? sp.first : sp.n - 1; this._partHold = dir < 0 ? next.getAttribute('data-screen-label') : ''; sp.go(k); }
+    }
+    this.glideTo(i + dir);
+  }
+  // sections made of several parts: { n: how many, cur: the one on screen, first: the opening state, go(k) }
+  partSpec(el) {
+    if (!el) return null;
+    const lb = el.getAttribute('data-screen-label') || el.id, D = this.isProjectView ? this.pjData : null, shown = (q) => { const x = el.querySelector(q); return !!(x && x.offsetWidth); };
+    let sp = null;
+    if (lb === 'services' || el.id === 'services') sp = { n: (this.svTabs || []).length, cur: this.state.tab || 0, go: (k) => this.svTabGo(k) };
+    else if (!D) return null;
+    else if (lb === 'P2 Overview') { const n = this.ovCount; sp = { n, cur: (this.state.ovActive || 0) % n, go: (k) => { this.setState({ ovActive: k }); this.ovRestart(); } }; }
+    else if (lb === 'P3 Problem') sp = shown('button[aria-label="Next card"]') ? { n: D.pr.cardTabs.length, cur: Math.min(this.state.prCard || 0, D.pr.cardTabs.length - 1), go: (k) => this.setState({ prCard: k }) } : null;
+    else if (lb === 'P4 System') sp = shown('[data-symob]') ? { n: D.sy.mobTabs.length, cur: this.state.syMob || 0, go: (k) => D.sy.mobTabs[k].go() } : D.sy.part;
+    else if (lb === 'P5 Before After') sp = { n: D.ba.dots.length, cur: Math.min(this.state.pjBa || 0, Math.max(0, D.ba.dots.length - 1)), go: (k) => this.setState({ pjBa: k, pjBaPos: 90 }) };
+    else if (lb === 'P7 Impact') sp = D.im.phone.has ? { n: D.im.cards.length, cur: this.state.pjImH ?? (this.state.pjImAuto || 0), go: (k) => { this._imT = Date.now(); this.setState({ pjImH: null, pjImAuto: k }); } } : null;
+    else if (this.device === 'Mobile' && el.querySelector('[data-nutabs]')) sp = { n: D.nu.groups.length, cur: this.state.nuTab || 0, go: (k) => this.setState({ nuTab: k }) };
+    if (!sp || sp.n < 2) return null;
+    if (sp.first == null) sp.first = 0;
+    return sp;
+  }
+  // true when the gesture was used up by moving to another part of the same section
+  partStep(el, dir) {
+    const sp = this.partSpec(el); if (!sp) return false;
+    if (this._partSec !== el) { this._partSec = el; this._partSeen = new Set(); }
+    this._partSeen.add(sp.cur);
+    // parts that also rotate by themselves: once all of them were on screen, scrolling down moves on
+    const k = sp.cur + dir;
+    if (k < 0 || k >= sp.n || (dir > 0 && this._partSeen.size >= sp.n)) return false;
+    const root = this.rootRef.current; if (root) root.setAttribute('data-partkey', '1');
+    this._partSeen.add(k); sp.go(k);
+    if (this._snapAt) this._snapAt -= 300;
+    return true;
+  }
+  // wheel events that only carry the momentum of a gesture that already moved something
+  _wheelTail(e) {
+    const now = Date.now(), a = Math.abs(e.deltaY), gap = now - (this._wlAt || 0), last = this._wlA || 0;
+    this._wlAt = now; this._wlA = a;
+    return gap < 140 && (a < 40 || a < last);
+  }
+  svTabGo(i) { this.setState({ tab: i, mediaIdx: 0, svTabHint: false, svActive: false, svHover: false, svPaused: false, svMore: false, stActive: false, stMenu: false, stDotRings: false }); }
+  get ovCount() { const n = ((this.page || {}).sections || []).find((x) => x.id === 'p-overview'); return Math.max(1, ((n && n.paras) || []).filter((t) => String(t).trim()).length); }
+  // the mouse hint shows once the last part is on screen
+  _partTick() {
+    const root = this.rootRef.current; if (!root) return;
+    const h = this._partHint; if (!h) return;
+    let on = false;
+    if (!this._gliding && !this.state.menu && !this.state.adminOpen && this.state.pjIm == null) {
+      const els = this.sectionEls, i = this.currentSection(), el = els[i];
+      if (el && Math.abs(el.getBoundingClientRect().top - this.headOffset()) < 60) {
+        const sp = this.partSpec(el);
+        if (this._partSec !== el) { this._partSec = el; this._partSeen = new Set(); this._partHold = ''; }
+        if (sp) { this._partSeen.add(sp.cur); on = i < els.length - 1 && (sp.cur >= sp.n - 1 || this._partSeen.size >= sp.n); }
+      }
+    }
+    h.setAttribute('data-on', on ? '1' : '0'); h.setAttribute('data-dev', this.device); h.tabIndex = on ? 0 : -1;
   }
 
   closeMenuAnimated() {
@@ -8990,7 +9100,7 @@ class Component extends DCLogic {
           clearTimeout(this._tabTipT);
           this._tabTipT = setTimeout(() => this.setState({ svTabTip: false }), 3000);
         },
-        select: () => this.setState({ tab: i, mediaIdx: 0, svTabHint: false, svActive: false, svHover: false, svPaused: false, svMore: false, stActive: false, stMenu: false, stDotRings: false })
+        select: () => this.svTabGo(i)
       }))
     };
   }

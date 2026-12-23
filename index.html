@@ -1118,7 +1118,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
             <button onClick="{{ sd.go }}" aria-label="Show example" style="width:{{ sd.w }};height:7px;border-radius:99px;border:none;padding:0;cursor:pointer;background:{{ sd.bg }};transition:width .3s,background .3s"></button>
           </sc-for>
         </div>
-        <div data-svbox="1" onMouseEnter="{{ svHoverIn }}" onMouseLeave="{{ svHoverOut }}" style="display:var(--svboxdisp,block);position:relative;width:var(--svboxw,100%);height:var(--svboxh,auto);max-width:100%;max-height:var(--svboxmaxh,100%);flex-shrink:0;aspect-ratio:1 / 1;flex:0 0 auto;border-radius:10px">
+        <div data-svbox="1" onMouseEnter="{{ svHoverIn }}" onMouseLeave="{{ svHoverOut }}" style="display:var(--svboxdisp,block);visibility:{{ tab.boxVis }};position:relative;width:var(--svboxw,100%);height:var(--svboxh,auto);max-width:100%;max-height:var(--svboxmaxh,100%);flex-shrink:0;aspect-ratio:1 / 1;flex:0 0 auto;border-radius:10px">
           <div style="position:absolute;inset:0;background:#161616;border:1px solid var(--line);border-radius:10px;overflow:hidden">
             <div style="position:absolute;inset:0;display:{{ tab.card.frontStripe }};align-items:center;justify-content:center;background-image:repeating-linear-gradient(115deg,#161616 0 14px,#1c1c1c 14px 28px)"><span style="font-family:JetBrains Mono;font-size:var(--font-meta,11px);letter-spacing:.14em;color:rgba(255,255,255,.4)">{{ tab.card.emptyLabel }}</span></div>
             <sc-if value="{{ tab.card.hasVideo }}" hint-placeholder-val="{{ false }}">
@@ -4874,6 +4874,8 @@ class Component extends DCLogic {
   wiredSections = ['manifesto', 'services', 'proof', 'testimonials', 'cta'];
 
   get svSection() { return (this.page.sections || []).find((x) => x.id === 'services') || {}; }
+  // empty slots waiting for examples: only for the owner (edit panel open, or ?placeholders=1 in the address)
+  get showPlaceholders() { return !!this.state.adminOpen || /[?&]placeholders=1(&|$)/.test(location.search); }
   get svTabs() {
     const t = this.svSection.tabs;
     if (Array.isArray(t) && t.length) return t;
@@ -9048,7 +9050,8 @@ class Component extends DCLogic {
           })),
           chips: cur.chips || [],
           dotsDisplay: media.length > 1 ? 'flex' : 'none',
-          strip: (this.device === 'Tablet' && media.length === 1 ? media.concat([{ ph: true, name: '', video: '' }, { ph: true, name: '', video: '' }]) : media).map((m, k) => {
+          boxVis: item || this.showPlaceholders ? 'visible' : 'hidden',
+          strip: (this.showPlaceholders && this.device === 'Tablet' && media.length === 1 ? media.concat([{ ph: true, name: '', video: '' }, { ph: true, name: '', video: '' }]) : media).map((m, k) => {
             if (m.ph) return { ph: true, phDisp: 'flex', video: '', loop: false, ended: () => {}, tap: () => {}, filter: 'none', ringsDisp: 'none', sheetDisp: 'none', openInfo: (e) => { if (e) e.stopPropagation(); }, titleBefore: '', titleAccent: '', titleAfter: '' };
             const on = !!this.state.stActive && k === mi;
             return {
@@ -9087,8 +9090,8 @@ class Component extends DCLogic {
               }
             };
           }),
-          stripDotsVis: media.length > 1 || this.device === 'Tablet' ? 'visible' : 'hidden',
-          stripDots: (this.device === 'Tablet' && media.length === 1 ? [0, 1, 2] : media).map((_, k) => ({ w: k === mi ? '22px' : '7px', bg: k === mi ? 'var(--accent)' : 'rgba(255,255,255,.35)', go: () => { const el = this.rootRef.current && this.rootRef.current.querySelector('[data-svstrip]'); const c = el && el.children[k]; if (c) el.scrollTo({ left: c.offsetLeft - el.firstElementChild.offsetLeft, behavior: 'smooth' }); } })),
+          stripDotsVis: media.length > 1 || (this.showPlaceholders && this.device === 'Tablet') ? 'visible' : 'hidden',
+          stripDots: (this.showPlaceholders && this.device === 'Tablet' && media.length === 1 ? [0, 1, 2] : media).map((_, k) => ({ w: k === mi ? '22px' : '7px', bg: k === mi ? 'var(--accent)' : 'rgba(255,255,255,.35)', go: () => { const el = this.rootRef.current && this.rootRef.current.querySelector('[data-svstrip]'); const c = el && el.children[k]; if (c) el.scrollTo({ left: c.offsetLeft - el.firstElementChild.offsetLeft, behavior: 'smooth' }); } })),
           card: item ? {
             ...this.splitTitle(item.name, item.accent),
             kind: item.kind,

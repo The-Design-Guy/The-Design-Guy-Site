@@ -262,7 +262,7 @@ header button[aria-label="Open site admin"]{opacity:1 !important}
 @keyframes cartoonPop{0%{opacity:0;transform:scale(.4) rotate(-8deg)}55%{opacity:1;transform:scale(1.12) rotate(3deg)}75%{transform:scale(.96) rotate(-2deg)}100%{opacity:1;transform:scale(1) rotate(-3deg)}}
 @keyframes cartoonWob{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.03) rotate(-1deg)}}
 [data-cartoon] [data-cbub]{display:none}
-[data-cartoon="0"] [data-cbub="0"],[data-cartoon="1"] [data-cbub="1"],[data-cartoon="2"] [data-cbub="2"],[data-cartoon="3"] [data-cbub="3"],[data-cartoon="4"] [data-cbub="4"],[data-cartoon="5"] [data-cbub="5"]{display:flex;animation:cartoonPop .45s cubic-bezier(.2,.9,.3,1.3) both,cartoonWob 1.2s ease-in-out .45s infinite}
+[data-cartoon="0"] [data-cbub="0"],[data-cartoon="1"] [data-cbub="1"],[data-cartoon="2"] [data-cbub="2"],[data-cartoon="3"] [data-cbub="3"],[data-cartoon="4"] [data-cbub="4"],[data-cartoon="5"] [data-cbub="5"],[data-cartoon="more"] [data-cbub="more"]{display:flex;animation:cartoonPop .45s cubic-bezier(.2,.9,.3,1.3) both,cartoonWob 1.2s ease-in-out .45s infinite}
 @keyframes crtFade{from{opacity:0}to{opacity:1}}
 @keyframes rHandBob{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(0,-6px) rotate(-2deg)}}
 [data-rescue="card"] [data-rcard]{display:flex !important;animation:crtOn .52s cubic-bezier(.2,.7,.2,1) both}
@@ -691,8 +691,12 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
       <div data-cbub="2" style="position:absolute;left:0;bottom:0;width:max-content;max-width:var(--cbubw,min(320px,38vw));align-items:center;justify-content:center;padding:10px 18px 12px;background:#fff;border:3px solid #000;border-radius:26px;box-shadow:4px 4px 0 #000;transform-origin:0% 100%;box-sizing:border-box"><span style="font-family:Karantina;font-weight:700;font-size:clamp(24px,2.8vw,40px);line-height:.92;letter-spacing:1px;color:#000;text-wrap:balance">LUCKY I HAVE INSURANCE.</span><span style="position:absolute;left:18px;bottom:-16px;width:0;height:0;border-left:10px solid transparent;border-right:14px solid transparent;border-top:18px solid #000"></span><span style="position:absolute;left:21px;bottom:-10px;width:0;height:0;border-left:7px solid transparent;border-right:10px solid transparent;border-top:13px solid #fff"></span></div>
       <div data-cbub="3" style="position:absolute;left:0;bottom:0;width:max-content;max-width:var(--cbubw,min(320px,38vw));align-items:center;justify-content:center;padding:10px 18px 12px;background:#fff;border:3px solid #000;border-radius:26px;box-shadow:4px 4px 0 #000;transform-origin:0% 100%;box-sizing:border-box"><span style="font-family:Karantina;font-weight:700;font-size:clamp(24px,2.8vw,40px);line-height:.92;letter-spacing:1px;color:#000;text-wrap:balance">WOW, I CAN'T BELIEVE I'M QUOTING THIS, BUT...</span><span style="position:absolute;left:18px;bottom:-16px;width:0;height:0;border-left:10px solid transparent;border-right:14px solid transparent;border-top:18px solid #000"></span><span style="position:absolute;left:21px;bottom:-10px;width:0;height:0;border-left:7px solid transparent;border-right:10px solid transparent;border-top:13px solid #fff"></span></div>
       <div data-cbub="4" style="position:absolute;left:0;bottom:0;width:max-content;max-width:var(--cbubw,min(320px,38vw));align-items:center;justify-content:center;padding:10px 18px 12px;background:#fff;border:3px solid #000;border-radius:26px;box-shadow:4px 4px 0 #000;transform-origin:0% 100%;box-sizing:border-box"><span style="font-family:Karantina;font-weight:700;font-size:clamp(24px,2.8vw,40px);line-height:.92;letter-spacing:1px;color:#000;text-wrap:balance">“I'VE FALLEN AND I CAN'T GET UP<span style="font-size:1.1em;line-height:0">!</span>”</span><span style="position:absolute;left:18px;bottom:-16px;width:0;height:0;border-left:10px solid transparent;border-right:14px solid transparent;border-top:18px solid #000"></span><span style="position:absolute;left:21px;bottom:-10px;width:0;height:0;border-left:7px solid transparent;border-right:10px solid transparent;border-top:13px solid #fff"></span></div>
-      
-      <div data-cbub="5" style="position:absolute;left:var(--cb5l,60px);bottom:-10px;width:max-content;max-width:var(--cbubw5,min(224px,27vw));align-items:center;justify-content:center;padding:7px 13px 8px;background:#fff;border:2px solid #000;border-radius:18px;box-shadow:3px 3px 0 #000;transform-origin:0% 50%;box-sizing:border-box"><span style="font-family:Karantina;font-weight:700;font-size:clamp(17px,1.96vw,28px);line-height:.92;letter-spacing:1px;color:#000;text-wrap:balance">IT'S NOT ABOUT ME, IT'S ABOUT YOU.<br />SO... SCROLL DOWN ALREADY.</span><span style="position:absolute;left:-13px;top:50%;margin-top:-8px;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:13px solid #000"></span><span style="position:absolute;left:-8px;top:50%;margin-top:-6px;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-right:9px solid #fff"></span></div>
+      <sc-for list="{{ cartoonMore }}" as="cm" hint-placeholder-count="0">
+        <div key="{{ cm.id }}" data-cbub="more" style="position:absolute;left:0;bottom:0;width:max-content;max-width:var(--cbubw,min(320px,38vw));align-items:center;justify-content:center;padding:10px 18px 12px;background:#fff;border:3px solid #000;border-radius:26px;box-shadow:4px 4px 0 #000;transform-origin:0% 100%;box-sizing:border-box"><span style="font-family:Karantina;font-weight:700;font-size:clamp(24px,2.8vw,40px);line-height:.92;letter-spacing:1px;color:#000;text-wrap:balance">{{ cm.t }}</span><span style="position:absolute;left:18px;bottom:-16px;width:0;height:0;border-left:10px solid transparent;border-right:14px solid transparent;border-top:18px solid #000"></span><span style="position:absolute;left:21px;bottom:-10px;width:0;height:0;border-left:7px solid transparent;border-right:10px solid transparent;border-top:13px solid #fff"></span></div>
+      </sc-for>
+      <sc-for list="{{ cartoonSide }}" as="cs" hint-placeholder-count="0">
+        <div key="{{ cs.id }}" data-cbub="5" style="position:absolute;left:var(--cb5l,60px);bottom:-10px;width:max-content;max-width:var(--cbubw5,min(224px,27vw));align-items:center;justify-content:center;padding:7px 13px 8px;background:#fff;border:2px solid #000;border-radius:18px;box-shadow:3px 3px 0 #000;transform-origin:0% 50%;box-sizing:border-box"><span style="font-family:Karantina;font-weight:700;font-size:clamp(17px,1.96vw,28px);line-height:.92;letter-spacing:1px;color:#000;text-wrap:balance">{{ cs.t }}</span><span style="position:absolute;left:-13px;top:50%;margin-top:-8px;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:13px solid #000"></span><span style="position:absolute;left:-8px;top:50%;margin-top:-6px;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-right:9px solid #fff"></span></div>
+      </sc-for>
     </div>
     <div data-introfloor="1" aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:30%;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s ease;background:linear-gradient(180deg,rgba(78,78,78,0) 0%,rgba(78,78,78,.95) 9%,#3a3a3a 24%,#141414 70%,#000 100%)"><span style="position:absolute;left:0;right:0;top:9%;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.14) 30%,rgba(255,255,255,.14) 70%,rgba(255,255,255,0))"></span></div>
     <div data-introvid="1" style="position:absolute;left:50%;top:var(--ivtop0,0px);height:var(--ivh,100%);aspect-ratio:1 / 1;z-index:1;transform:translate(-50%,100%);animation:introRise 1.4s cubic-bezier(.2,.8,.2,1) .6s both">
@@ -5422,6 +5426,8 @@ class Component extends DCLogic {
   dustDone() {
     if (this._dustDone) return;
     this._dustDone = true;
+    const CLING = 'https://static.wixstatic.com/mp3/59d370_490af76f97eb400a935b7abeba862bf2.mp3';
+    this._sfx = this._sfx || {}; if (!this._sfx[CLING]) { const x = new Audio(CLING); x.preload = 'auto'; this._sfx[CLING] = x; }
     clearTimeout(this._coffeeSfxT); this._coffeeSfxT = setTimeout(() => this.introSfx('https://static.wixstatic.com/mp3/59d370_e877e51ba23f4a169ee70e9d8d1c0a36.mp3', 0.6), 1800);
     clearTimeout(this._dustCardT);
     this.rescueHintOff();
@@ -5471,25 +5477,17 @@ class Component extends DCLogic {
         if (this._meterHide) this._meterHide();
         setTimeout(() => {
           this.setState({ thanks: 'pre' }, () => requestAnimationFrame(() => this.setState({ thanks: 'in' })));
-          this.introSfx('https://static.wixstatic.com/mp3/59d370_490af76f97eb400a935b7abeba862bf2.mp3', 0.6);
           clearTimeout(this._hintOnT); this._hintOnT = setTimeout(() => {
             this.setState({ introHintOn: true });
-            // still here after 10s? he says it himself
-            const y0 = window.scrollY; clearTimeout(this._nudgeT);
-            this._nudgeT = setTimeout(() => {
-              if (this.state.introStage !== 'wave' || this.isProjectView) return;
-              this.setState({ cartoon: 5 });
-              // bubble leaves after 10s; 20s later, if still nothing, we go to the projects ourselves
-              clearTimeout(this._nudgeOffT); clearTimeout(this._autoWorkT);
-              this._nudgeOffT = setTimeout(() => { if (this.state.cartoon === 5) this.setState({ cartoon: null }); }, 10000);
-              this._autoWorkT = setTimeout(() => { if (this.state.introStage === 'wave' && !this.isProjectView) this.introToWork(); }, 30000);
-            }, 10000);
-            const off = () => { if (Math.abs(window.scrollY - y0) >= 20) { window.removeEventListener('scroll', off); clearTimeout(this._nudgeT); if (this.state.cartoon === 5) this.setState({ cartoon: null }); } };
-            window.addEventListener('scroll', off, { passive: true });
+            // he keeps at it until the visitor scrolls
+            clearTimeout(this._nudgeT); this._nudgeT = setTimeout(() => { if (this.state.introStage === 'wave' && !this.isProjectView) this.introTalk('scroll'); }, 600);
           }, 5000);
         }, 500);
       };
       v12.play().then(sw12).catch(sw12);
+      // the thumb punches forward 0.125s into this clip: the cling lands on it, by the clip's own clock
+      const thumb = () => { if (v12.currentTime >= 0.12) { this.introSfx(CLING, 0.6); return; } this._thumbRaf = requestAnimationFrame(thumb); };
+      cancelAnimationFrame(this._thumbRaf); this._thumbRaf = requestAnimationFrame(thumb);
       const v15 = root.querySelector('[data-flyvid15]');
       const cut12 = () => { if (v12.currentTime >= 2) { v12.removeEventListener('timeupdate', cut12); v12.pause(); end12(); } };
       v12.addEventListener('timeupdate', cut12);
@@ -5729,7 +5727,7 @@ class Component extends DCLogic {
   rescueGo() {
     if (this._rescueDone) return;
     this._rescueDone = true;
-    clearInterval(this._cartoonI); (this._cartoonTs || []).forEach(clearTimeout); this.setState({ cartoon: null });
+    this.introTalkStop();
     clearTimeout(this._rescueT);
     this.rescueHintOff();
     this.setState({ rescueState: 'closing', rZoneOn: false, rDragging: false });
@@ -5872,6 +5870,10 @@ class Component extends DCLogic {
               try { v6.currentTime = 0; } catch (e) {}
               const sw6 = () => { v6.style.transition = 'opacity 1s ease'; requestAnimationFrame(() => { v6.style.opacity = '1'; }); clearTimeout(this._xf6T); this._xf6T = setTimeout(() => { v4.style.opacity = '0'; v6.style.transition = ''; }, 1000); };
               v6.play().then(sw6).catch(sw6);
+              // his mouth opens 1.79s into this clip: the first line comes with it, by the clip's own clock
+              cancelAnimationFrame(this._talkRaf);
+              const mouth = () => { if (v6.ended || v6.currentTime >= 1.77) { this.introTalk('fall'); return; } this._talkRaf = requestAnimationFrame(mouth); };
+              this._talkRaf = requestAnimationFrame(mouth);
               // recovery part 2 follows on its own and loops until the next action
               const v7 = this.rootRef.current.querySelector('[data-flyvid7]');
               if (v7) { v7.style.transition = ''; v7.style.opacity = '0'; try { v7.currentTime = 0; } catch (e) {} v7.pause(); }
@@ -5886,11 +5888,6 @@ class Component extends DCLogic {
                 const sw7 = () => { v7.style.transition = 'opacity 1s ease'; requestAnimationFrame(() => { v7.style.opacity = '1'; }); clearTimeout(this._xf7T); this._xf7T = setTimeout(() => { v6.style.opacity = '0'; if (v9) v9.style.opacity = '0'; v7.style.transition = ''; }, 1000); };
                 v7.play().then(sw7).catch(sw7);
                 this._introLooping = true;
-                // each line once, then the bubble goes away
-                clearInterval(this._cartoonI); (this._cartoonTs || []).forEach(clearTimeout);
-                const holds = [2000, 2000, 2600, 3200, 3400]; let at = 0;
-                this._cartoonTs = holds.map((h, k) => { const t = setTimeout(() => { if (!this._rescueDone) this.setState({ cartoon: k }); }, at); at += h; return t; });
-                this._cartoonTs.push(setTimeout(() => this.setState({ cartoon: null }), at));
                 clearTimeout(this._rescueT); this._rescueT = setTimeout(() => this.rescueShow(), 1000);
               };
               const toR2 = () => {
@@ -6930,13 +6927,55 @@ class Component extends DCLogic {
   introToWork() {
     if (this._toWork) return; this._toWork = true;
     this.setState({ introStage: 'done' });
-    clearTimeout(this._nudgeT); clearTimeout(this._nudgeOffT); clearTimeout(this._autoWorkT);
-    if (this.state.cartoon != null) this.setState({ cartoon: null });
+    clearTimeout(this._nudgeT);
     this.introFinish();
     document.documentElement.style.overflow = '';
     setTimeout(() => { const i = this.sectionEls.findIndex((el) => el.id === 'work'); if (i >= 0) this.glideTo(i, this.device === 'Desktop' ? 100 : 700); }, 60);
   }
+  // What he says, one line after the other and round again: [text, how long it stays in ms].
+  // 'fall' runs until the hand reaches him; the first five have their own bubbles in the markup.
+  // 'scroll' runs until the visitor scrolls. If nobody touches anything, the page goes down by itself after its last line.
+  introLines(which) {
+    if (which === 'scroll') return [
+      ['IT\'S NOT ABOUT ME, IT\'S ABOUT YOU.', 2800],
+      ['SCROLL DOWN ALREADY!', 2200],
+      ['WHAT, ARE YOU STUCK?', 2200],
+      ['NEED HELP?', 1800],
+      ['IF YOU DO, YOU CAME TO THE RIGHT PLACE.', 3000],
+      ['THE GOOD STUFF IS DOWN THERE.', 2600],
+      ['I CAN STAND HERE ALL DAY. I\'M A CARTOON.', 3000],
+      ['FINE. I\'LL SCROLL FOR YOU.', 2400]];
+    return [['', 2000], ['', 2000], ['', 2600], ['', 3200], ['', 3400],
+      ['IT LOOKED EASIER IN THE SKETCH.', 2800],
+      ['NOTE TO SELF: DESIGN THE LANDING, TOO.', 3000],
+      ['IS ANYONE ELSE SEEING STARS?', 2600],
+      ['THE HELMET IS FINE. THANKS FOR ASKING.', 3000],
+      ['SEE THAT HAND? IT\'S FOR ME.', 2800],
+      ['JUST DRAG IT OVER HERE. PLEASE.', 2800],
+      ['NO RUSH. I\'LL JUST BE DOWN HERE.', 2800],
+      ['TECHNICALLY, I DID STICK THE LANDING.', 3000],
+      ['STILL HERE. STILL HURTS.', 2600],
+      ['ONE LITTLE HAND. THAT\'S ALL I ASK.', 3000]];
+  }
+  introTalk(which) {
+    this.introTalkStop();
+    const L = this.introLines(which), scroll = which === 'scroll';
+    // any sign of life means the visitor is in charge: the page won't move by itself
+    let auto = scroll && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const alive = () => { auto = false; }, evs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    if (scroll) { evs.forEach((e) => window.addEventListener(e, alive, { passive: true, capture: true })); this._talkOff = () => evs.forEach((e) => window.removeEventListener(e, alive, { capture: true })); }
+    const say = (k) => {
+      if (this._introSilenced || this.state.introStage === 'done' || (!scroll && this._rescueDone)) { this.introTalkStop(); return; }
+      if (document.hidden) { this._talkT = setTimeout(() => say(k), 500); return; }
+      if (scroll && k === L.length - 1 && !auto) k = 0;
+      this.setState({ talk: { which, k } });
+      this._talkT = setTimeout(() => { if (scroll && k === L.length - 1 && auto && !this.isProjectView && !document.hidden) this.introToWork(); else say((k + 1) % L.length); }, L[k][1]);
+    };
+    say(0);
+  }
+  introTalkStop() { cancelAnimationFrame(this._talkRaf); clearTimeout(this._talkT); if (this._talkOff) { this._talkOff(); this._talkOff = null; } if (this.state.talk) this.setState({ talk: null }); }
   introFinish() {
+    this.introTalkStop();
     this.introMusicStop(); this._screamLoop = false; clearTimeout(this._screamT);
     if (this._sfx) Object.values(this._sfx).forEach((a) => { try { a.pause(); } catch (e) {} });
     this.setState({ introStage: 'done', skipFx: '' });
@@ -8236,12 +8275,12 @@ class Component extends DCLogic {
       introSkip: () => {
         if (this.state.skipFx) return;
         this._introSilenced = true;
-        this.introMusicStop(); this._screamLoop = false; clearTimeout(this._screamT); clearTimeout(this._rescueT); clearTimeout(this._dustCardT);
+        this.introTalkStop(); this.introMusicStop(); this._screamLoop = false; clearTimeout(this._screamT); clearTimeout(this._rescueT); clearTimeout(this._dustCardT);
         [this._mus2T, this._mus10T, this._afterSnapT].forEach((t) => clearTimeout(t));
         if (this._music) { try { this._music.pause(); this._music.muted = true; } catch (e) {} }
         if (this._sfx) Object.values(this._sfx).forEach((a) => { try { a.pause(); a.muted = true; } catch (e) {} });
         { const sec = document.getElementById('intro'); if (sec) sec.querySelectorAll('video,audio').forEach((m) => { m.muted = true; }); }
-        this.setState({ skipFx: 'pre', rescueState: '', cartoon: null }, () => requestAnimationFrame(() => this.setState({ skipFx: 'in' })));
+        this.setState({ skipFx: 'pre', rescueState: '' }, () => requestAnimationFrame(() => this.setState({ skipFx: 'in' })));
         setTimeout(() => {
           this.introFinish();
           setTimeout(() => { const w = document.getElementById('work'); const hh = parseFloat(getComputedStyle(this.rootRef.current).getPropertyValue('--headh')) || 76; const i = this.sectionEls.findIndex((el) => el.id === 'work'); if (i >= 0) this.glideTo(i); setTimeout(() => { if (w && Math.abs(w.getBoundingClientRect().top - hh) > 4) window.scrollTo(0, w.getBoundingClientRect().top + window.scrollY - hh); }, 900); }, 80);
@@ -8254,7 +8293,10 @@ class Component extends DCLogic {
       volOpen: () => this.setState({ volOpen: true }), volClose: () => this.setState({ volOpen: false }),
       volMute: () => this.setState({ introMuted: !this.state.introMuted, volOpen: true }, () => this.applyVol()),
       volInput: (e) => this.setState({ introVol: Number(e.target.value), introMuted: false }, () => this.applyVol()),
-      cartoonIdx: String(this.state.cartoon ?? ''), cartoonDisp: this.state.cartoon != null ? 'block' : 'none',
+      ...(() => { const T = this.state.talk; if (!T) return { cartoonIdx: '', cartoonDisp: 'none', cartoonMore: [], cartoonSide: [] };
+        const it = [{ id: T.which + T.k, t: this.introLines(T.which)[T.k][0] }], sc = T.which === 'scroll';
+        // the hand is on him: he stops talking
+        return { cartoonIdx: sc ? '5' : it[0].t ? 'more' : String(T.k), cartoonDisp: !sc && this.state.rZoneOn ? 'none' : 'block', cartoonMore: !sc && it[0].t ? it : [], cartoonSide: sc ? it : [] }; })(),
       rHintD: this.state.rHintD || 'M0 0', rHintOp: this.state.rHintOn && this.state.rescueState === 'card' ? '1' : '0',
       ttlState: this.state.ttl || '', ttlDisp: this.state.ttl ? 'flex' : 'none',
       introHintOp: this.state.introHintOn ? '1' : '0', introHintPe: this.state.introHintOn ? 'auto' : 'none',

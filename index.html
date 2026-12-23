@@ -111,8 +111,13 @@ ol[data-sycm="1"] > li > div[data-syexp] p{color:rgba(255,255,255,.88) !importan
 [data-ldeck] [data-scxdim]{position:absolute;inset:0;border-radius:inherit;background:#000;opacity:calc(.36 * var(--p,0));transition:opacity 1s ease}
 [data-ldeckwrap][data-scx]{opacity:0;pointer-events:none;transition:translate 1s cubic-bezier(.22,.8,.25,1),scale 1s cubic-bezier(.22,.8,.25,1),opacity .2s ease .85s !important}
 [data-ldeckwrap][data-scx]:has([data-ldeck="1"]){opacity:1;pointer-events:auto;transition:translate 1s cubic-bezier(.22,.8,.25,1),scale 1s cubic-bezier(.22,.8,.25,1),opacity .12s ease !important}
-[data-scflat]{transition:opacity .2s ease .85s}
+[data-scflat]{transition:opacity .16s ease .2s}
 [data-scflat="0"]{opacity:0;transition:opacity .2s ease .1s}
+/* closing is quicker than opening: the real 2D pictures are back in under half a second */
+[data-ldeck="0"],[data-ldeck="0"] :is([data-layer],[data-layer] > div,[data-scxdim]){transition-duration:.45s !important}
+[data-ldeck="0"] [style*="opacity .9s"]{transition-duration:.3s !important}
+[data-ldeckwrap]:not([data-scx]):has([data-ldeck="0"]){transition:translate .45s cubic-bezier(.22,.8,.25,1),scale .45s cubic-bezier(.22,.8,.25,1) !important}
+[data-ldeckwrap][data-scx]:has([data-ldeck="0"]){transition:translate .45s cubic-bezier(.22,.8,.25,1),scale .45s cubic-bezier(.22,.8,.25,1),opacity .16s ease .24s !important}
 @media (prefers-reduced-motion: reduce){[data-ldeckwrap][data-scx],[data-ldeckwrap][data-scx]:has([data-ldeck="1"]),[data-scflat]{transition:none !important}}
 [data-scon="1"] ~ button[aria-label$="full screen"],[data-pmedia]:has(> [data-scon="1"]) > button[aria-label$="full screen"]{display:none !important}
 [data-ldeck="0"] [data-layermark]{opacity:0}
@@ -1522,17 +1527,12 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
               </div>
             </div>
             <sc-for list="{{ pj.sy.scShots }}" as="sh" hint-placeholder-count="1">
-              <figure data-scfig="{{ sh.fig }}" onClick="{{ sh.go }}" onMouseEnter="{{ sh.hover }}" style="cursor:{{ sh.cur }};position:relative;margin:0;min-height:120px;transition:opacity .25s ease;height:{{ sh.h }};max-height:820px;aspect-ratio:374 / 819;flex:0 0 auto;transform:{{ sh.tf }};z-index:{{ sh.z }};opacity:{{ sh.op }};pointer-events:{{ sh.pe }}">
+              <figure data-scfig="{{ sh.fig }}" data-sclay="{{ sh.lay }}" onClick="{{ sh.go }}" onMouseEnter="{{ sh.hover }}" style="cursor:{{ sh.cur }};position:relative;margin:0;min-height:120px;transition:opacity .25s ease;height:{{ sh.h }};max-height:820px;aspect-ratio:374 / 819;flex:0 0 auto;transform:{{ sh.tf }};z-index:{{ sh.z }};opacity:{{ sh.op }};pointer-events:{{ sh.pe }}">
                 <div data-scflat="{{ sh.flat }}" style="position:absolute;inset:0">
                 <img data-isrc="{{ sh.src }}" alt="{{ sh.alt }}" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)" />
                 <span aria-hidden="true" style="display:{{ sh.badgeDisp }};position:absolute;left:0;right:0;top:{{ sh.badgeTop }};text-align:center;font-family:'Barlow Condensed',Karantina,sans-serif;font-weight:700;font-style:italic;font-size:clamp(20px,3.2cqh,40px);letter-spacing:.04em;color:#CAF70F;text-shadow:0 2px 14px rgba(0,0,0,.7);animation:lowBlink 1s steps(1,end) infinite;pointer-events:none">{{ sh.badge }}</span>
                 <span aria-hidden="true" style="display:{{ sh.curDisp }};position:absolute;left:52%;top:42%;width:0;height:0;pointer-events:none;z-index:2"><span style="position:absolute;left:0;top:0;width:0;height:0;rotate:-90deg"><span style="position:absolute;left:-1px;bottom:7px;width:2px;height:9px;border-radius:1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);transform-origin:50% 100%;animation:scClick 2.4s linear infinite"></span></span><span style="position:absolute;left:0;top:0;width:0;height:0;rotate:-135deg"><span style="position:absolute;left:-1px;bottom:7px;width:2px;height:9px;border-radius:1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);transform-origin:50% 100%;animation:scClick 2.4s linear infinite"></span></span><span style="position:absolute;left:0;top:0;width:0;height:0;rotate:180deg"><span style="position:absolute;left:-1px;bottom:7px;width:2px;height:9px;border-radius:1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);transform-origin:50% 100%;animation:scClick 2.4s linear infinite"></span></span></span>
                 <svg aria-hidden="true" viewBox="0 0 24 24" style="display:{{ sh.curDisp }};position:absolute;left:52%;top:42%;width:clamp(26px,4.4cqh,40px);height:auto;pointer-events:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.7));animation:scCursor 2.4s cubic-bezier(.22,.8,.25,1) infinite"><path d="M5 3l14 7.5-6.2 1.6L10 18z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"></path></svg>
-                <sc-for list="{{ sh.marks }}" as="mk" hint-placeholder-count="0">
-                  <span style="position:absolute;left:{{ mk.l }};top:{{ mk.t }};width:{{ mk.w }};height:{{ mk.h }};border:1.5px {{ mk.bs }} {{ mk.c }};border-radius:{{ mk.r }};box-shadow:{{ mk.glow }};pointer-events:none;box-sizing:border-box">
-                    <span style="position:absolute;left:{{ mk.ll }};right:{{ mk.lr }};top:{{ mk.lt }};bottom:{{ mk.lb }};white-space:nowrap;font-family:JetBrains Mono;font-size:9px;letter-spacing:.14em;line-height:1;color:#000;background:{{ mk.c }};padding:4px 6px;border-radius:3px">{{ mk.label }}</span>
-                  </span>
-                </sc-for>
                 </div>
                 <sc-if value="{{ sh.deck }}" hint-placeholder-val="{{ false }}"><div data-ldeckwrap="1" data-scx="{{ sh.deck }}" data-scdrag="{{ pj.sy.scDrag }}" onClick="{{ pj.sy.sc3dToggle }}" title="The screen in layers. Click to flatten it back" style="position:absolute;inset:0;container-type:inline-size;perspective:1600px;cursor:pointer;translate:{{ pj.sy.scDeckX }}"><div data-ldeck="{{ pj.sy.sc3d }}" style="--p:{{ pj.sy.scP }};--u:calc(100cqw / 375);position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.22,.8,.25,1)"></div></div></sc-if>
               </figure>
@@ -4013,6 +4013,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    if (this._scMoveOn) document.removeEventListener('pointermove', this._scMoveOn);
     clearInterval(this._scInt);
     if (this._handHit) { window.removeEventListener('pointermove', this._handHit); window.removeEventListener('pointerdown', this._handHit); }
     clearInterval(this._secWatch);
@@ -4301,10 +4302,10 @@ class Component extends DCLogic {
       const it = (d, t) => { const c = on.includes(t) ? L : G; return '<span style="display:flex;flex-direction:column;align-items:center;gap:' + u(4) + ';' + body(10.5, c) + 'line-height:1.2">' + svg(18, c, d, 1.6) + t + '</span>'; };
       return lift(0, 768, 375, 51, 70, .02, '<div style="position:absolute;inset:0;background:#000;border-top:1px solid #0D2925;border-radius:' + u(6) + ';display:grid;grid-template-columns:repeat(3,1fr);align-items:center;box-shadow:0 ' + u(14) + ' ' + u(30) + ' rgba(0,0,0,.7)">' + it(P.dumbbell, 'Workout') + it(P.home, 'Today') + it(P.mic, 'Mic') + '</div>', key === 'voice' ? 'Mic in the bottom bar' : 'Same navigation');
     };
-    const card = (x, y, w, h, z, img, title, sub, label) => lift(x, y, w, h, z, .06, '<div style="position:absolute;inset:0;border-radius:' + u(16) + ';overflow:hidden;background:#1F1F1F;box-shadow:0 ' + u(16) + ' ' + u(34) + ' rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.1)"><img data-isrc="' + dir + img + '.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.92) 100%)"></span>' + title + sub + '</div>', label);
+    const card = (x, y, w, h, z, img, title, sub, label) => lift(x, y, w, h, z, .06, '<div style="position:absolute;inset:0;border-radius:' + u(16) + ';overflow:hidden;background:#1F1F1F;box-shadow:0 ' + u(16) + ' ' + u(34) + ' rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.1)"><img data-isrc="' + dir + img + '.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /><span data-keepgrad="1" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.92) 100%)"></span>' + title + sub + '</div>', label);
     const move = (t, sub) => ['<span style="position:absolute;left:' + u(10) + ';bottom:' + u(sub ? 28 : 11) + ';display:flex;gap:' + u(3) + ';' + body(13, '#fff', 500) + 'line-height:1.2">' + t + svg(11, L, P.help) + '</span>', sub ? '<span style="position:absolute;left:' + u(10) + ';bottom:' + u(11) + ';' + body(10, G) + 'line-height:1.2">' + sub + '</span>' : ''];
     const drink = (t) => ['<span style="position:absolute;left:' + u(12) + ';top:' + u(11) + ';' + body(11, '#E5E7EB') + 'letter-spacing:.05em;line-height:1.2"><b style="color:' + L + '">/</b> SMOOTHIE</span><span style="position:absolute;left:' + u(12) + ';bottom:' + u(30) + ';' + cond(24) + '">' + t + '</span>', '<span style="position:absolute;left:' + u(12) + ';bottom:' + u(13) + ';' + body(11, '#E5E7EB') + 'line-height:1.2">5 min · serves 1</span>'];
-    const lime = (x, y, w, h, z, s, t, size, label, wt) => lift(x, y, w, h, z, s, '<div style="position:absolute;inset:0;border-radius:' + u(8) + ';background:' + L + ';display:flex;align-items:center;justify-content:center;' + body(size, '#161616', wt || 500) + 'box-shadow:0 ' + u(12) + ' ' + u(26) + ' rgba(0,0,0,.6),0 0 ' + u(26) + ' rgba(202,247,15,.28)">' + t + '</div>', label);
+    const lime = (x, y, w, h, z, s, t, size, label, wt, ly) => lift(x, y, w, h, z, s, '<div style="position:absolute;inset:0;border-radius:' + u(8) + ';background:' + L + ';display:flex;align-items:center;justify-content:center;' + body(size, '#161616', wt || 500) + 'box-shadow:0 ' + u(12) + ' ' + u(26) + ' rgba(0,0,0,.6),0 0 ' + u(26) + ' rgba(202,247,15,.28)">' + t + '</div>', label, '', ly);
     const ctl = (x, y, w, h, z, d, size, t, label, ly) => lift(x, y, w, h, z, .4, '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;' + body(10, L, 700) + 'letter-spacing:.08em;line-height:1">' + svg(size, L, d, 1.7) + '<span>' + t + '</span></div>', label, shade, ly);
     const up = (n) => 'translate:0 calc(' + n + ' * var(--u) * var(--p,0));transform-origin:0 50%;';
     const head = (y, t, sub, label) => lift(15, y, 330, 38, 105, .05, at(0, 0, cond(17.5) + 'letter-spacing:.04em;', t) + at(1, 21, body(12.3, G) + 'line-height:1.3;', sub), label, shade + up(-6));
@@ -4321,7 +4322,7 @@ class Component extends DCLogic {
       'active-type': () => ['l-active-type',
         lift(14, 562, 200, 90, 80, .14, at(0, 0, cond(43), 'Bodyweight<br /><span style="display:inline-flex;gap:' + u(6) + '">Squat' + svg(17, L, P.help) + '</span>'), 'The move', shade + up(-34))
         + lift(16, 667, 150, 66, 140, .26, at(0, -11, cond(88), '0:31'), 'The countdown', shade + up(-4))
-        + lift(14, 763, 210, 40, 80, .12, at(0, 0, body(13.6, '#D3D6DA') + 'line-height:1.47;', 'Reach arms forward, sit hips back<br />and down.'), 'One short cue', shade + up(6))],
+        + lift(14, 763, 210, 40, 80, .12, at(0, 0, body(13.6, '#D3D6DA') + 'line-height:1.47;', 'Reach arms forward, sit hips back<br />and down.'), 'A short explanation', shade + up(6))],
       'howto': () => ['l-howto',
         lift(16, 316, 255, 42, 150, .16, at(0, 0, cond(41), 'Bodyweight Squat'), 'The move', shade + up(-8))
         + head(458, 'SETUP', 'Feet hip to shoulder width, toes slightly out.', 'Clear section titles')
@@ -4332,17 +4333,19 @@ class Component extends DCLogic {
       'voice': () => ['l-voice',
         lift(0, 359, 375, 72, 110, .02, wave(), 'Voice in, on screen', shade)
         + lift(140, 443, 94, 20, 150, .4, at(11, 4, body(11, '#fff', 700) + 'letter-spacing:.1em;line-height:1;', 'LISTENING…'), 'It says it is listening', shade) + nav(['Today', 'Mic'])],
-      'library': () => ['l-library', lime(15, 303, 39, 34, 170, .16, 'All', 12, 'Same lime cue')
-        + grid([[15, 351, 168, 168, 90, 'c-squat', ...move('Bodyweight Squat', 'Quads, glutes, core'), 'Same card'], [195, 351, 168, 168, 90, 'c-wall', ...move('Wall Push-Up', 'Chest, shoulders, triceps')], [15, 531, 168, 168, 90, 'c-incline', ...move('Incline Push-Up', 'Chest, shoulders, triceps')], [195, 531, 168, 168, 90, 'c-glute', ...move('Glute Bridge', 'Glutes, hamstrings')]]) + nav([])],
-      'home': () => ['l-home', grid([[15, 102, 201, 201, 120, 'c-squat', ...move('Bodyweight Squat'), 'Same card'], [227, 102, 148, 201, 60, 'c-wall', ...move('Wall Push-Up')]]) + nav(['Today'])],
-      'fuel': () => ['l-fuel', lime(13, 222, 43, 38, 170, .16, 'All', 12.5, 'Same lime cue')
-        + grid([[13, 379, 168, 299, 100, 'c-citrus', ...drink('Citrus Smoothie'), 'Same card'], [193, 379, 168, 299, 100, 'c-green', ...drink('Green Smoothie')]]) + nav([])],
-      'workout': () => ['l-workout', lime(278, 451, 66, 42, 210, .5, 'Start', 13.5, 'One obvious next step')],
+      'library': () => ['l-library', lime(15, 303, 39, 34, 84, .16, 'All', 12, 'Same lime cue')
+        + grid([[15, 351, 168, 168, 52, 'c-squat', ...move('Bodyweight Squat', 'Quads, glutes, core'), 'Same card'], [195, 351, 168, 168, 52, 'c-wall', ...move('Wall Push-Up', 'Chest, shoulders, triceps')], [15, 531, 168, 168, 52, 'c-incline', ...move('Incline Push-Up', 'Chest, shoulders, triceps')], [195, 531, 168, 168, 52, 'c-glute', ...move('Glute Bridge', 'Glutes, hamstrings')]]) + nav([])],
+      'home': () => ['l-home', grid([[15, 102, 201, 201, 56, 'c-squat', ...move('Bodyweight Squat'), 'Same card'], [227, 102, 148, 201, 34, 'c-wall', ...move('Wall Push-Up')]]) + nav(['Today'])],
+      'fuel': () => ['l-fuel', lime(13, 222, 43, 38, 84, .16, 'All', 12.5, 'Same lime cue')
+        + grid([[13, 379, 168, 299, 56, 'c-citrus', ...drink('Citrus Smoothie'), 'Same card'], [193, 379, 168, 299, 56, 'c-green', ...drink('Green Smoothie')]]) + nav([])],
+      'workout': () => ['l-workout', '<div data-layer="lift" aria-hidden="true" style="left:' + u(278) + ';top:' + u(451) + ';width:' + u(66) + ';height:' + u(42) + ';--z:1;--s:.16"><div style="position:absolute;inset:0;border-radius:' + u(12) + ';background:#000;opacity:var(--p,0);transform:translate(' + u(10) + ',' + u(20) + ');filter:blur(' + u(7) + ')"></div></div>'
+        + lime(278, 451, 66, 42, 58, .14, 'Start', 12.6, 'One obvious next step', 500, 21)
+        + lift(15, 716, 150, 44, 1, 0, '', 'The next session waits its turn')],
       'resume': () => ['l-resume', lime(147, 716, 119, 38, 150, .3, 'Resume session', 12.6, 'Resume comes first') + lift(282, 722, 70, 26, 90, .06, '<div style="position:absolute;inset:0;display:flex;align-items:center;' + body(11.8, L, 600) + '">End session</div>', 'End stays quiet', shade)]
     };
     const [base, layers] = (S[key] || (() => ['', '']))();
     if (!base) return '';
-    return '<div data-layer="img" style="position:absolute;inset:0;border-radius:' + u(18) + ';background:#000;transition:transform 1s cubic-bezier(.22,.8,.25,1),box-shadow 1s ease"><img data-isrc="' + dir + base + '.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit" /><span data-scxdim="1"></span></div>' + layers;
+    return '<div data-layer="img" style="position:absolute;inset:0;border-radius:' + u(18) + ';background:#000;transition:transform 1s cubic-bezier(.22,.8,.25,1),box-shadow 1s ease"><img data-isrc="' + dir + base + '.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit" /><span data-scxdim="1"' + (key === 'workout' ? ' style="opacity:calc(.08 * var(--p,0))"' : '') + '></span></div>' + layers;
   }
   scFlatCallouts(show) {
     const root = this.rootRef.current; if (!root) return;
@@ -4515,15 +4518,38 @@ class Component extends DCLogic {
   }
   // hover (desktop) opens the layered screen; the click that often follows must not close it again
   scHover(shot) {
-    if (this.device !== 'Desktop' || this.state.sc3d || Date.now() - (this._scAt || 0) < 1400) return;
+    if (this.device !== 'Desktop' || this.state.sc3d || this._scHold || Date.now() - (this._scAt || 0) < 500) return;
+    this._scByHover = true; this._scAt = Date.now();
     if (shot) this.scOpenShot(shot); else this.scOpen(true);
+  }
+  // everything that belongs to the pictures: where they stand in 2D, the opened layers and their labels
+  scInside(x, y) {
+    const root = this.rootRef.current; const box = root && root.querySelector('[data-scbox]'); if (!box) return false;
+    const els = [...box.querySelectorAll('[data-scfig]')], wrap = this.scWrap();
+    if (wrap) { els.push(...wrap.querySelectorAll('[data-layer]')); const ov = wrap.querySelector('[data-coflat="1"]'); if (ov) els.push(...ov.children); }
+    let l = 1e9, r = -1e9, t = 1e9, b = -1e9;
+    els.forEach((e) => { const q = e.getBoundingClientRect(); if (!q.width && !q.height) return; l = Math.min(l, q.left); r = Math.max(r, q.right); t = Math.min(t, q.top); b = Math.max(b, q.bottom); });
+    if (wrap && !wrap.hasAttribute('data-scx')) { const q = wrap.getBoundingClientRect(), k = q.width / (wrap.offsetWidth || 1), on = this.state.scP ?? (this.state.sc3d ? 1 : 0); l = Math.min(l, q.left - on * (this.state.scTx || 0) * k); }
+    const B = box.getBoundingClientRect(), pad = 14;
+    return x > Math.max(l - pad, B.left) && x < Math.min(r + pad, B.right) && y > Math.max(t - pad, B.top) && y < Math.min(b + pad, B.bottom);
+  }
+  // desktop: leaving the pictures puts the plain 2D back. Opened with the 3D button, it waits until the mouse has been on them once
+  scMove(e) {
+    if (this.device !== 'Desktop' || (e.pointerType && e.pointerType !== 'mouse') || this.state.scDrag) return;
+    const inside = this.scInside(e.clientX, e.clientY);
+    if (!inside) { this._scHold = false; if (this.state.sc3d && this._scArmed) this.scOpen(false); return; }
+    if (this.state.sc3d) { this._scArmed = true; return; }
+    const f = e.target.closest && e.target.closest('[data-scfig],[data-ldeckwrap]'); if (!f) return;
+    this.scHover(f.getAttribute('data-sclay') || '');
   }
   scToggle() {
     if (this.state.sc3d && Date.now() - (this._scAt || 0) < 1400) return;
+    this._scHold = this.state.sc3d;
     this.scOpen(!this.state.sc3d);
   }
   scOpen(want) {
-    this._scAt = Date.now();
+    this._scAt = Date.now(); this._scArmed = !!this._scByHover; this._scByHover = false;
+    if (!this._scMoveOn) { this._scMoveOn = (e) => this.scMove(e); document.addEventListener('pointermove', this._scMoveOn, { passive: true }); }
     if (want && !this.state.scModesOn) this.setState({ scModesOn: true });
     clearTimeout(this._coT); clearTimeout(this._scFixT); this.scFlatCallouts(false);
     { const wr0 = this.scWrap(); if (wr0) wr0.setAttribute('data-plus', this.scPlusMode() ? '1' : '0'); }
@@ -6147,21 +6173,21 @@ class Component extends DCLogic {
         const go = (k) => { const p = { pjSyHint: false, pjSyHintDone: true }; if (k !== this.state.pjSy) Object.assign(p, { pjSy: k, pjSyImg: 0 }); this.setState(p); };
         const SC15 = [
           { caption: 'Black, real photography and one lime action. The eye lands on Start first.', shots: [
-            { build: 'today', src: './images/the15-showcase/01-home-primary.webp', alt: 'THE 15 PROJECT Today screen with the lime Start Today\'s Workout button', hero: true, marks: [{ l: '3.7%', t: '85.4%', w: '92.6%', h: '6.4%', label: 'ONE LIME ACTION', lp: 'below' }, { l: '3.7%', t: '74.6%', w: '48%', h: '6.6%', label: 'BRAND TYPE', sec: true }] },
+            { build: 'today', src: './images/the15-showcase/01-home-primary.webp', alt: 'THE 15 PROJECT Today screen with the lime Start Today\'s Workout button', hero: true },
             { src: './images/the15-showcase/09-woman-start.webp', alt: 'Woman in a sprint-start pose, the app\'s hero image', badge: 'FIND OUT MORE', badgeTop: '14%', trigger: true }] },
           { caption: 'Three sizes do all the work: the move, the countdown and one short cue.', shots: [
-            { lay: 'active-type', src: './images/the15-showcase/09-active-workout.webp', alt: 'Active workout screen with the exercise title, a large countdown and a short instruction', hero: true, marks: [{ l: '3%', t: '68.6%', w: '52%', h: '10%', label: 'EXERCISE' }, { l: '3%', t: '79.9%', w: '46%', h: '9.6%', label: 'COUNTDOWN', lp: 'below' }, { l: '3%', t: '92.8%', w: '62%', h: '5.2%', label: 'CUE', sec: true, lp: 'below' }] },
+            { lay: 'active-type', src: './images/the15-showcase/09-active-workout.webp', alt: 'Active workout screen with the exercise title, a large countdown and a short instruction', hero: true },
             { lay: 'howto', src: './images/the15-showcase/10-exercise-how-to.webp', alt: 'Exercise guide with How to and Muscles worked tabs' }] },
           { caption: 'Large labeled controls and voice, so a sweaty hand never hunts for a small target.', shots: [
-            { lay: 'active-controls', src: './images/the15-showcase/09-active-workout.webp', alt: 'Active workout screen with Pause, AI and Music controls', hero: true, marks: [{ l: '63%', t: '84.6%', w: '17%', h: '10.6%', label: 'PAUSE' }, { l: '81%', t: '84.6%', w: '16%', h: '10.6%', label: 'VOICE', sec: true, lp: 'below-right' }] },
-            { lay: 'voice', src: './images/the15-showcase/13-voice-listening.webp', alt: 'Voice assistant listening state with a waveform', marks: [{ l: '0%', t: '45.5%', w: '100%', h: '12.5%', label: 'LISTENING' }] }] },
+            { lay: 'active-controls', src: './images/the15-showcase/09-active-workout.webp', alt: 'Active workout screen with Pause, AI and Music controls', hero: true },
+            { lay: 'voice', src: './images/the15-showcase/13-voice-listening.webp', alt: 'Voice assistant listening state with a waveform' }] },
           { caption: 'The same cards, radii, lime cues and bottom navigation on every screen.', shots: [
-            { lay: 'library', src: './images/the15-showcase/14-exercise-library.webp', alt: 'Exercise library grid', marks: [{ l: '0%', t: '94%', w: '100%', h: '6%', label: 'SAME NAV', sec: true }] },
-            { lay: 'home', src: './images/the15-showcase/02-home-components.webp', alt: 'Today screen components: moves, quick actions and weekly summary', hero: true, marks: [{ l: '3.7%', t: '12.4%', w: '55%', h: '24.6%', label: 'SAME CARD' }, { l: '0%', t: '94%', w: '100%', h: '6%', label: 'SAME NAV', sec: true }] },
-            { lay: 'fuel', src: './images/the15-showcase/04-fuel-library.webp', alt: 'Fuel recipe library with filter chips', marks: [{ l: '0%', t: '94%', w: '100%', h: '6%', label: 'SAME NAV', sec: true }] }] },
+            { lay: 'library', src: './images/the15-showcase/14-exercise-library.webp', alt: 'Exercise library grid' },
+            { lay: 'home', src: './images/the15-showcase/02-home-components.webp', alt: 'Today screen components: moves, quick actions and weekly summary', hero: true },
+            { lay: 'fuel', src: './images/the15-showcase/04-fuel-library.webp', alt: 'Fuel recipe library with filter chips' }] },
           { caption: 'One obvious next step: Start, or Resume when a session is already in progress.', shots: [
-            { lay: 'workout', src: './images/the15-showcase/07-workout-selection.webp', alt: 'Workout selection with a lime Start button on each session', hero: true, marks: [{ l: '73.6%', t: '55.1%', w: '18.6%', h: '5.2%', label: 'PRIMARY' }] },
-            { lay: 'resume', src: './images/the15-showcase/12-resume-session.webp', alt: 'Today screen with a session in progress and a Resume session button', marks: [{ l: '38.8%', t: '87.1%', w: '32.4%', h: '5%', label: 'PRIMARY' }, { l: '71.5%', t: '87.1%', w: '23%', h: '5%', label: 'SECONDARY', sec: true, lp: 'below-right' }] }] }
+            { lay: 'workout', src: './images/the15-showcase/07-workout-selection.webp', alt: 'Workout selection with a lime Start button on each session', hero: true },
+            { lay: 'resume', src: './images/the15-showcase/12-resume-session.webp', alt: 'Today screen with a session in progress and a Resume session button' }] }
         ];
         const scItems = Array.isArray(sy.showcase) ? sy.showcase : ((this.page || {}).id === 'the-15-project' ? SC15 : null);
         const scOn = !!scItems;
@@ -6169,7 +6195,7 @@ class Component extends DCLogic {
         const scBuild = scItem ? ((scItem.shots || []).find((x) => x.build) || {}).build || '' : '';
         if (this._scLastKey !== scI + ':' + scBuild) { this._scLastKey = scI + ':' + scBuild; clearTimeout(this._sc3dT); if (this.state.sc3d || this.state.scP) setTimeout(() => { this.scSwap(false); this.setState({ sc3d: false, scP: 0, scDrag: false }); }, 0); if (this.state.scShot) setTimeout(() => this.setState({ scShot: '' }), 0); }
         const scHero = scItem ? (scItem.shots || []).find((x) => x.hero) || (scItem.shots || [])[0] || {} : {}, sc3 = !!(scBuild || scHero.lay);
-        const scShots = scItem ? (() => { const L = (scItem.shots || []).filter((x) => !x.build); const hi = Math.max(0, L.findIndex((x) => x.hero)); return L.map((x, i) => { const side = i < hi ? 1 : i > hi ? -1 : 0; return { fig: x.trigger ? 'trigger' : i === hi ? 'hero' : 'side', hover: x.trigger ? () => this.scHover() : x.lay ? () => this.scHover(x.lay) : null, go: x.trigger ? (e) => { if (e) e.stopPropagation(); this.scOpen(true); } : x.lay ? (e) => { if (e) e.stopPropagation(); if (!this.state.sc3d) this.scOpenShot(x.lay); } : null, cur: x.trigger || x.lay ? 'pointer' : 'default', deck: !scBuild && i === hi && scHero.lay ? this.state.scShot || scHero.lay : '', flat: this.state.sc3d && !scBuild && i === hi ? '0' : '1', pe: this.state.sc3d && (scBuild || i !== hi) ? 'none' : 'auto', curDisp: x.trigger ? 'block' : 'none', src: x.src, alt: x.alt || '', badge: x.badge || '', badgeDisp: x.badge ? 'block' : 'none', badgeTop: x.badgeTop || '14%', h: i === hi ? '86%' : '70%', z: i === hi ? 2 : 1, op: (this.state.sc3d && (scBuild || i !== hi)) ? '0' : (i === hi ? '1' : '.82'), tf: side === 0 ? 'none' : 'rotateY(' + (side * 9) + 'deg)', marks: (x.marks || []).map((m) => ({ l: m.l, t: m.t, w: m.w, h: m.h, label: m.label, ll: m.lp === 'right' || m.lp === 'below-right' ? 'auto' : '-2px', lr: m.lp === 'right' || m.lp === 'below-right' ? '-2px' : 'auto', lt: m.lp === 'below' || m.lp === 'below-right' ? 'calc(100% + 5px)' : 'auto', lb: m.lp === 'below' || m.lp === 'below-right' ? 'auto' : 'calc(100% + 5px)', c: m.sec ? '#ffffff' : 'var(--accent)', bs: m.sec ? 'dashed' : 'solid', r: '10px', glow: m.sec ? 'none' : '0 0 22px color-mix(in srgb, var(--accent) 45%, transparent)' })) }; }); })() : [];
+        const scShots = scItem ? (() => { const L = (scItem.shots || []).filter((x) => !x.build); const hi = Math.max(0, L.findIndex((x) => x.hero)); return L.map((x, i) => { const side = i < hi ? 1 : i > hi ? -1 : 0; return { lay: x.lay || '', fig: x.trigger ? 'trigger' : i === hi ? 'hero' : 'side', hover: x.trigger ? () => this.scHover() : x.lay ? () => this.scHover(x.lay) : null, go: x.trigger ? (e) => { if (e) e.stopPropagation(); this.scOpen(true); } : x.lay ? (e) => { if (e) e.stopPropagation(); if (!this.state.sc3d) this.scOpenShot(x.lay); } : null, cur: x.trigger || x.lay ? 'pointer' : 'default', deck: !scBuild && i === hi && scHero.lay ? this.state.scShot || scHero.lay : '', flat: this.state.sc3d && !scBuild && i === hi ? '0' : '1', pe: this.state.sc3d && (scBuild || i !== hi) ? 'none' : 'auto', curDisp: x.trigger ? 'block' : 'none', src: x.src, alt: x.alt || '', badge: x.badge || '', badgeDisp: x.badge ? 'block' : 'none', badgeTop: x.badgeTop || '14%', h: i === hi ? '86%' : '70%', z: i === hi ? 2 : 1, op: (this.state.sc3d && (scBuild || i !== hi)) ? '0' : (i === hi ? '1' : '.82'), tf: side === 0 ? 'none' : 'rotateY(' + (side * 9) + 'deg)' }; }); })() : [];
         return {
           scBuildDisp: scBuild ? 'block' : 'none', scDeckX: (() => { const p = this.state.scP ?? (this.state.sc3d ? 1 : 0); return p > 0 ? (this.state.scTx != null ? (this.state.scTx * p).toFixed(1) + 'px ' + (5 * p).toFixed(2) + '%' : (148 * p) + '% ' + (5 * p) + '%') : '0 0'; })(), scP: String(this.state.scP ?? (this.state.sc3d ? 1 : 0)), scDrag: this.state.scDrag ? '1' : '0', scHintDisp: scBuild && !this.state.sc3d ? 'block' : 'none', sc3d: this.state.sc3d ? '1' : '0', sc3dTitle: this.state.sc3d ? 'The start screen, in layers. Click to flatten it back' : 'The workout start screen. Click to see how it is built, layer by layer', sc3dToggle: () => this.scToggle(), sc3dHover: () => this.scHover(),
           scGradDisp: scItem && this.device === 'Desktop' ? 'block' : 'none',

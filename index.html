@@ -5574,7 +5574,7 @@ class Component extends DCLogic {
     const FULL = 0.4;
     a._base = FULL * 0.5; a.volume = this.eff(a._base); try { a.currentTime = 0; } catch (e) {}
     this._musicWanted = true;
-    // timeline from the moment the music actually starts: +2s second sound, +10s music stops and the third sound plays
+    // the lift-off sound is timed from the trigger; everything after it is timed from the flight clip itself (introFlightSfx)
     const rampIn = () => {
       // starts at half volume and rises smoothly to full over 3s
       const t0 = performance.now(); clearInterval(this._musicFade);
@@ -5582,27 +5582,13 @@ class Component extends DCLogic {
     };
     const schedule = () => {
       clearTimeout(this._mus2T); clearTimeout(this._mus10T);
-      // +4s lift-off pair, +10s scratch (cuts the music), +12s follow-up
-      // lift-off: 1s after the music, starts at 60% of its level and swells to full
+      // lift-off: its first 2s are nearly silent and it peaks as he takes off; starts at 60% of its level and swells to full
       this._mus2T = setTimeout(() => {
         this.introSfx(AT2, 0.36); const x = this._sfx[AT2]; const t1 = performance.now(); clearInterval(this._liftFade);
         this._liftFade = setInterval(() => { const p = Math.min(1, (performance.now() - t1) / 2000); if (x) { x._base = 0.6 * (0.6 + 0.4 * p); x.volume = this.eff(x._base); } if (p >= 1) clearInterval(this._liftFade); }, 40);
-      }, 2500);
-      clearTimeout(this._mus5T); this._mus5T = setTimeout(() => this.introSfx('https://static.wixstatic.com/mp3/59d370_703c865a980a4ce294515a2d273f88f7.mp3', 0.6), 6500);
-      this._mus10T = setTimeout(() => { a.pause(); this._musicWanted = false; this.introSfx(AT10, 0.6); }, 9000);
-      clearTimeout(this._mus12T); this._mus12T = setTimeout(() => {
-        // the scream repeats until he hits the ground
-        const u = 'https://static.wixstatic.com/mp3/59d370_d7fefc8e6413492a99480c10d1218931.mp3';
-        // two copies take turns, each restarting just before the silent tail, so the scream never drops out before impact
-        this._screamLoop = true; let turn = 0;
-        const again = () => { if (!this._screamLoop || this._impactDone) return; const key = u + (turn++ % 2 ? '#b' : ''); this.introSfx(key, 0.336); clearTimeout(this._screamT); this._screamT = setTimeout(again, turn === 1 ? 5200 : 4600); };
-        again();
-      }, 10500);
-      // one second of this, a second before the scream
-      clearTimeout(this._mus95T); clearTimeout(this._mus95Off);
-      this._mus95T = setTimeout(() => { const u = 'https://static.wixstatic.com/mp3/59d370_c526012e94e44a4f87e703796fc1a4ba.mp3'; this.introSfx(u, 0.6); this._mus95Off = setTimeout(() => { const x = this._sfx && this._sfx[u]; if (x) x.pause(); }, 1000); }, 8500);
+      }, 400);
     };
-    // the melody itself starts 1s after the trigger; every other sound keeps its timing from the trigger
+    // the melody itself starts 1s after the trigger
     schedule();
     clearTimeout(this._musStartT);
     this._musStartT = setTimeout(() => {
@@ -5613,6 +5599,25 @@ class Component extends DCLogic {
         window.addEventListener('pointerdown', go, true); window.addEventListener('keydown', go, true);
       });
     }, 1000);
+  }
+  // every sound after take-off, in milliseconds from the moment the flight clip starts
+  introFlightSfx() {
+    if (this._introSilenced) return;
+    const a = this._music;
+    clearTimeout(this._mus10T);
+    clearTimeout(this._mus5T); this._mus5T = setTimeout(() => this.introSfx('https://static.wixstatic.com/mp3/59d370_703c865a980a4ce294515a2d273f88f7.mp3', 0.6), 900);
+    this._mus10T = setTimeout(() => { if (a) a.pause(); clearTimeout(this._musStartT); this._musicWanted = false; this.introSfx('https://static.wixstatic.com/mp3/59d370_7309aa04f5e04d8b948cff9322bb38ab.mp3', 0.6); }, 3400);
+    clearTimeout(this._mus12T); this._mus12T = setTimeout(() => {
+      // the scream repeats until he hits the ground
+      const u = 'https://static.wixstatic.com/mp3/59d370_d7fefc8e6413492a99480c10d1218931.mp3';
+      // two copies take turns, each restarting just before the silent tail, so the scream never drops out before impact
+      this._screamLoop = true; let turn = 0;
+      const again = () => { if (!this._screamLoop || this._impactDone) return; const key = u + (turn++ % 2 ? '#b' : ''); this.introSfx(key, 0.168); clearTimeout(this._screamT); this._screamT = setTimeout(again, turn === 1 ? 5200 : 4600); };
+      again();
+    }, 4900);
+    // one second of this, a second before the scream
+    clearTimeout(this._mus95T); clearTimeout(this._mus95Off);
+    this._mus95T = setTimeout(() => { const u = 'https://static.wixstatic.com/mp3/59d370_c526012e94e44a4f87e703796fc1a4ba.mp3'; this.introSfx(u, 0.6); this._mus95Off = setTimeout(() => { const x = this._sfx && this._sfx[u]; if (x) x.pause(); }, 1000); }, 2900);
   }
   introMusicStop() {
     this._musicWanted = false;
@@ -5755,11 +5760,10 @@ class Component extends DCLogic {
     const v = this.rootRef.current && this.rootRef.current.querySelector('[data-flyvid]');
     if (v) {
       try { v.currentTime = 0; } catch (e) {}
-      v.loop = false; v.muted = true; v.defaultPlaybackRate = 4; v.playbackRate = 4; v.pause();
-      clearTimeout(this._flyStartT); this._flyStartT = setTimeout(() => { v.play().catch(() => {}); }, 3500);
+      v.loop = false; v.muted = true; v.pause();
       this.introMusicStart();
       const v2 = this.rootRef.current.querySelector('[data-flyvid2]');
-      if (v2) { v2.style.opacity = '0'; try { v2.currentTime = 0; } catch (e) {} v2.pause(); }
+      if (v2) { v2.style.opacity = '0'; v2.preload = 'auto'; try { v2.currentTime = 0; } catch (e) {} v2.pause(); }
       const v3 = this.rootRef.current.querySelector('[data-flyvid3]');
       if (v3) { v3.style.opacity = '0'; try { v3.currentTime = 0; } catch (e) {} v3.pause(); }
       const toFall = () => {
@@ -5878,11 +5882,11 @@ class Component extends DCLogic {
       };
       if (v2) v2.addEventListener('ended', toFall);
       const toLeave = () => {
-        v.removeEventListener('ended', toLeave);
         if (!v2) return;
         v2.muted = true; v2.loop = false; v2.defaultPlaybackRate = 4; v2.playbackRate = 4;
         try { v2.currentTime = 0; } catch (e) {}
-        v2.play().then(() => { v2.style.opacity = '1'; v.style.opacity = '0'; }).catch(() => { v2.style.opacity = '1'; v.style.opacity = '0'; });
+        const away = () => { v2.style.opacity = '1'; v.style.opacity = '0'; this.introFlightSfx(); };
+        v2.play().then(away).catch(away);
         if (this.device !== 'Desktop') {
           // mobile: the frame follows him up to the top of the screen during the clip's last 700ms
           cancelAnimationFrame(this._leaveRaf);
@@ -5890,8 +5894,8 @@ class Component extends DCLogic {
           this._leaveRaf = requestAnimationFrame(tick);
         } else this.setState({ introLeft: true });
       };
-      const again = () => { v.removeEventListener('ended', again); try { v.currentTime = 0; } catch (e) {} v.playbackRate = 4; v.play().catch(() => {}); v.addEventListener('ended', toLeave); };
-      v.addEventListener('ended', again);
+      // he rises into view on a still first frame, then flies straight off
+      clearTimeout(this._flyStartT); this._flyStartT = setTimeout(toLeave, 3500);
     }
     clearTimeout(this._starsT);
     this._starsT = setTimeout(() => this.introStars(), 1000);

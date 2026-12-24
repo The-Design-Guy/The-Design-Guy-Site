@@ -338,7 +338,8 @@ html[data-vwbar="hide"]::-webkit-scrollbar,html[data-vwbar="hide"] body::-webkit
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] > [data-ovbig],[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] > [data-ovbigclip] > [data-ovbig2]{display:block !important;left:auto !important;right:40px !important;top:40px !important;bottom:auto !important;z-index:0 !important;font-size:calc((100vw - 180px) * .86) !important}
 /* over the picture the number is white */
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] > [data-ovbigclip]{z-index:2 !important;clip-path:inset(calc(100% - min(78vw,100% - 330px)) 0 0 0) !important}
-[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] > [data-ovbigclip] > [data-ovbig2]{color:rgba(255,255,255,.75) !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] > [data-ovbigclip] > [data-ovbig2]{color:rgba(255,255,255,.4) !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P2 Overview"][data-ovsec] > [data-ovbig]{color:color-mix(in srgb, var(--accent) 32%, transparent) !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-pjh1] + p{max-width:calc((100% - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px)) !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-herofade]{-webkit-mask-image:none !important;mask-image:none !important}
 @keyframes scClick{0%,60%{opacity:0;transform:scaleY(.3) translateY(4px)}66%{opacity:1;transform:scaleY(1) translateY(0)}80%{opacity:0;transform:scaleY(1) translateY(-4px)}100%{opacity:0}}
@@ -481,7 +482,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 /* THE 15 on tablet, section 3: lead in columns 1-3, the ring with its labels fills columns 4-6, the figure stands in front of it */
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-ringviz]{container-type:size;overflow:visible !important;background:none !important;--rzcol:calc((100cqw - 2 * var(--margin,40px) - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px));--rzw:calc(var(--rzcol) * 1.51);--rzx:calc(100cqw - var(--margin,40px) - var(--rzcol) * .534);--rzy:53%;--rzdgh:calc(var(--rzfree,340px) * 1.38);--rzdgb:calc(var(--rzfree,340px) * -.54);--rzdgl:calc(var(--margin,40px) + var(--rzcol) * .93 - var(--rzdgh) * .47);--rzbs:.7}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-pmedia]{overflow:visible !important;clip-path:inset(-200px -40px 0 -40px);border-radius:0 !important;pointer-events:none}
-[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-rzhint]{left:calc(100% - var(--margin,40px) - (100% - 2 * var(--margin,40px) - 5 * var(--gutter,20px)) / 12) !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-prtail] > div:last-of-type p,[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-prtail] > div:nth-last-child(3) p{max-width:calc((100% - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px)) !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] h2 + p{max-width:calc((100% - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px)) !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-pfit] > h2{margin-top:46px !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-prtail] > div{padding:clamp(10px,calc((100dvh - 740px) * .06),22px) 0 !important}
@@ -542,7 +543,10 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-parthint] i{width:9px;height:9px;margin-top:-3px;background:url(./icons/down-chevron.svg) center/contain no-repeat;filter:invert(1);animation:chev 600ms linear infinite}
 [data-parthint] i:nth-of-type(2){animation-delay:200ms}
 [data-parthint] i:nth-of-type(3){animation-delay:400ms}
-[data-parthint]:not([data-dev="Desktop"]) img{display:none}
+/* tablet and mobile: only the scrolling hand, never the mouse or its arrows */
+[data-parthint]:not([data-dev="Desktop"]) :is(img,i){display:none}
+[data-parthint] [data-hand]{display:block;position:relative;width:34px;height:64px;color:#f5f5f5;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
+[data-parthint][data-dev="Desktop"] [data-hand]{display:none}
 [data-parthint][data-dev="Mobile"]{bottom:64px}
 /* next project: its picture, on the right on wide screens and full width on phones and tablets */
 [data-nxcover]{position:absolute;top:0;right:0;bottom:0;left:0;display:block;overflow:hidden}
@@ -908,7 +912,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
       <span style="font-family:Karantina;font-weight:700;font-size:min(8vw,12vh);letter-spacing:1px;color:var(--text)">OK, MOVING ON...</span>
     </div>
     <div data-introhint="1" aria-hidden="true" style="position:absolute;left:50%;bottom:var(--introhintb,40px);transform:translateX(-50%);z-index:50;opacity:{{ introHintOp }};pointer-events:none;transition:opacity .8s ease;display:flex;align-items:flex-end;justify-content:center;background:transparent;border:none;padding:8px">
-      <span style="display:var(--intromouse,block);position:relative;width:26px;height:40px;border:2px solid #f5f5f5;border-radius:14px;box-sizing:border-box"><span data-k3anim="1" style="position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#f5f5f5;display:block;animation:k3Wheel 1.6s ease-in-out infinite"></span></span>
+      <span style="display:var(--intromouse,block);position:relative;width:26px;height:40px"><svg viewBox="0 0 26 40" fill="none" stroke="#f5f5f5" stroke-width="2.25" style="position:absolute;inset:0;width:100%;height:100%"><rect x="1.125" y="1.125" width="23.75" height="37.75" rx="12.8"></rect></svg><span data-k3anim="1" style="position:absolute;left:50%;top:9px;width:4.25px;height:8px;margin-left:-2.125px;border-radius:2.125px;background:#f5f5f5;display:block;animation:k3Wheel 1.6s ease-in-out infinite"></span></span>
       <span style="display:var(--introhand,none);position:relative;width:34px;height:64px;color:#f5f5f5">
         <span data-k3anim="1" style="position:absolute;left:50%;bottom:0;width:1.5px;margin-left:1px;border-radius:2px;background:#f5f5f5;display:block;animation:k3SwipeLine 1.8s cubic-bezier(.4,0,.2,1) infinite"></span>
         <svg data-k3anim="1" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:50%;top:0;margin-left:-13px;transform-origin:40% 20%;animation:k3SwipeHand 1.8s cubic-bezier(.4,0,.2,1) infinite"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"></path><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5"></path><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"></path><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"></path></svg>
@@ -1024,7 +1028,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 
   <section data-homesec="1" data-reelsection="1" data-seckey="manifesto" style="position:relative;background:var(--bgfill,var(--ink));color:var(--text);height:calc(var(--vh,100dvh) - var(--headh,76px));display:flex;align-items:center;padding:var(--reelgut,24px) 0">
     <div data-reelhint="1" onClick="{{ hintNext }}" role="button" aria-label="Next section" style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:var(--reelhintdisp,none);flex-direction:column;align-items:center;gap:8px;opacity:0;transition:opacity .8s ease;cursor:pointer;z-index:4">
-      <img src="./icons/mouse.svg" alt="" style="width:33px;height:33px;filter:invert(1);opacity:.75">
+      <img src="./icons/mouse-line.svg" alt="" style="width:33px;height:33px;filter:invert(1);opacity:.75">
       <span style="display:flex;flex-direction:column;align-items:center;gap:0;line-height:0">
         <img src="./icons/down-chevron.svg" alt="" style="width:9px;height:9px;margin-top:-3px;filter:invert(1);animation:chev 600ms linear infinite;animation-delay:0ms">
         <img src="./icons/down-chevron.svg" alt="" style="width:9px;height:9px;margin-top:-3px;filter:invert(1);animation:chev 600ms linear infinite;animation-delay:200ms">
@@ -1349,7 +1353,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
   <section data-projsec="1" data-screen-label="P1 Hero" data-seckey="p-hero" style="position:relative;z-index:2;height:calc(var(--vh,100dvh) - var(--headh,76px));overflow:visible;background:var(--bgfill,var(--ink));color:var(--text)">
     <sc-if value="{{ pj.hero.phone }}" hint-placeholder-val="{{ false }}"><img data-herofam="1" data-isrc="./images/the15/hero-family-cartoon.webp" alt="" decoding="async" style="position:absolute;bottom:40px;left:calc(var(--famx,48%) + 300px);height:var(--famh,43.2%);width:auto;transform:translateX(-50%);z-index:1;pointer-events:none;display:var(--famdisp,block);filter:drop-shadow(0 0 60px rgba(0,0,0,.8)) drop-shadow(0 30px 70px rgba(0,0,0,.55))" /></sc-if>
     <div onClick="{{ pj.hero.nextSec }}" role="button" aria-label="Scroll to the next section" style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:var(--pjmouse,flex);flex-direction:column;align-items:center;gap:8px;opacity:{{ pj.hero.hintOp }};pointer-events:{{ pj.hero.hintPe }};transition:opacity .8s ease;cursor:pointer;z-index:6">
-      <img src="./icons/mouse.svg" alt="" style="width:33px;height:33px;filter:invert(1);opacity:.75" />
+      <img src="./icons/mouse-line.svg" alt="" style="width:33px;height:33px;filter:invert(1);opacity:.75" />
       <span style="display:flex;flex-direction:column;align-items:center;gap:0;line-height:0"><img src="./icons/down-chevron.svg" alt="" style="width:9px;height:9px;margin-top:-3px;filter:invert(1);animation:chev 600ms linear infinite;animation-delay:0ms" /><img src="./icons/down-chevron.svg" alt="" style="width:9px;height:9px;margin-top:-3px;filter:invert(1);animation:chev 600ms linear infinite;animation-delay:200ms" /><img src="./icons/down-chevron.svg" alt="" style="width:9px;height:9px;margin-top:-3px;filter:invert(1);animation:chev 600ms linear infinite;animation-delay:400ms" /></span>
     </div>
     <div style="display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));column-gap:var(--gutter,24px);padding:0 var(--margin,80px);height:100%;box-sizing:border-box">
@@ -1538,7 +1542,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
       </div>
     </div>
     <div data-rzhint="1" aria-hidden="true" style="position:absolute;left:50%;bottom:var(--rzhintb,32px);transform:translateX(-50%);z-index:50;opacity:0;pointer-events:none;transition:opacity .8s ease;display:flex;align-items:flex-end;justify-content:center;background:transparent;border:none;padding:8px">
-      <span style="display:var(--pjmouse,block);position:relative;width:26px;height:40px;border:2px solid #f5f5f5;border-radius:14px;box-sizing:border-box"><span data-k3anim="1" style="position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#f5f5f5;display:block;animation:k3Wheel 1.6s ease-in-out infinite"></span></span>
+      <span style="display:var(--pjmouse,block);position:relative;width:26px;height:40px"><svg viewBox="0 0 26 40" fill="none" stroke="#f5f5f5" stroke-width="2.25" style="position:absolute;inset:0;width:100%;height:100%"><rect x="1.125" y="1.125" width="23.75" height="37.75" rx="12.8"></rect></svg><span data-k3anim="1" style="position:absolute;left:50%;top:9px;width:4.25px;height:8px;margin-left:-2.125px;border-radius:2.125px;background:#f5f5f5;display:block;animation:k3Wheel 1.6s ease-in-out infinite"></span></span>
       <span style="display:var(--pjhand,none);position:relative;width:34px;height:64px;color:#f5f5f5">
         <span data-k3anim="1" style="position:absolute;left:50%;bottom:0;width:1.5px;margin-left:1px;border-radius:2px;background:#f5f5f5;display:block;animation:k3SwipeLine 1.8s cubic-bezier(.4,0,.2,1) infinite"></span>
         <svg data-k3anim="1" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:50%;top:0;margin-left:-13px;transform-origin:40% 20%;animation:k3SwipeHand 1.8s cubic-bezier(.4,0,.2,1) infinite"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"></path><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5"></path><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"></path><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"></path></svg>
@@ -3275,7 +3279,7 @@ class Component extends DCLogic {
     window.addEventListener('pointerdown', () => { const root = this.rootRef.current; if (root) root.setAttribute('data-partkey', '0'); }, { passive: true, capture: true });
     {
       const h = document.createElement('button'); h.type = 'button'; h.setAttribute('data-parthint', '1'); h.setAttribute('aria-label', 'Scroll to the next section');
-      h.innerHTML = '<img src="./icons/mouse.svg" alt="">' + '<i></i>'.repeat(3);
+      h.innerHTML = '<img src="./icons/mouse-line.svg" alt="">' + '<i></i>'.repeat(3) + '<span data-hand="1"><span data-k3anim="1" style="position:absolute;left:50%;bottom:0;width:1.5px;margin-left:1px;border-radius:2px;background:#f5f5f5;display:block;animation:k3SwipeLine 1.8s cubic-bezier(.4,0,.2,1) infinite"></span><svg data-k3anim="1" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:50%;top:0;margin-left:-13px;transform-origin:40% 20%;animation:k3SwipeHand 1.8s cubic-bezier(.4,0,.2,1) infinite"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"></path><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5"></path><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"></path><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"></path></svg></span>';
       h.onclick = () => { const i = this.currentSection(); this.glideTo(i + 1); };
       document.body.appendChild(h); this._partHint = h;
       this._partT = setInterval(() => this._partTick(), 200);
@@ -7605,6 +7609,8 @@ class Component extends DCLogic {
         if (sp) { this._partSeen.add(sp.cur); on = i < els.length - 1 && (sp.cur >= sp.n - 1 || this._partSeen.size >= sp.n); }
       }
     }
+    // a section with its own scroll hint never shows two
+    if (on && this.device !== 'Desktop' && this._partSec.querySelector('[data-rzhint]')) on = false;
     h.setAttribute('data-on', on ? '1' : '0'); h.setAttribute('data-dev', this.device); h.tabIndex = on ? 0 : -1;
   }
 

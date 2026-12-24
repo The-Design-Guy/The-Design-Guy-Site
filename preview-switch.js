@@ -15,7 +15,7 @@
 .pvstage{position:fixed;inset:0;z-index:100000;background:#2a2a2a;display:none}
 .pvstage.on{display:block}
 .pvframe{position:absolute;left:50%;top:50%;border:none;background:#101010;box-shadow:0 0 0 10px #050505,0 24px 80px rgba(0,0,0,.6)}
-@media (max-width:1023px){.pvsw,.pvstage{display:none !important}}`;
+@media (max-width:1024px){.pvsw,.pvstage{display:none !important}}`;
   document.head.appendChild(css);
   const bar = document.createElement('div');
   bar.className = 'pvsw'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Preview size');

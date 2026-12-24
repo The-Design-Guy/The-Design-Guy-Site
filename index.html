@@ -326,6 +326,14 @@ html[data-vwbar="hide"]::-webkit-scrollbar,html[data-vwbar="hide"] body::-webkit
 [data-view][data-dev="Tablet"] > #intro{height:var(--vh,100dvh) !important;margin-top:calc(-1 * var(--headh,64px));--stickyh:0px;--introhintb:20px}
 [data-view][data-dev="Desktop"] > #intro{height:var(--vh,100dvh) !important;margin-top:calc(-1 * var(--headh,76px))}
 [data-intro="wave"] [data-stickybar],[data-view]:has(> header[data-hdrintro="1"]) [data-stickybar]{display:none !important}
+/* "this screen opens" sign: rings that run inward to a dot, on every screen whose 3D was not opened yet (the hand or arrow taps on the next one) */
+@keyframes scInward{0%{transform:scale(1);opacity:0}25%{opacity:1}100%{transform:scale(.24);opacity:0}}
+[data-scgo]{position:absolute;left:52%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.72) 0%,rgba(0,0,0,.5) 60%,transparent 72%);pointer-events:none;z-index:1}
+[data-scgo]::before,[data-scgo]::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1.5px solid var(--accent);animation:scInward 2.4s cubic-bezier(.4,0,.6,1) infinite}
+[data-scgo]::after{animation-delay:1.2s}
+[data-scgo] > i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--accent)}
+[data-dev="Mobile"] [data-scgo]{width:34px;height:34px;margin:-17px 0 0 -17px}
+@media (prefers-reduced-motion:reduce){[data-scgo]::before{animation:none}[data-scgo]::after{display:none}}
 @keyframes scTap{0%{transform:translate(46px,54px);opacity:0}15%{opacity:1}55%{transform:translate(0,0);opacity:1}62%{transform:translate(0,0) scale(.85)}70%{transform:translate(0,0);opacity:1}90%,100%{transform:translate(0,0);opacity:0}}
 /* the "click here" hint on a picture: a mouse arrow on desktop, the scrolling hand on tablet and mobile */
 [data-schand]{filter:drop-shadow(0 0 1px #000) drop-shadow(0 2px 5px rgba(0,0,0,.9))}
@@ -1686,9 +1694,10 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
                 <div data-scflat="{{ sh.flat }}" style="position:absolute;inset:0">
                 <img data-isrc="{{ sh.src }}" alt="{{ sh.alt }}" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)" />
                 <span aria-hidden="true" style="display:{{ sh.badgeDisp }};position:absolute;left:0;right:0;top:{{ sh.badgeTop }};text-align:center;font-family:'Barlow Condensed',Karantina,sans-serif;font-weight:700;font-style:italic;font-size:clamp(20px,3.2cqh,40px);letter-spacing:.04em;color:#CAF70F;text-shadow:0 2px 14px rgba(0,0,0,.7);animation:lowBlink 1s steps(1,end) infinite;pointer-events:none">{{ sh.badge }}</span>
-                <span aria-hidden="true" style="display:{{ sh.curDisp }};position:absolute;left:52%;top:42%;width:0;height:0;pointer-events:none;z-index:2"><span style="position:absolute;left:0;top:0;width:0;height:0;rotate:-90deg"><span style="position:absolute;left:-1px;bottom:7px;width:2px;height:9px;border-radius:1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);transform-origin:50% 100%;animation:scClick 2.4s linear infinite"></span></span><span style="position:absolute;left:0;top:0;width:0;height:0;rotate:-135deg"><span style="position:absolute;left:-1px;bottom:7px;width:2px;height:9px;border-radius:1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);transform-origin:50% 100%;animation:scClick 2.4s linear infinite"></span></span><span style="position:absolute;left:0;top:0;width:0;height:0;rotate:180deg"><span style="position:absolute;left:-1px;bottom:7px;width:2px;height:9px;border-radius:1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);transform-origin:50% 100%;animation:scClick 2.4s linear infinite"></span></span></span>
-                <svg aria-hidden="true" data-schand="1" viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="display:{{ sh.curDisp }};position:absolute;left:52%;top:42%;width:44px;height:44px;margin:-5px 0 0 -17px;pointer-events:none;transform-origin:40% 12%;animation:scTap 2.4s cubic-bezier(.22,.8,.25,1) infinite"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"></path><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5"></path><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"></path><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"></path></svg>
-                <svg aria-hidden="true" data-scmouse="1" viewBox="0 0 24 24" style="display:{{ sh.curDisp }};position:absolute;left:52%;top:42%;width:clamp(26px,4.4cqh,40px);height:auto;pointer-events:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.7));animation:scCursor 2.4s cubic-bezier(.22,.8,.25,1) infinite"><path d="M5 3l14 7.5-6.2 1.6L10 18z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"></path></svg>
+                <span aria-hidden="true" data-scgo="1" style="display:{{ sh.goDisp }};top:{{ sh.goTop }}"><i></i></span>
+                <span aria-hidden="true" style="display:{{ sh.curDisp }};position:absolute;left:52%;top:{{ sh.goTop }};width:0;height:0;pointer-events:none;z-index:2"><span style="position:absolute;left:0;top:0;width:0;height:0;rotate:-90deg"><span style="position:absolute;left:-1px;bottom:7px;width:2px;height:9px;border-radius:1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);transform-origin:50% 100%;animation:scClick 2.4s linear infinite"></span></span><span style="position:absolute;left:0;top:0;width:0;height:0;rotate:-135deg"><span style="position:absolute;left:-1px;bottom:7px;width:2px;height:9px;border-radius:1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);transform-origin:50% 100%;animation:scClick 2.4s linear infinite"></span></span><span style="position:absolute;left:0;top:0;width:0;height:0;rotate:180deg"><span style="position:absolute;left:-1px;bottom:7px;width:2px;height:9px;border-radius:1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);transform-origin:50% 100%;animation:scClick 2.4s linear infinite"></span></span></span>
+                <svg aria-hidden="true" data-schand="1" viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="display:{{ sh.curDisp }};position:absolute;left:52%;top:{{ sh.goTop }};width:44px;height:44px;margin:-5px 0 0 -17px;pointer-events:none;transform-origin:40% 12%;animation:scTap 2.4s cubic-bezier(.22,.8,.25,1) infinite"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"></path><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5"></path><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"></path><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"></path></svg>
+                <svg aria-hidden="true" data-scmouse="1" viewBox="0 0 24 24" style="display:{{ sh.curDisp }};position:absolute;left:52%;top:{{ sh.goTop }};width:clamp(26px,4.4cqh,40px);height:auto;pointer-events:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.7));animation:scCursor 2.4s cubic-bezier(.22,.8,.25,1) infinite"><path d="M5 3l14 7.5-6.2 1.6L10 18z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"></path></svg>
                 </div>
                 <sc-if value="{{ sh.deck }}" hint-placeholder-val="{{ false }}"><div data-ldeckwrap="1" data-scx="{{ sh.deck }}" data-scdrag="{{ pj.sy.scDrag }}" onClick="{{ pj.sy.sc3dToggle }}" title="The screen in layers. Click to flatten it back" style="position:absolute;inset:0;container-type:inline-size;perspective:1600px;cursor:pointer;translate:{{ pj.sy.scDeckX }}"><div data-ldeck="{{ pj.sy.sc3d }}" style="--p:{{ pj.sy.scP }};--u:calc(100cqw / 375);position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.22,.8,.25,1)"></div></div></sc-if>
               </figure>
@@ -4502,7 +4511,7 @@ class Component extends DCLogic {
       w.dataset.scxOn = key; deck.innerHTML = this.scDeckHtml(key);
     });
   }
-  scOpenShot(shot) { this.setState({ scShot: shot }, () => { this.scFill(); this.applyVideoSrc(); this.scOpen(true); }); }
+  scOpenShot(shot) { this.scSee(shot); this.setState({ scShot: shot }, () => { this.scFill(); this.applyVideoSrc(); this.scOpen(true); }); }
   // One screen in layers: a base plate (the screenshot without the parts being discussed) and the discussed parts
   // rebuilt above it with the app's own fonts and photos. Units are pixels of the 375 x 819 screen.
   scDeckHtml(key) {
@@ -4792,8 +4801,17 @@ class Component extends DCLogic {
   // hover (desktop) opens the layered screen; the click that often follows must not close it again
   scHover(shot) {
     if (this.device !== 'Desktop' || this.state.sc3d || this._scHold || Date.now() - (this._scAt || 0) < 500) return;
-    this._scByHover = true; this._scAt = Date.now();
-    if (shot) this.scOpenShot(shot); else this.scOpen(true);
+    // only a mouse that rests on a screen opens it: on its way to the next screen it passes over this one
+    const key = shot || 'build';
+    if (this._hvT && this._hvK === key) return;
+    clearTimeout(this._hvT); this._hvK = key;
+    this._hvT = setTimeout(() => {
+      this._hvT = 0;
+      const root = this.rootRef.current, on = root && root.querySelector(shot ? '[data-scfig][data-sclay="' + shot + '"]:hover' : '[data-scfig="trigger"]:hover,[data-scbox] [data-ldeckwrap]:hover');
+      if (!on || this.state.sc3d || this._scHold || Date.now() - (this._scAt || 0) < 500) return;
+      this._scByHover = true; this._scAt = Date.now();
+      if (shot) this.scOpenShot(shot); else this.scOpen(true);
+    }, 130);
   }
   // everything that belongs to the pictures: where they stand in 2D, the opened layers and their labels
   scInside(x, y) {
@@ -4821,7 +4839,10 @@ class Component extends DCLogic {
     this._scHold = this.state.sc3d;
     this.scOpen(!this.state.sc3d);
   }
+  // screens whose 3D was opened already lose their "this screen opens" sign
+  scSee(lay) { if (!(this.state.scSeen || {})[lay]) this.setState((s) => ({ scSeen: { ...(s.scSeen || {}), [lay]: 1 } })); }
   scOpen(want) {
+    if (want) { const w = this.scWrap(); if (w && !w.hasAttribute('data-scx')) this.scSee('build'); }
     this._scAt = Date.now(); this._scArmed = !!this._scByHover; this._scByHover = false;
     if (!this._scMoveOn) { this._scMoveOn = (e) => this.scMove(e); document.addEventListener('pointermove', this._scMoveOn, { passive: true }); }
     if (want && !this.state.scModesOn) this.setState({ scModesOn: true });
@@ -6464,7 +6485,7 @@ class Component extends DCLogic {
         const scBuild = scItem ? ((scItem.shots || []).find((x) => x.build) || {}).build || '' : '';
         if (this._scLastKey !== scI + ':' + scBuild) { this._scLastKey = scI + ':' + scBuild; clearTimeout(this._sc3dT); if (this.state.sc3d || this.state.scP) setTimeout(() => { this.scSwap(false); this.setState({ sc3d: false, scP: 0, scDrag: false }); }, 0); if (this.state.scShot) setTimeout(() => this.setState({ scShot: '' }), 0); }
         const scHero = scItem ? (scItem.shots || []).find((x) => x.hero) || (scItem.shots || [])[0] || {} : {}, sc3 = !!(scBuild || scHero.lay);
-        const scShots = scItem ? (() => { const L = (scItem.shots || []).filter((x) => !x.build); const hi = Math.max(0, L.findIndex((x) => x.hero)); return L.map((x, i) => { const side = i < hi ? 1 : i > hi ? -1 : 0; return { lay: x.lay || '', fig: x.trigger ? 'trigger' : i === hi ? 'hero' : 'side', hover: x.trigger ? () => this.scHover() : x.lay ? () => this.scHover(x.lay) : null, go: x.trigger ? (e) => { if (e) e.stopPropagation(); this.scOpen(true); } : x.lay ? (e) => { if (e) e.stopPropagation(); if (!this.state.sc3d && Date.now() - (this._scAt || 0) > 600) this.scOpenShot(x.lay); } : null, cur: x.trigger || x.lay ? 'pointer' : 'default', deck: !scBuild && i === hi && scHero.lay ? this.state.scShot || scHero.lay : '', flat: this.state.sc3d && !scBuild && i === hi ? '0' : '1', pe: this.state.sc3d && (scBuild || i !== hi) ? 'none' : 'auto', curDisp: x.trigger ? 'block' : 'none', src: x.src, alt: x.alt || '', badge: x.badge || '', badgeDisp: x.badge ? 'block' : 'none', badgeTop: x.badgeTop || '14%', h: i === hi ? '86%' : '70%', z: i === hi ? 2 : 1, op: (this.state.sc3d && (scBuild || i !== hi)) ? '0' : (i === hi ? '1' : '.82'), tf: side === 0 ? 'none' : 'rotateY(' + (side * 9) + 'deg)' }; }); })() : [];
+        const scShots = scItem ? (() => { const L = (scItem.shots || []).filter((x) => !x.build); const hi = Math.max(0, L.findIndex((x) => x.hero)); const seen = this.state.scSeen || {}, opens = (x) => !!x && !!(x.trigger || x.lay) && !seen[x.lay || 'build'], next = opens(L[hi]) ? hi : L.findIndex(opens); return L.map((x, i) => { const side = i < hi ? 1 : i > hi ? -1 : 0; return { goDisp: opens(x) ? 'block' : 'none', goTop: x.trigger ? '60%' : i !== hi && L.length > 2 ? '64%' : '50%', lay: x.lay || '', fig: x.trigger ? 'trigger' : i === hi ? 'hero' : 'side', hover: x.trigger ? () => this.scHover() : x.lay ? () => this.scHover(x.lay) : null, go: x.trigger ? (e) => { if (e) e.stopPropagation(); this.scOpen(true); } : x.lay ? (e) => { if (e) e.stopPropagation(); if (!this.state.sc3d && Date.now() - (this._scAt || 0) > 600) this.scOpenShot(x.lay); } : null, cur: x.trigger || x.lay ? 'pointer' : 'default', deck: !scBuild && i === hi && scHero.lay ? this.state.scShot || scHero.lay : '', flat: this.state.sc3d && !scBuild && i === hi ? '0' : '1', pe: this.state.sc3d && (scBuild || i !== hi) ? 'none' : 'auto', curDisp: i === next ? 'block' : 'none', src: x.src, alt: x.alt || '', badge: x.badge || '', badgeDisp: x.badge && !(x.trigger && seen.build) ? 'block' : 'none', badgeTop: x.badgeTop || '14%', h: i === hi ? '86%' : '70%', z: i === hi ? 2 : 1, op: (this.state.sc3d && (scBuild || i !== hi)) ? '0' : (i === hi ? '1' : '.82'), tf: side === 0 ? 'none' : 'rotateY(' + (side * 9) + 'deg)' }; }); })() : [];
         return {
           scBuildDisp: scBuild ? 'block' : 'none', scDeckX: (() => { const p = this.state.scP ?? (this.state.sc3d ? 1 : 0); return p > 0 ? (this.state.scTx != null ? (this.state.scTx * p).toFixed(1) + 'px ' + ((this.device === 'Tablet' ? -3.5 : 5) * p).toFixed(2) + '%' : (148 * p) + '% ' + (5 * p) + '%') : '0 0'; })(), scP: String(this.state.scP ?? (this.state.sc3d ? 1 : 0)), scDrag: this.state.scDrag ? '1' : '0', scHintDisp: scBuild && !this.state.sc3d ? 'block' : 'none', sc3d: this.state.sc3d ? '1' : '0', sc3dTitle: this.state.sc3d ? 'The start screen, in layers. Click to flatten it back' : 'The workout start screen. Click to see how it is built, layer by layer', sc3dToggle: (e) => { if (e) e.stopPropagation(); this.scToggle(); }, sc3dHover: () => this.scHover(),
           scGradDisp: scItem && this.device === 'Desktop' ? 'block' : 'none',

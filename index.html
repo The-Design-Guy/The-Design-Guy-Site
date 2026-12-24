@@ -663,6 +663,8 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Mobile"] [data-screen-label="P7 Impact"]:not([data-imphone="1"]) [data-imtxt] > :last-child{font-size:12px !important;line-height:1.3 !important}
 [data-dev="Mobile"][data-pjid="the-15-project"] [data-screen-label="P4 System"] h2 + p{display:none}
 [data-dev="Mobile"][data-pjid="the-15-project"] [data-scbox]{inset:max(-104px,calc(264px + 100vw - 100dvh)) 0 132px 0 !important}
+/* phone held sideways: the mobile design, sized for the short wide screen */
+@media (min-width:561px){[data-view][data-dev="Mobile"] > #intro{--vh:100dvh;height:100dvh !important}[data-dev="Mobile"][data-pjid="the-15-project"] [data-scbox]{inset:0 0 100px 0 !important}[data-dev="Mobile"][data-pjid="the-15-project"] [data-syol][data-sycm]{padding-top:84px !important}[data-dev="Mobile"][data-pjid="the-15-project"] [data-scbox] button[aria-label*="rev"]{left:96px !important}[data-dev="Mobile"] [data-clsl]{align-items:flex-start !important;justify-content:flex-end !important;padding-right:var(--margin,20px)}[data-dev="Mobile"] [data-clsl] > div{width:330px !important}[data-dev="Mobile"] [data-ringviz] > div{width:270px !important}}
 }
 @media (max-height:740px){[data-dev="Desktop"] [data-screen-label="P5 Before After"] h2{font-size:calc(var(--font-h2) * .86) !important}[data-dev="Desktop"] [data-talkbody]{margin-top:24px !important}[data-dev="Desktop"] [data-talkcol]{padding-top:56px !important;padding-bottom:40px !important}}
 [data-svstrip] [data-title]{font-size:var(--svcardfs,clamp(16px,1.25vw,21px)) !important}
@@ -3407,6 +3409,7 @@ class Component extends DCLogic {
       if (!t) return;
       const dy = this._tY - t.clientY, dx = Math.abs(this._tX - t.clientX);
       this._tY = null;
+      if (this.phoneWide && this.state.introStage !== 'wave') return;
       if (Math.abs(dy) < 45 || dx > Math.abs(dy)) return;
       this.snapStep(dy > 0 ? 1 : -1);
     };
@@ -3417,6 +3420,8 @@ class Component extends DCLogic {
       const dy = this._tY - t.clientY;
       if (Math.abs(dy) <= Math.abs(this._tX - t.clientX)) return;
       if (!this.isProjectView && this.state.introStage === 'wave') return;
+      // a phone held sideways shows half a section at a time, so it scrolls like any page
+      if (this.phoneWide) return;
       // sections move one step per swipe, so the browser's own scrolling (and its momentum) would only land between two of them
       for (let x = e.target; x && x !== document.body && x.nodeType === 1; x = x.parentElement) {
         if (x.scrollHeight > x.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(x).overflowY)) return;
@@ -6980,7 +6985,9 @@ class Component extends DCLogic {
             const sT = sec.getBoundingClientRect().top;
             // full device width, exactly square, sitting right on top of the contact bar
             const room = lead && lead.offsetHeight && !md.querySelector('[data-scbox]') ? (lead.getBoundingClientRect().bottom - sT) / sc + 14 : 0;
-            const h = Math.round(Math.min(W, Math.max(240, sec.offsetHeight - 60 - room))), top = Math.round(sec.offsetHeight - 60 - h);
+            // held sideways the stage would cover the title, so it starts under it
+            const h2s = W > 560 && sec.querySelector('h2'), under = h2s ? (h2s.getBoundingClientRect().bottom - sT) / sc + 16 : 0;
+            const h = Math.round(Math.min(W, Math.max(240, sec.offsetHeight - 60 - Math.max(room, under)))), top = Math.round(sec.offsetHeight - 60 - h);
             md.style.setProperty('position', 'absolute', 'important'); md.style.setProperty('margin', '0', 'important');
             md.style.setProperty('left', '0px', 'important'); md.style.setProperty('top', top + 'px', 'important');
             md.style.setProperty('width', W + 'px', 'important'); md.style.setProperty('height', h + 'px', 'important');
@@ -7682,8 +7689,11 @@ class Component extends DCLogic {
   snapStep(dir) {
     this.closeInfoPanels();
     if (this._gliding) return;
-    const els = this.sectionEls, i = this.currentSection();
+    const els = this.sectionEls;
     if (this.tallStep(dir)) return;
+    // at the end of a section taller than the screen the next one is already nearer, but it was not reached yet
+    const off = this.headOffset(), at = els.filter((x) => x.offsetHeight && x.getBoundingClientRect().top <= off + 4).pop();
+    const i = at && at.id !== 'intro' && at.offsetHeight > window.innerHeight - off + 30 ? els.indexOf(at) : this.currentSection();
     if (this.partStep(els[i], dir)) return;
     const next = els[i + dir];
     if (next) {

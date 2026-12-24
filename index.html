@@ -331,15 +331,15 @@ html[data-vwbar="hide"]::-webkit-scrollbar,html[data-vwbar="hide"] body::-webkit
 /* THE 15 on tablet, section 2: same head spacing as the hero, text in columns 1-3, the whole wide picture across the bottom */
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] div[style*="display: grid;"]:has(> div[style*="grid-area: 1 / 1"] > p){margin-top:0 !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec] [data-ovnav2] ~ p,[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec] h2{max-width:calc((100% - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px)) !important}
-[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] [data-ovmedia]{left:0 !important;right:0 !important;top:auto !important;bottom:0 !important;height:min(78vw,calc(100% - 330px)) !important;z-index:1 !important;opacity:1 !important;filter:none !important;-webkit-mask-image:none !important;mask-image:none !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] [data-ovmedia]{left:0 !important;right:0 !important;top:auto !important;bottom:0 !important;height:min(78vw,calc(100% - 330px)) !important;height:round(up,min(78vw,calc(100% - 330px)),1px) !important;z-index:1 !important;opacity:1 !important;filter:none !important;-webkit-mask-image:none !important;mask-image:none !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec] h2{margin-top:46px !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec] [data-ovmedia] img{left:0 !important;right:0 !important;width:100% !important;object-position:50% 50% !important;transform-origin:50% 50% !important;filter:brightness(.92) !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] > div:not([data-ovbigclip]) > [data-ovbig2]{display:none !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] > [data-ovbig],[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] > [data-ovbigclip] > [data-ovbig2]{display:block !important;left:auto !important;right:40px !important;top:40px !important;bottom:auto !important;z-index:0 !important;font-size:calc((100vw - 180px) * .86) !important}
 /* over the picture the number is white */
-[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] > [data-ovbigclip]{z-index:2 !important;clip-path:inset(calc(100% - min(78vw,100% - 330px)) 0 0 0) !important}
-[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] > [data-ovbigclip] > [data-ovbig2]{color:rgba(255,255,255,.4) !important}
-[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P2 Overview"][data-ovsec] > [data-ovbig]{color:color-mix(in srgb, var(--accent) 32%, transparent) !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] > [data-ovbigclip]{z-index:2 !important;clip-path:inset(calc(100% - min(78vw,100% - 330px)) 0 0 0) !important;clip-path:inset(calc(100% - round(up,min(78vw,100% - 330px),1px)) 0 0 0) !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] > [data-ovbigclip] > [data-ovbig2]{color:rgba(255,255,255,.2) !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P2 Overview"][data-ovsec] > [data-ovbig]{color:color-mix(in srgb, var(--accent) 50%, transparent) !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-pjh1] + p{max-width:calc((100% - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px)) !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-herofade]{-webkit-mask-image:none !important;mask-image:none !important}
 @keyframes scClick{0%,60%{opacity:0;transform:scaleY(.3) translateY(4px)}66%{opacity:1;transform:scaleY(1) translateY(0)}80%{opacity:0;transform:scaleY(1) translateY(-4px)}100%{opacity:0}}
@@ -479,13 +479,32 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Mobile"] [data-imcard] [data-imtxt]{transform:none !important;gap:4px !important}
 [data-dev="Mobile"] [data-immore]{display:none !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P1 Hero"] [data-pfit]{position:relative;z-index:1;pointer-events:none}
-/* THE 15 on tablet, section 3: lead in columns 1-3, the ring with its labels fills columns 4-6, the figure stands in front of it */
-[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-ringviz]{container-type:size;overflow:visible !important;background:none !important;--rzcol:calc((100cqw - 2 * var(--margin,40px) - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px));--rzw:calc(var(--rzcol) * 1.51);--rzx:calc(100cqw - var(--margin,40px) - var(--rzcol) * .534);--rzy:53%;--rzdgh:calc(var(--rzfree,340px) * 1.38);--rzdgb:calc(var(--rzfree,340px) * -.54);--rzdgl:calc(var(--margin,40px) + var(--rzcol) * .93 - var(--rzdgh) * .47);--rzbs:.7}
+/* THE 15 on tablet, section 3: lead in columns 1-2, the ring with its labels fills columns 4-6, the figure stands in front of it */
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-ringviz]{container-type:size;overflow:visible !important;background:none !important;--rzcol:calc((100cqw - 2 * var(--margin,40px) - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px));--rzw:calc(var(--rzcol) * 1.51);--rzx:calc(100cqw - var(--margin,40px) - var(--rzcol) * .534);--rzy:53%;--rzdgh:calc((100cqh - 235px) * 1.58);--rzdgb:calc((100cqh - 235px) * -.56);--rzdgl:calc(var(--margin,40px) + var(--rzcol) * .93 - var(--rzdgh) * .47);--rzbs:.7}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-pmedia]{overflow:visible !important;clip-path:inset(-200px -40px 0 -40px);border-radius:0 !important;pointer-events:none}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-prtail] > div:last-of-type p,[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-prtail] > div:nth-last-child(3) p{max-width:calc((100% - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px)) !important}
-[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] h2 + p{max-width:calc((100% - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px)) !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] h2 + p{max-width:calc((100% - 5 * var(--gutter,20px)) / 3 + var(--gutter,20px)) !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-pfit] > h2{margin-top:46px !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-prtail] > div{padding:clamp(10px,calc((100dvh - 740px) * .06),22px) 0 !important}
+/* tablet, phones stage (design process): one background for the whole section, text in columns 1-3, steps in 4-6, phones across the full width */
+[data-dev="Tablet"] [data-projsec][data-scwide]{background:radial-gradient(90% 80% at 55% 60%,#151515 0%,#0b0b0b 70%) !important}
+[data-dev="Tablet"] [data-scwide] [data-pmedia]{background:none !important}
+[data-dev="Tablet"] [data-scwide] [data-scbox]{background:none !important;overflow:visible !important;border-radius:0 !important;padding:72px 0 28px !important}
+[data-dev="Tablet"] [data-scwide] [data-pfit] > h2{margin-top:46px !important}
+[data-dev="Tablet"] [data-scwide] h2 + p{max-width:calc((100% - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px)) !important}
+[data-dev="Tablet"] [data-scwide] [data-syol]{position:absolute !important;left:calc(50% + var(--gutter,20px) / 2) !important;right:var(--margin,40px) !important;top:92px !important;margin:0 !important;border-top:none !important}
+[data-dev="Tablet"] [data-scwide] [data-syol]{grid-template-columns:36px minmax(0,1fr) !important;column-gap:14px !important}
+[data-dev="Tablet"] [data-scwide] [data-syol]::before{left:36px !important}
+[data-dev="Tablet"] [data-scwide] [data-syol] > li > span:nth-child(3){grid-row:1 / span 2 !important;padding-top:7px !important}
+[data-dev="Tablet"] [data-scwide] [data-syol] > li > div[data-syexp]{grid-row:3 / span 4 !important}
+[data-dev="Tablet"] [data-scwide] [data-scbox] > div:first-child{left:var(--margin,40px) !important;top:0 !important}
+[data-dev="Tablet"] [data-scwide] [data-scbox] > button[aria-label="Previous step"]{left:4px !important}
+[data-dev="Tablet"] [data-scwide] [data-scbox] > button[aria-label="Next step"]{right:4px !important}
+[data-dev="Tablet"] [data-scwide] [data-scbox] > div:has(> [data-ldeckwrap]){gap:28px !important}
+[data-dev="Tablet"] [data-scwide] [data-scbox] > div > [data-ldeckwrap],[data-dev="Tablet"] [data-scwide] [data-scfig="hero"]{height:min(100%,84cqw) !important;max-height:none !important}
+[data-dev="Tablet"] [data-scwide] [data-scfig]:not([data-scfig="hero"]){height:min(84%,70cqw) !important;max-height:none !important}
+[data-dev="Tablet"] [data-scwide] [data-scbox] > div:has(> figure:nth-of-type(3)){gap:16px !important}
+[data-dev="Tablet"] [data-scwide] [data-scbox] > div:has(> figure:nth-of-type(3)) > [data-scfig]:not([data-scfig="hero"]){height:min(74%,62cqw) !important}
 [data-dev="Mobile"][data-pjid="the-15-project"] [data-screen-label="P4 System"] [data-pmedia]{overflow:visible !important}
 [data-dev="Mobile"][data-pjid="the-15-project"] [data-scbox]{inset:-104px 0 132px 0 !important;padding-left:34px !important}
 [data-dev="Mobile"][data-pjid="the-15-project"] [data-screen-label="P4 System"] [data-pfit]{pointer-events:none}
@@ -520,7 +539,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Tablet"] [data-clsl]{align-items:flex-start}
 [data-dev="Tablet"] [data-clsl] > div{width:min(72cqw,72cqh)}
 [data-dev="Desktop"] [data-imphone="1"] > div > :is([data-pfit],[data-imph],[data-imgrid]){grid-row:1}
-[data-imph]{grid-column:4 / 7;align-self:end;justify-self:end;box-sizing:border-box;height:min(calc(100% - 232px),39vw,720px);margin-bottom:80px;aspect-ratio:375 / 820;padding:7px;border-radius:34px;background:#000;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 30px 70px rgba(0,0,0,.6);position:relative;z-index:2}
+[data-imph]{grid-column:4 / 7;align-self:end;justify-self:center;box-sizing:border-box;height:min(calc(100% - 232px),39vw,calc(70vw - 480px),720px);margin-bottom:80px;aspect-ratio:375 / 820;padding:7px;border-radius:34px;background:#000;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 30px 70px rgba(0,0,0,.6);position:relative;z-index:2}
 [data-imph] > div{position:relative;width:100%;height:100%;border-radius:27px;overflow:hidden;background:#000}
 [data-imph] img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:opacity .5s ease}
 [data-dev="Desktop"] [data-imphone="1"] [data-pfit] > div:last-child{max-width:45%}
@@ -2710,7 +2729,6 @@ class Component extends DCLogic {
           if (rz && getComputedStyle(rz).display !== 'none') {
             md3.style.setProperty('left', '0', 'important'); md3.style.setProperty('top', '0', 'important'); md3.style.setProperty('width', '100%', 'important');
             md3.style.setProperty('height', Math.round(leadB + 40 + mh + 40) + 'px', 'important');
-            rz.style.setProperty('--rzfree', Math.round(mh + 80) + 'px');
           }
           md3._t3 = true;
         } else if (md3._t3) { { const tl = col3.querySelector('[data-prtail]'); if (tl && tl._t3) { tl.style.removeProperty('margin-top'); tl.style.removeProperty('padding-top'); tl._t3 = false; } } col3.style.removeProperty('grid-row'); g3.style.removeProperty('grid-template-rows'); ['margin-top', 'margin', 'height', 'align-self', 'width', 'aspect-ratio', 'max-width', 'position', 'left', 'top'].forEach((k) => md3.style.removeProperty(k)); md3._t3 = false; }
@@ -4558,6 +4576,7 @@ class Component extends DCLogic {
       const d = dot.getBoundingClientRect();
       return { x: (d.left + d.width / 2 - W.left) * k, y: (d.top + d.height / 2 - W.top) * k, off: (+c.getAttribute('data-ly') || 0) * wrap.offsetWidth / 375, spot: c.getAttribute('data-spot'), box: c.parentElement.getBoundingClientRect(), t: lab ? lab.textContent.trim() : '' };
     }).sort((a, b) => a.y - b.y);
+    if (this.scWideStage(wrap)) { this.scSideLabels(wrap, ov, items); return; }
     if (this.scPlusMode()) {
       // beside the element, so the spot never hides what it explains
       const sz = this.device === 'Mobile' ? 30 : 34;
@@ -4635,7 +4654,7 @@ class Component extends DCLogic {
       const p0 = this.state.scP ?? (this.state.sc3d ? 1 : 0);
       const wl0 = (R0.left - B.left) * kk - p0 * (this.state.scTx || 0);
       const lf = this._scL ?? 0;
-      return Math.round(box.offsetWidth / 2 - wl0 - (lf + this._scF) * w / 2);
+      return Math.round(box.offsetWidth * (this.scWideStage(wrap) ? .56 : .5) - wl0 - (lf + this._scF) * w / 2);
     }
     const R = wrap.getBoundingClientRect(); const t = this.scTarget(wrap);
     const p0 = this.state.scP ?? (this.state.sc3d ? 1 : 0);
@@ -4682,6 +4701,45 @@ class Component extends DCLogic {
   }
   scSwapLater() { clearTimeout(this._swT); this._swT = setTimeout(() => { if (this.state.sc3d) this.scSwap(true); }, 3000); }
   scSwap(on) { if (!on) clearTimeout(this._swT); if (!!this.state.scWoman !== on) this.setState({ scWoman: on }); }
+  // tablet stage across the full width: there is room beside the layers, so the labels are always written out, as on desktop
+  scWideStage(wrap) { return this.device === 'Tablet' && !!wrap.closest('[data-scwide]'); }
+  scSideLabels(wrap, ov, items) {
+    const box = wrap.closest('[data-scbox]'), W = wrap.getBoundingClientRect(), B = box.getBoundingClientRect(), k = (wrap.offsetWidth || 1) / (W.width || 1);
+    const at = (px) => (B.left + px - W.left) * k, G = 56 * k, fs = 14 * k;
+    const deck = [...wrap.querySelectorAll('[data-layer]')].map((l) => l.getBoundingClientRect());
+    const dL = (Math.min(...deck.map((d) => d.left)) - W.left) * k, dR = (Math.max(...deck.map((d) => d.right)) - W.left) * k, isR = (i) => !!i.spot && (i.box.left - W.left) * k > dL + (dR - dL) * .34;
+    ov.removeAttribute('data-coplus'); ov.style.pointerEvents = 'none'; ov.innerHTML = '';
+    const list = items.map((i) => {
+      const bl = (i.box.left - W.left) * k, br = (i.box.right - W.left) * k, right = isR(i), over = right && items.some((o) => o !== i && isR(o) && o.box.left > i.box.left + 4 && Math.abs(o.box.top - i.box.top) * k < i.box.height * k);
+      const e = document.createElement('span');
+      e.style.cssText = 'position:absolute;top:0;width:max-content;transform:translateY(-50%);font-family:Heebo,Manrope,sans-serif;font-weight:500;font-size:' + fs + 'px;line-height:1.3;color:#fff;text-align:left;text-shadow:0 1px 6px rgba(0,0,0,.8)';
+      e.textContent = i.t;
+      // an element with a neighbour on its right is marked from above, so its line does not run over the neighbour
+      const x = over ? (bl + br) / 2 : right ? br + 4 * k : i.spot ? bl - 2 * k : i.x, y = over ? (i.box.top - W.top) * k - 12 * k : i.spot === 'top' ? ((i.box.top + i.box.height / 2 - W.top) * k) : i.y;
+      const lx = right ? dR + 34 * k : at(0) + G, max = right ? at(box.offsetWidth) - G - lx : Math.min(x, dL + 40 * k) - 30 * k - lx;
+      e.style.left = lx + 'px'; e.style.maxWidth = Math.max(90 * k, max) + 'px'; ov.appendChild(e);
+      return { e, x, y, ly: over ? y - 22 * k : y, lx, right, w: e.offsetWidth, h: e.offsetHeight };
+    });
+    // labels on one side never touch each other, and the last one stays on the stage
+    [false, true].forEach((side) => {
+      const L = list.filter((i) => i.right === side).sort((a, b) => a.y - b.y), low = (B.bottom - W.top) * k - 24 * k;
+      // on the left the first label stays under the 2D / 3D buttons
+      if (!side && L[0]) L[0].ly = Math.max(L[0].ly, (B.top - W.top) * k + 78 * k + L[0].h / 2);
+      for (let n = 1; n < L.length; n++) L[n].ly = Math.max(L[n].ly, L[n - 1].ly + (L[n - 1].h + L[n].h) / 2 + 10 * k);
+      for (let n = L.length - 1; n >= 0; n--) L[n].ly = Math.min(L[n].ly, n === L.length - 1 ? low - L[n].h / 2 : L[n + 1].ly - (L[n + 1].h + L[n].h) / 2 - 10 * k);
+    });
+    const bar = (l, t, w, h) => { const b = document.createElement('span'); b.style.cssText = 'position:absolute;background:var(--accent);left:' + l + 'px;top:' + t + 'px;width:' + w + 'px;height:' + h + 'px'; ov.insertBefore(b, ov.firstChild); };
+    const d = 10 * k, th = 2 * k;
+    list.forEach((i) => {
+      if (Math.abs(i.ly - i.y) < 3) i.ly = i.y;
+      i.e.style.top = i.ly + 'px';
+      const a = i.right ? i.x : i.lx + i.w + 10 * k, z = i.right ? i.lx - 10 * k : i.x;
+      if (z > a) bar(a, i.ly - th / 2, z - a, th);
+      if (i.ly !== i.y) bar(i.x - th / 2, Math.min(i.y, i.ly), th, Math.abs(i.ly - i.y));
+      const o = document.createElement('span'); o.style.cssText = 'position:absolute;left:' + (i.x - d / 2) + 'px;top:' + (i.y - d / 2) + 'px;width:' + d + 'px;height:' + d + 'px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 14px color-mix(in srgb, var(--accent) 60%, transparent)'; ov.appendChild(o);
+    });
+    requestAnimationFrame(() => ov.setAttribute('data-coflat', '1'));
+  }
   scPlusSpots(wrap, ov, items) {
     const box = wrap.closest('[data-scbox]') || wrap.parentElement;
     const W = wrap.getBoundingClientRect(), Bx = box.getBoundingClientRect(), k = (wrap.offsetWidth || 1) / (W.width || 1);
@@ -6392,7 +6450,7 @@ class Component extends DCLogic {
         const scHero = scItem ? (scItem.shots || []).find((x) => x.hero) || (scItem.shots || [])[0] || {} : {}, sc3 = !!(scBuild || scHero.lay);
         const scShots = scItem ? (() => { const L = (scItem.shots || []).filter((x) => !x.build); const hi = Math.max(0, L.findIndex((x) => x.hero)); return L.map((x, i) => { const side = i < hi ? 1 : i > hi ? -1 : 0; return { lay: x.lay || '', fig: x.trigger ? 'trigger' : i === hi ? 'hero' : 'side', hover: x.trigger ? () => this.scHover() : x.lay ? () => this.scHover(x.lay) : null, go: x.trigger ? (e) => { if (e) e.stopPropagation(); this.scOpen(true); } : x.lay ? (e) => { if (e) e.stopPropagation(); if (!this.state.sc3d && Date.now() - (this._scAt || 0) > 600) this.scOpenShot(x.lay); } : null, cur: x.trigger || x.lay ? 'pointer' : 'default', deck: !scBuild && i === hi && scHero.lay ? this.state.scShot || scHero.lay : '', flat: this.state.sc3d && !scBuild && i === hi ? '0' : '1', pe: this.state.sc3d && (scBuild || i !== hi) ? 'none' : 'auto', curDisp: x.trigger ? 'block' : 'none', src: x.src, alt: x.alt || '', badge: x.badge || '', badgeDisp: x.badge ? 'block' : 'none', badgeTop: x.badgeTop || '14%', h: i === hi ? '86%' : '70%', z: i === hi ? 2 : 1, op: (this.state.sc3d && (scBuild || i !== hi)) ? '0' : (i === hi ? '1' : '.82'), tf: side === 0 ? 'none' : 'rotateY(' + (side * 9) + 'deg)' }; }); })() : [];
         return {
-          scBuildDisp: scBuild ? 'block' : 'none', scDeckX: (() => { const p = this.state.scP ?? (this.state.sc3d ? 1 : 0); return p > 0 ? (this.state.scTx != null ? (this.state.scTx * p).toFixed(1) + 'px ' + (5 * p).toFixed(2) + '%' : (148 * p) + '% ' + (5 * p) + '%') : '0 0'; })(), scP: String(this.state.scP ?? (this.state.sc3d ? 1 : 0)), scDrag: this.state.scDrag ? '1' : '0', scHintDisp: scBuild && !this.state.sc3d ? 'block' : 'none', sc3d: this.state.sc3d ? '1' : '0', sc3dTitle: this.state.sc3d ? 'The start screen, in layers. Click to flatten it back' : 'The workout start screen. Click to see how it is built, layer by layer', sc3dToggle: (e) => { if (e) e.stopPropagation(); this.scToggle(); }, sc3dHover: () => this.scHover(),
+          scBuildDisp: scBuild ? 'block' : 'none', scDeckX: (() => { const p = this.state.scP ?? (this.state.sc3d ? 1 : 0); return p > 0 ? (this.state.scTx != null ? (this.state.scTx * p).toFixed(1) + 'px ' + ((this.device === 'Tablet' ? -3.5 : 5) * p).toFixed(2) + '%' : (148 * p) + '% ' + (5 * p) + '%') : '0 0'; })(), scP: String(this.state.scP ?? (this.state.sc3d ? 1 : 0)), scDrag: this.state.scDrag ? '1' : '0', scHintDisp: scBuild && !this.state.sc3d ? 'block' : 'none', sc3d: this.state.sc3d ? '1' : '0', sc3dTitle: this.state.sc3d ? 'The start screen, in layers. Click to flatten it back' : 'The workout start screen. Click to see how it is built, layer by layer', sc3dToggle: (e) => { if (e) e.stopPropagation(); this.scToggle(); }, sc3dHover: () => this.scHover(),
           scGradDisp: scItem && this.device === 'Desktop' ? 'block' : 'none',
           ...(() => { const on3 = !!this.state.sc3d; const tog = (want) => () => { if (!!this.state.sc3d === want) return; if (want && !scBuild) this.scOpenShot(scHero.lay); else this.scOpen(want); }; return {
             scRowZ: on3 ? '2' : '0', scModeDisp: sc3 ? 'flex' : 'none',
@@ -6821,6 +6879,17 @@ class Component extends DCLogic {
           }
           { const hh = Math.max(140, Math.round(sec.offsetHeight - stick - m - (bot + m))); const full = sec.offsetWidth - 2 * m; const side = Math.min(hh, full); md.style.setProperty('height', side + 'px', 'important'); md.style.setProperty('width', side + 'px', 'important'); }
           md.style.setProperty('flex-shrink', '1', 'important'); md.style.setProperty('min-height', '0', 'important');
+          // tablet with the phones stage: text on the left, steps on the right, and the stage takes the full width down to the bottom
+          const stage = this.device === 'Tablet' && !!md.querySelector('[data-scbox][data-scon="1"]');
+          sec.toggleAttribute('data-scwide', stage);
+          if (stage) {
+            const sT = sec.getBoundingClientRect().top, ld = sec.querySelector('h2 + p');
+            const txt = Math.max(ld && ld.offsetHeight ? (ld.getBoundingClientRect().bottom - sT) / sc : 0, (ol.getBoundingClientRect().bottom - sT) / sc);
+            const top = Math.round(txt + 20);
+            const put = { position: 'absolute', left: '0px', top: top + 'px', width: sec.offsetWidth + 'px', height: (sec.offsetHeight - top) + 'px', 'margin-top': '0px', 'border-radius': '0' };
+            Object.keys(put).forEach((k) => md.style.setProperty(k, put[k], 'important'));
+            md._scW = true;
+          } else if (md._scW) { ['position', 'left', 'top'].forEach((k) => md.style.removeProperty(k)); md._scW = false; }
           md.style.setProperty('border-radius', '10px', 'important');
           if (this.device === 'Mobile') {
             // mobile: numbers in column 1, image across columns 2–6, the active step's text sits on the image's bottom
@@ -6859,7 +6928,7 @@ class Component extends DCLogic {
           } else { md.removeAttribute('data-symd'); if (ol.hasAttribute('data-sycm')) { ol.removeAttribute('data-sycm'); ['position', 'margin', 'left', 'right', 'width', 'top', 'height', 'grid-template-columns', 'column-gap'].forEach((k) => ol.style.removeProperty(k)); ['position', 'left', 'top'].forEach((k) => md.style.removeProperty(k)); } }
           wr._syC = true;
         } else if (wr._syC) {
-          wr.style.removeProperty('display'); ol.removeAttribute('data-syc'); ol.removeAttribute('data-sycm'); md.removeAttribute('data-symd'); ['position', 'margin', 'left', 'right', 'width', 'top', 'height', 'grid-template-columns', 'column-gap'].forEach((k) => ol.style.removeProperty(k)); ['position', 'left', 'top'].forEach((k) => md.style.removeProperty(k));
+          sec.removeAttribute('data-scwide'); wr.style.removeProperty('display'); ol.removeAttribute('data-syc'); ol.removeAttribute('data-sycm'); md.removeAttribute('data-symd'); ['position', 'margin', 'left', 'right', 'width', 'top', 'height', 'grid-template-columns', 'column-gap'].forEach((k) => ol.style.removeProperty(k)); ['position', 'left', 'top'].forEach((k) => md.style.removeProperty(k));
           ['overflow', 'padding-bottom'].forEach((k) => col.style.removeProperty(k));
           ['margin-top', 'margin-left', 'margin-right', 'margin-bottom', 'width', 'justify-self', 'height', 'border-radius'].forEach((k) => md.style.removeProperty(k));
           wr._syC = false;

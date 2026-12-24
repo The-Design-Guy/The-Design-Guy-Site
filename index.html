@@ -478,7 +478,13 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Mobile"] [data-imcard] [data-imtxt]{transform:none !important;gap:4px !important}
 [data-dev="Mobile"] [data-immore]{display:none !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P1 Hero"] [data-pfit]{position:relative;z-index:1;pointer-events:none}
-[data-dev="Tablet"][data-pjid="the-15-project"] [data-ringviz]{container-type:size;--rzw:92cqh;--rzy:50%;--rzdgl:3%;--rzdgb:-14%;--rzdgh:104%;--rzbs:.6}
+/* THE 15 on tablet, section 3: lead in columns 1-3, the ring with its labels fills columns 4-6, the figure stands in front of it */
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-ringviz]{container-type:size;overflow:visible !important;background:none !important;--rzcol:calc((100cqw - 2 * var(--margin,40px) - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px));--rzw:calc(var(--rzcol) * 1.51);--rzx:calc(100cqw - var(--margin,40px) - var(--rzcol) * .534);--rzy:53%;--rzdgh:calc(var(--rzfree,340px) * 1.38);--rzdgb:calc(var(--rzfree,340px) * -.54);--rzdgl:calc(var(--margin,40px) + var(--rzcol) * .93 - var(--rzdgh) * .47);--rzbs:.7}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-pmedia]{overflow:visible !important;clip-path:inset(-200px -40px 0 -40px);border-radius:0 !important;pointer-events:none}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-rzhint]{left:calc(100% - var(--margin,40px) - (100% - 2 * var(--margin,40px) - 5 * var(--gutter,20px)) / 12) !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] h2 + p{max-width:calc((100% - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px)) !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-pfit] > h2{margin-top:46px !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-prtail] > div{padding:clamp(10px,calc((100dvh - 740px) * .06),22px) 0 !important}
 [data-dev="Mobile"][data-pjid="the-15-project"] [data-screen-label="P4 System"] [data-pmedia]{overflow:visible !important}
 [data-dev="Mobile"][data-pjid="the-15-project"] [data-scbox]{inset:-104px 0 132px 0 !important;padding-left:34px !important}
 [data-dev="Mobile"][data-pjid="the-15-project"] [data-screen-label="P4 System"] [data-pfit]{pointer-events:none}
@@ -2695,6 +2701,13 @@ class Component extends DCLogic {
           if (tl) tl.style.setProperty('margin-top', (40 + mh + 40) + 'px', 'important');
           md3.style.setProperty('position', 'absolute', 'important'); md3.style.setProperty('left', '40px', 'important'); md3.style.setProperty('top', Math.round(leadB + 40) + 'px', 'important');
           md3.style.setProperty('margin', '0', 'important'); md3.style.setProperty('height', mh + 'px', 'important'); md3.style.setProperty('width', (sec3.offsetWidth - 80) + 'px', 'important'); md3.style.setProperty('aspect-ratio', 'auto', 'important'); md3.style.setProperty('max-width', 'none', 'important');
+          // with the drawn 24-hour ring, the stage is the whole area above the list, so ring and figure can stand beside the text
+          const rz = md3.querySelector('[data-ringviz]');
+          if (rz && getComputedStyle(rz).display !== 'none') {
+            md3.style.setProperty('left', '0', 'important'); md3.style.setProperty('top', '0', 'important'); md3.style.setProperty('width', '100%', 'important');
+            md3.style.setProperty('height', Math.round(leadB + 40 + mh + 40) + 'px', 'important');
+            rz.style.setProperty('--rzfree', Math.round(mh + 80) + 'px');
+          }
           md3._t3 = true;
         } else if (md3._t3) { { const tl = col3.querySelector('[data-prtail]'); if (tl && tl._t3) { tl.style.removeProperty('margin-top'); tl.style.removeProperty('padding-top'); tl._t3 = false; } } col3.style.removeProperty('grid-row'); g3.style.removeProperty('grid-template-rows'); ['margin-top', 'margin', 'height', 'align-self', 'width', 'aspect-ratio', 'max-width', 'position', 'left', 'top'].forEach((k) => md3.style.removeProperty(k)); md3._t3 = false; }
       }

@@ -197,12 +197,12 @@ a,button,[data-navlink],[data-cta] span,[data-tab]{transition-duration:.3s !impo
 [data-dev="Desktop"] [data-tscolor]:hover [data-tsphoto]{transform:scale(1.02)}
 [data-tsflipped="1"] [data-tsphoto],[data-tsflipped="1"] [data-tsfshadow]{visibility:hidden}
 [data-tscolor="1"] [data-tsphoto],[data-tscolor]:hover [data-tsphoto]{filter:grayscale(0) brightness(1)}
-[data-imcard]:hover [data-imtxt],[data-imcard][data-imon="1"] [data-imtxt]{transform:translateY(-52px)}
-[data-imcard]:hover [data-immore],[data-imcard][data-imon="1"] [data-immore]{opacity:1 !important;transform:none !important}
-[data-imcard]:hover,[data-imcard][data-imon="1"]{border-color:var(--accent)}
-[data-imgrid]:hover [data-imcard][data-imon="1"]:not(:hover){border-color:var(--line)}
-[data-imgrid]:hover [data-imcard][data-imon="1"]:not(:hover) [data-imtxt]{transform:none}
-[data-imgrid]:hover [data-imcard][data-imon="1"]:not(:hover) [data-immore]{opacity:0 !important;transform:translateY(8px) !important}
+[data-imcard]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-imtxt],[data-imcard][data-imon="1"] [data-imtxt]{transform:translateY(-52px)}
+[data-imcard]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-immore],[data-imcard][data-imon="1"] [data-immore]{opacity:1 !important;transform:none !important}
+[data-imcard]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover,[data-imcard][data-imon="1"]{border-color:var(--accent)}
+[data-imgrid]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-imcard][data-imon="1"]:not(:hover){border-color:var(--line)}
+[data-imgrid]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-imcard][data-imon="1"]:not(:hover) [data-imtxt]{transform:none}
+[data-imgrid]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-imcard][data-imon="1"]:not(:hover) [data-immore]{opacity:0 !important;transform:translateY(8px) !important}
 [data-tab]:hover{color:#fff !important;box-shadow:inset 0 -2px 0 0 var(--accent,#FFB600) !important}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
 @keyframes breathe{0%,100%{opacity:.55;transform:scale(.98)}50%{opacity:1;transform:scale(1.04)}}
@@ -552,6 +552,19 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 @media (max-height:740px){[data-dev="Desktop"] [data-imcard] [data-imtxt]{transform:none !important;gap:6px !important}[data-dev="Desktop"] [data-imtxt] > :first-child{padding-right:40px;line-height:1.2}[data-dev="Desktop"] [data-immore]{display:none !important}}
 @media (max-height:740px){[data-dev="Mobile"] [data-imphone="1"] [data-imtxt] > :last-child{display:none}[data-dev="Mobile"] [data-imphone="1"] [data-pfit] > div:last-child p{font-size:14px !important;line-height:1.45 !important}[data-dev="Mobile"] [data-imph]{height:236px}[data-dev="Mobile"] [data-imphone="1"] [data-imtxt] > :first-child{padding-right:22px}[data-dev="Mobile"] [data-clsl]{align-items:flex-start;justify-content:flex-end}[data-dev="Mobile"] [data-clsl] > div{width:min(64cqw,max(185px,calc(100dvh - 415px)))}}
 @media (max-height:600px){[data-dev="Mobile"] [data-imphone="1"] [data-pfit]{padding-top:16px !important}[data-dev="Mobile"] [data-imph]{height:178px;top:42px}[data-dev="Mobile"] [data-imphone="1"] [data-pfit] > div:last-child{gap:8px !important;padding-top:12px !important;margin-top:0 !important}[data-dev="Mobile"] [data-imphone="1"] [data-pfit] > div:last-child p{font-size:12.5px !important;line-height:1.35 !important}}
+/* tablet, cards + phone (concept to impact): cards stacked on the right 2.5 columns, the open one in the desktop proportions (302 / 320), the phone large on the left */
+[data-dev="Tablet"] [data-imphone="1"]{--imcol:calc((100cqw - 2 * var(--margin,40px) - 5 * var(--gutter,20px)) / 6);--imw:calc(2.5 * var(--imcol) + 2 * var(--gutter,20px));container-type:size}
+[data-dev="Tablet"] [data-imphone="1"] [data-imgrid]{grid-area:auto !important;position:absolute;right:var(--margin,40px);top:40px;bottom:40px;width:var(--imw);padding:0 !important;display:flex !important;flex-direction:column;gap:16px !important}
+[data-dev="Tablet"] [data-imphone="1"] [data-imcard]{flex:1 1 0;padding:20px 24px !important;justify-content:space-between !important;transition:flex-basis .6s cubic-bezier(.22,.8,.25,1),flex-grow .6s cubic-bezier(.22,.8,.25,1),border-color .3s !important}
+[data-dev="Tablet"] [data-imphone="1"] [data-imcard][data-imon="1"]{flex:0 0 min(calc(var(--imw) * 1.06),44cqh);padding:24px !important}
+[data-dev="Tablet"] [data-imphone="1"] [data-imcard]:not([data-imon="1"]){border-color:var(--line) !important}
+[data-dev="Tablet"] [data-imphone="1"] [data-imnum]{position:relative !important;top:auto;right:auto;font-size:calc(var(--h2) * .95) !important;transition:font-size .5s ease}
+[data-dev="Tablet"] [data-imphone="1"] [data-imcard][data-imon="1"] [data-imnum]{font-size:calc(var(--h2) * 1.3) !important}
+[data-dev="Tablet"] [data-imphone="1"] [data-immore]{left:24px !important;bottom:24px !important}
+[data-dev="Tablet"] [data-imphone="1"] [data-imtxt]{gap:6px !important}
+[data-dev="Tablet"] [data-imphone="1"] [data-imph]{grid-area:auto;left:calc(var(--margin,40px) + 1.5 * var(--imcol) + var(--gutter,20px));right:auto;translate:-50% 0;top:auto;bottom:40px;height:min(calc(100cqh - 380px),calc((3 * var(--imcol) + 2 * var(--gutter,20px)) * 2.187))}
+@container (max-height:900px){[data-dev="Tablet"] [data-imphone="1"] [data-imcard][data-imon="1"]{flex-basis:min(calc(var(--imw) * 1.06),36cqh)}[data-dev="Tablet"] [data-imphone="1"] [data-imcard]:not([data-imon="1"]) [data-imtxt] > :last-child{font-size:14px !important;line-height:1.45 !important}[data-dev="Tablet"] [data-imphone="1"] [data-imcard]:not([data-imon="1"]){justify-content:flex-end !important}[data-dev="Tablet"] [data-imphone="1"] [data-imcard]:not([data-imon="1"]) [data-imnum]{position:absolute !important;top:18px;right:24px}}
+@container (max-height:800px){[data-dev="Tablet"] [data-imphone="1"] [data-imcard][data-imon="1"]{flex-basis:44cqh}[data-dev="Tablet"] [data-imphone="1"] [data-imcard]:not([data-imon="1"]) [data-imtxt] > :last-child{display:none !important}}
 [data-dev="Tablet"] [data-clsl]{align-items:flex-start}
 [data-dev="Tablet"] [data-clsl] > div{width:min(72cqw,72cqh)}
 [data-dev="Desktop"] [data-imphone="1"] > div > :is([data-pfit],[data-imph],[data-imgrid]){grid-row:1}
@@ -562,9 +575,9 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-impic]{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;pointer-events:none}
 [data-impic] img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.06;transition:scale 1.2s ease}
 [data-impic]::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,16,16,.3) 0%,rgba(16,16,16,.58) 45%,rgba(16,16,16,.9) 100%)}
-[data-imcard]:hover [data-impic],[data-imcard][data-imon="1"] [data-impic]{opacity:1}
-[data-imcard]:hover [data-impic] img,[data-imcard][data-imon="1"] [data-impic] img{scale:1}
-[data-imgrid]:hover [data-imcard][data-imon="1"]:not(:hover) [data-impic]{opacity:0}
+[data-imcard]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-impic],[data-imcard][data-imon="1"] [data-impic]{opacity:1}
+[data-imcard]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-impic] img,[data-imcard][data-imon="1"] [data-impic] img{scale:1}
+[data-imgrid]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-imcard][data-imon="1"]:not(:hover) [data-impic]{opacity:0}
 [data-imcard] > [data-imnum],[data-imcard] > [data-imtxt]{position:relative}
 [data-dev="Desktop"] [data-clslides="1"]{grid-column:1 / 9 !important}
 [data-clslides="1"] > div:first-child,[data-clslides="1"] > button{display:none !important}
@@ -6643,7 +6656,7 @@ class Component extends DCLogic {
             const [a, ...b] = String(all[pi]).split('\n');
             const link = String(pm[pi] || '').split(/[\s,]+/).find((x) => /^(https?:\/\/|\.\/)/.test(x)) || '';
             const full = String(pf[pi] || '').trim();
-            return { num: String(i + 1).padStart(2, '0'), title: a, text: b.join(' '), full: (full || b.join(' ')).split(/\n\s*\n/).map((p) => ({ parts: this.pjRich(p) })), media: this.pjMedia(link), phone: String(ph[pi] || ''), pic: ph.length && this.pjMedia(link).isImg ? this.pjMedia(link).src : '', open: () => this.setState({ pjIm: i }), enter: () => { clearTimeout(this._imLeaveT); this.setState({ pjImH: i }); }, leave: () => { clearTimeout(this._imLeaveT); this._imLeaveT = setTimeout(() => { if (this.state.pjImH === i) this.setState({ pjImH: null }); }, 180); } };
+            return { num: String(i + 1).padStart(2, '0'), title: a, text: b.join(' '), full: (full || b.join(' ')).split(/\n\s*\n/).map((p) => ({ parts: this.pjRich(p) })), media: this.pjMedia(link), phone: String(ph[pi] || ''), pic: ph.length && this.pjMedia(link).isImg ? this.pjMedia(link).src : '', open: () => { if (ph.length && this.device === 'Tablet' && ((this.state.pjImAuto || 0) % (this._imN || 1)) !== i) { this._imT = Date.now(); this.setState({ pjImH: null, pjImAuto: i }); return; } this.setState({ pjIm: i }); }, enter: () => { if (ph.length && this.device === 'Tablet') return; clearTimeout(this._imLeaveT); this.setState({ pjImH: i }); }, leave: () => { clearTimeout(this._imLeaveT); this._imLeaveT = setTimeout(() => { if (this.state.pjImH === i) this.setState({ pjImH: null }); }, 180); } };
           });
           const a = this.state.pjIm;
           const on = a != null && a < n;
@@ -6652,7 +6665,7 @@ class Component extends DCLogic {
           const auto = n ? (this.state.pjImAuto || 0) % n : null;
           this._imN = n;
           const hv = on ? a : (this.state.pjImH != null && this.state.pjImH < n ? this.state.pjImH : auto);
-          cards.forEach((cd, i) => { cd.on = !on && this.state.pjImH == null && i === auto ? '1' : '0'; });
+          cards.forEach((cd, i) => { cd.on = (cd.phone && this.device === 'Tablet' ? i === hv : !on && this.state.pjImH == null && i === auto) ? '1' : '0'; });
           const hm = hv != null ? cards[hv].media : null;
           const none = { isVideo: false, isImg: false, src: '', poster: '' };
           const xf = (slot, media, key, zoom) => {

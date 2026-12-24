@@ -197,12 +197,12 @@ a,button,[data-navlink],[data-cta] span,[data-tab]{transition-duration:.3s !impo
 [data-dev="Desktop"] [data-tscolor]:hover [data-tsphoto]{transform:scale(1.02)}
 [data-tsflipped="1"] [data-tsphoto],[data-tsflipped="1"] [data-tsfshadow]{visibility:hidden}
 [data-tscolor="1"] [data-tsphoto],[data-tscolor]:hover [data-tsphoto]{filter:grayscale(0) brightness(1)}
-[data-imcard]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-imtxt],[data-imcard][data-imon="1"] [data-imtxt]{transform:translateY(-52px)}
-[data-imcard]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-immore],[data-imcard][data-imon="1"] [data-immore]{opacity:1 !important;transform:none !important}
-[data-imcard]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover,[data-imcard][data-imon="1"]{border-color:var(--accent)}
-[data-imgrid]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-imcard][data-imon="1"]:not(:hover){border-color:var(--line)}
-[data-imgrid]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-imcard][data-imon="1"]:not(:hover) [data-imtxt]{transform:none}
-[data-imgrid]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-imcard][data-imon="1"]:not(:hover) [data-immore]{opacity:0 !important;transform:translateY(8px) !important}
+[data-imcard]:where(:not(:is([data-dev="Tablet"],[data-dev="Desktop"][data-touch="1"]) [data-imphone="1"] *)):hover [data-imtxt],[data-imcard][data-imon="1"] [data-imtxt]{transform:translateY(-52px)}
+[data-imcard]:where(:not(:is([data-dev="Tablet"],[data-dev="Desktop"][data-touch="1"]) [data-imphone="1"] *)):hover [data-immore],[data-imcard][data-imon="1"] [data-immore]{opacity:1 !important;transform:none !important}
+[data-imcard]:where(:not(:is([data-dev="Tablet"],[data-dev="Desktop"][data-touch="1"]) [data-imphone="1"] *)):hover,[data-imcard][data-imon="1"]{border-color:var(--accent)}
+[data-imgrid]:where(:not(:is([data-dev="Tablet"],[data-dev="Desktop"][data-touch="1"]) [data-imphone="1"] *)):hover [data-imcard][data-imon="1"]:not(:hover){border-color:var(--line)}
+[data-imgrid]:where(:not(:is([data-dev="Tablet"],[data-dev="Desktop"][data-touch="1"]) [data-imphone="1"] *)):hover [data-imcard][data-imon="1"]:not(:hover) [data-imtxt]{transform:none}
+[data-imgrid]:where(:not(:is([data-dev="Tablet"],[data-dev="Desktop"][data-touch="1"]) [data-imphone="1"] *)):hover [data-imcard][data-imon="1"]:not(:hover) [data-immore]{opacity:0 !important;transform:translateY(8px) !important}
 [data-tab]:hover{color:#fff !important;box-shadow:inset 0 -2px 0 0 var(--accent,#FFB600) !important}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
 @keyframes breathe{0%,100%{opacity:.55;transform:scale(.98)}50%{opacity:1;transform:scale(1.04)}}
@@ -337,7 +337,7 @@ html[data-vwbar="hide"]::-webkit-scrollbar,html[data-vwbar="hide"] body::-webkit
 @keyframes scTap{0%{transform:translate(46px,54px);opacity:0}15%{opacity:1}55%{transform:translate(0,0);opacity:1}62%{transform:translate(0,0) scale(.85)}70%{transform:translate(0,0);opacity:1}90%,100%{transform:translate(0,0);opacity:0}}
 /* the "click here" hint on a picture: a mouse arrow on desktop, the scrolling hand on tablet and mobile */
 [data-schand]{filter:drop-shadow(0 0 1px #000) drop-shadow(0 2px 5px rgba(0,0,0,.9))}
-[data-dev="Desktop"] [data-schand],[data-view]:not([data-dev="Desktop"]) [data-scmouse]{display:none !important}
+[data-dev="Desktop"]:not([data-touch="1"]) [data-schand],[data-view]:not([data-dev="Desktop"]) [data-scmouse],[data-touch="1"] [data-scmouse]{display:none !important}
 @keyframes scCursor{0%{transform:translate(70px,60px);opacity:0}15%{opacity:1}55%{transform:translate(0,0);opacity:1}62%{transform:translate(0,0) scale(.85)}70%{transform:translate(0,0) scale(1);opacity:1}90%,100%{transform:translate(0,0);opacity:0}}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-projsec][data-screen-label="P1 Hero"] [data-pmedia],[data-dev="Tablet"][data-pjid="the-15-project"] [data-herofade]{overflow:visible !important}
 /* THE 15 on tablet, section 2: same head spacing as the hero, text in columns 1-3, the whole wide picture across the bottom */
@@ -580,9 +580,9 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-impic]{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;pointer-events:none}
 [data-impic] img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.06;transition:scale 1.2s ease}
 [data-impic]::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,16,16,.3) 0%,rgba(16,16,16,.58) 45%,rgba(16,16,16,.9) 100%)}
-[data-imcard]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-impic],[data-imcard][data-imon="1"] [data-impic]{opacity:1}
-[data-imcard]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-impic] img,[data-imcard][data-imon="1"] [data-impic] img{scale:1}
-[data-imgrid]:where(:not([data-dev="Tablet"] [data-imphone="1"] *)):hover [data-imcard][data-imon="1"]:not(:hover) [data-impic]{opacity:0}
+[data-imcard]:where(:not(:is([data-dev="Tablet"],[data-dev="Desktop"][data-touch="1"]) [data-imphone="1"] *)):hover [data-impic],[data-imcard][data-imon="1"] [data-impic]{opacity:1}
+[data-imcard]:where(:not(:is([data-dev="Tablet"],[data-dev="Desktop"][data-touch="1"]) [data-imphone="1"] *)):hover [data-impic] img,[data-imcard][data-imon="1"] [data-impic] img{scale:1}
+[data-imgrid]:where(:not(:is([data-dev="Tablet"],[data-dev="Desktop"][data-touch="1"]) [data-imphone="1"] *)):hover [data-imcard][data-imon="1"]:not(:hover) [data-impic]{opacity:0}
 [data-imcard] > [data-imnum],[data-imcard] > [data-imtxt]{position:relative}
 [data-dev="Desktop"] [data-clslides="1"]{grid-column:1 / 9 !important}
 [data-clslides="1"] > div:first-child,[data-clslides="1"] > button{display:none !important}
@@ -2690,7 +2690,11 @@ class Component extends DCLogic {
     // mobile preview: the phone frame fills the preview height, so sticky bar + sections line up exactly like on a real phone
     if (this.emulated && d === 'Mobile' && winH >= 560) cfg.h = winH;
     const fit = this.emulated && cfg.h ? { h: cfg.h, w: cfg.w, scale: winH ? Math.min(1, winH / cfg.h) : 1 } : null;
-    root.style.setProperty('--vh', fit ? fit.h + 'px' : '100dvh');
+    root.style.setProperty('--vh', fit ? fit.h + 'px' : this.phoneWide ? '760px' : '100dvh');
+    // a small tablet held sideways has the desktop design with the desktop margins
+    if (d === 'Desktop' && window.innerWidth <= 1024) { root.style.setProperty('--margin', '64px'); root.style.setProperty('--gutter', '20px'); root.style.setProperty('--split', '1.1fr 0.9fr'); root.style.setProperty('--stack', 'row'); }
+    else if (this.phoneWide) { root.style.setProperty('--margin', '20px'); root.style.setProperty('--gutter', '16px'); }
+    else if (!fit) ['--margin', '--gutter', '--split', '--stack'].forEach((k) => root.style.removeProperty(k));
     // vw-based type resolves against the real window, so recompute it from the frame width when emulating
     if (fit) {
       const cl = (min, vw, max) => Math.max(min, Math.min(fit.w * vw / 100, max)).toFixed(1) + 'px';
@@ -2713,8 +2717,8 @@ class Component extends DCLogic {
     root.style.setProperty('--batouch', d === 'Desktop' ? 'none' : 'block');
     root.style.setProperty('--badragvis', d === 'Desktop' ? 'visible' : 'hidden');
     if (d !== 'Desktop') root.style.setProperty('--exgrad', 'linear-gradient(90deg,rgba(16,16,16,.84) 0%,rgba(16,16,16,.58) 100%)'); else root.style.removeProperty('--exgrad');
-    root.style.setProperty('--pjmouse', d === 'Desktop' ? 'flex' : 'none');
-    root.style.setProperty('--pjhand', d === 'Desktop' ? 'none' : 'block');
+    root.style.setProperty('--pjmouse', d === 'Desktop' && !this.touch ? 'flex' : 'none');
+    root.style.setProperty('--pjhand', d === 'Desktop' && !this.touch ? 'none' : 'block');
     root.style.setProperty('--prmob', d === 'Mobile' ? 'flex' : 'none');
     { const M = d === 'Mobile', T = d === 'Tablet'; const v = { '--gmpad': M ? '20px' : T ? '40px' : '80px', '--gmcols': M ? '3' : '5', '--gmdg': M ? '10px' : T ? '14px' : '24px', '--gmtok': M ? '56px' : T ? '86px' : '88px', '--gmtg': M ? '12px' : '22px', '--gmlab': M ? '7px' : T ? '8px' : '11px', '--gmq': M ? '18px' : T ? '46px' : '36px', '--gmbw': M ? '820px' : 'min(100%, calc((100vh - 200px) * 2.5))', '--gmh2': M ? '28px' : '40px', '--gmh': M ? '44px' : T ? '64px' : 'clamp(56px,5vw,88px)', '--gmtop': M ? '18px' : '32px', '--gmgap': M ? '14px' : '24px', '--gmenddir': M || T ? 'column' : 'row', '--gmintrograd': d === 'Desktop' ? 'block' : 'none' }; root.querySelectorAll('[data-ovsec]').forEach((x) => { if (T) x.setAttribute('data-ovtab', '1'); else x.removeAttribute('data-ovtab'); }); root.style.setProperty('--ovbigclip', T ? 'block' : 'none'); root.style.setProperty('--gmslotup', d === 'Desktop' ? '2px' : d === 'Tablet' ? '4px' : '0px'); root.style.setProperty('--gmbot', d === 'Desktop' ? '30px' : '0px');
     root.style.setProperty('--gmmissb', d === 'Desktop' ? '40px' : '80px'); root.style.setProperty('--gmscore', d === 'Mobile' ? '56px' : d === 'Tablet' ? '64px' : '80px'); root.style.setProperty('--gmendimg', d === 'Desktop' ? 'block' : 'none'); root.style.setProperty('--gmpop', d === 'Mobile' ? '108px' : d === 'Tablet' ? '144px' : '180px');
@@ -2722,10 +2726,10 @@ class Component extends DCLogic {
     { const T2 = d === 'Tablet'; root.style.setProperty('--gmlabdn', T2 ? '6px' : '0px'); root.style.setProperty('--gmlabk', T2 ? '1.6' : '1'); root.style.setProperty('--gmlabpad', T2 ? '.6em 2px' : '.35em 2px'); } root.style.setProperty('--prgamec', T ? 'flex' : 'none'); root.style.setProperty('--prgamet', T ? 'none' : 'flex'); root.style.setProperty('--ovnav1', T ? 'none' : 'flex'); root.style.setProperty('--ovnav2', T ? 'flex' : 'none'); root.style.setProperty('--ovtxtw', T ? 'calc((100% - 100px) / 3 + 20px)' : 'none'); Object.keys(v).forEach((k) => root.style.setProperty(k, v[k])); }
     root.style.setProperty('--symob', d === 'Mobile' ? 'flex' : 'none');
     root.style.setProperty('--admin', this.inViewer ? 'none' : d === 'Desktop' ? 'flex' : 'none');
-    root.style.setProperty('--intromouse', d === 'Desktop' ? 'block' : 'none');
-    root.style.setProperty('--introhand', d === 'Desktop' ? 'none' : 'block');
+    root.style.setProperty('--intromouse', d === 'Desktop' && !this.touch ? 'block' : 'none');
+    root.style.setProperty('--introhand', d === 'Desktop' && !this.touch ? 'none' : 'block');
     root.style.setProperty('--introhintb', d === 'Mobile' ? 'calc(var(--stickyh,60px) + 20px)' : '40px');
-    root.setAttribute('data-dev', d);
+    root.setAttribute('data-dev', d); root.setAttribute('data-touch', this.touch ? '1' : '0');
     if (this.inViewer) document.documentElement.setAttribute('data-vwbar', d === 'Desktop' ? 'show' : 'hide');
     root.style.setProperty('--adminout', this.inViewer || d === 'Desktop' ? 'none' : 'flex');
     { const T = d === 'Tablet'; const set = (k, v) => T ? root.style.setProperty(k, v) : root.style.removeProperty(k); const col1 = (834 - 2 * 40 - 5 * 20) / 6; set('--pjtagdir', 'column'); set('--pjtagai', 'flex-start'); set('--pjtaggap', '6px'); set('--pjtagw', col1.toFixed(1) + 'px'); set('--pjtagws', 'normal'); set('--pjtagsep', 'none'); set('--pjsubw', (4 * col1 + 3 * 20).toFixed(1) + 'px'); if (d === 'Mobile') root.style.setProperty('--pjsubw', '335px'); }
@@ -4999,9 +5003,21 @@ class Component extends DCLogic {
     const w = typeof window !== 'undefined' ? window.innerWidth : 1920;
     if (this.inViewer) return w < 768 ? 'Mobile' : w < 1200 ? 'Tablet' : 'Desktop';
     if (w <= 560) return 'Mobile';
-    if (w <= 1024) return 'Tablet';
+    if (this.phoneWide) return 'Mobile';
+    if (w <= 1024) return this.sideways ? 'Desktop' : 'Tablet';
     return 'Desktop';
   }
+
+  // held sideways (an open keyboard also makes the page wide, so the screen itself is asked where it can answer)
+  get sideways() {
+    if (typeof window === 'undefined' || window.innerWidth <= window.innerHeight) return false;
+    const t = window.screen && window.screen.orientation && window.screen.orientation.type;
+    return !(this.touch && t && t.startsWith('portrait') && window.top === window.self);
+  }
+  // a phone held sideways keeps the mobile design, with sections taller than the screen that scroll normally
+  get phoneWide() { return typeof window !== 'undefined' && window.innerWidth > 560 && window.innerWidth <= 1024 && window.innerHeight <= 480 && this.sideways; }
+  // no mouse: the hand hints and a tap instead of hover, also in the desktop design (the preview switch names its frames)
+  get touch() { return typeof window !== 'undefined' && (window.name === 'dg-preview-touch' || !!(window.matchMedia && window.matchMedia('(hover: none)').matches)); }
 
   get emulated() { return this.devPick === 'Tablet' || this.devPick === 'Mobile'; }
 
@@ -6661,7 +6677,7 @@ class Component extends DCLogic {
             const [a, ...b] = String(all[pi]).split('\n');
             const link = String(pm[pi] || '').split(/[\s,]+/).find((x) => /^(https?:\/\/|\.\/)/.test(x)) || '';
             const full = String(pf[pi] || '').trim();
-            return { num: String(i + 1).padStart(2, '0'), title: a, text: b.join(' '), full: (full || b.join(' ')).split(/\n\s*\n/).map((p) => ({ parts: this.pjRich(p) })), media: this.pjMedia(link), phone: String(ph[pi] || ''), pic: ph.length && this.pjMedia(link).isImg ? this.pjMedia(link).src : '', open: () => { if (ph.length && this.device === 'Tablet' && ((this.state.pjImAuto || 0) % (this._imN || 1)) !== i) { this._imT = Date.now(); this.setState({ pjImH: null, pjImAuto: i }); return; } this.setState({ pjIm: i }); }, enter: () => { if (ph.length && this.device === 'Tablet') return; clearTimeout(this._imLeaveT); this.setState({ pjImH: i }); }, leave: () => { clearTimeout(this._imLeaveT); this._imLeaveT = setTimeout(() => { if (this.state.pjImH === i) this.setState({ pjImH: null }); }, 180); } };
+            return { num: String(i + 1).padStart(2, '0'), title: a, text: b.join(' '), full: (full || b.join(' ')).split(/\n\s*\n/).map((p) => ({ parts: this.pjRich(p) })), media: this.pjMedia(link), phone: String(ph[pi] || ''), pic: ph.length && this.pjMedia(link).isImg ? this.pjMedia(link).src : '', open: () => { if (ph.length && (this.device === 'Tablet' || (this.device === 'Desktop' && this.touch)) && ((this.state.pjImAuto || 0) % (this._imN || 1)) !== i) { this._imT = Date.now(); this.setState({ pjImH: null, pjImAuto: i }); return; } this.setState({ pjIm: i }); }, enter: () => { if (ph.length && (this.device === 'Tablet' || (this.device === 'Desktop' && this.touch))) return; clearTimeout(this._imLeaveT); this.setState({ pjImH: i }); }, leave: () => { clearTimeout(this._imLeaveT); this._imLeaveT = setTimeout(() => { if (this.state.pjImH === i) this.setState({ pjImH: null }); }, 180); } };
           });
           const a = this.state.pjIm;
           const on = a != null && a < n;
@@ -6670,7 +6686,7 @@ class Component extends DCLogic {
           const auto = n ? (this.state.pjImAuto || 0) % n : null;
           this._imN = n;
           const hv = on ? a : (this.state.pjImH != null && this.state.pjImH < n ? this.state.pjImH : auto);
-          cards.forEach((cd, i) => { cd.on = (cd.phone && this.device === 'Tablet' ? i === hv : !on && this.state.pjImH == null && i === auto) ? '1' : '0'; });
+          cards.forEach((cd, i) => { cd.on = (cd.phone && (this.device === 'Tablet' || (this.device === 'Desktop' && this.touch)) ? i === hv : !on && this.state.pjImH == null && i === auto) ? '1' : '0'; });
           const hm = hv != null ? cards[hv].media : null;
           const none = { isVideo: false, isImg: false, src: '', poster: '' };
           const xf = (slot, media, key, zoom) => {
@@ -7735,7 +7751,7 @@ class Component extends DCLogic {
     }
     // a section with its own scroll hint never shows two
     if (on && this.device !== 'Desktop' && this._partSec.querySelector('[data-rzhint]')) on = false;
-    h.setAttribute('data-on', on ? '1' : '0'); h.setAttribute('data-dev', this.device); h.tabIndex = on ? 0 : -1;
+    h.setAttribute('data-on', on ? '1' : '0'); h.setAttribute('data-dev', this.device === 'Desktop' && this.touch ? 'Touch' : this.device); h.tabIndex = on ? 0 : -1;
   }
 
   closeMenuAnimated() {

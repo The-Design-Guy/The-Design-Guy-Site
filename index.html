@@ -328,6 +328,7 @@ html[data-vwbar="hide"]::-webkit-scrollbar,html[data-vwbar="hide"] body::-webkit
 [data-intro="wave"] [data-stickybar],[data-view]:has(> header[data-hdrintro="1"]) [data-stickybar]{display:none !important}
 @keyframes scCursor{0%{transform:translate(70px,60px);opacity:0}15%{opacity:1}55%{transform:translate(0,0);opacity:1}62%{transform:translate(0,0) scale(.85)}70%{transform:translate(0,0) scale(1);opacity:1}90%,100%{transform:translate(0,0);opacity:0}}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-projsec][data-screen-label="P1 Hero"] [data-pmedia],[data-dev="Tablet"][data-pjid="the-15-project"] [data-herofade]{overflow:visible !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-pjh1] + p{max-width:calc((100% - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px)) !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-herofade]{-webkit-mask-image:none !important;mask-image:none !important}
 @keyframes scClick{0%,60%{opacity:0;transform:scaleY(.3) translateY(4px)}66%{opacity:1;transform:scaleY(1) translateY(0)}80%{opacity:0;transform:scaleY(1) translateY(-4px)}100%{opacity:0}}
 @keyframes scBlink{0%,100%{opacity:1}50%{opacity:.3}}
@@ -6913,6 +6914,15 @@ class Component extends DCLogic {
       const sec = root.querySelector('[data-screen-label="P1 Hero"]');
       const tg = sec && sec.querySelector('[data-pjtags]'), md = sec && sec.querySelector('[data-pmedia]');
       if (tg && md) {
+        // tablet hero with the phone: the phone body fills columns 4-6 and the pair starts halfway through column 2
+        const ph3 = this.device === 'Tablet' && sec.querySelector('[data-hphone]') ? (() => {
+          const m = 40, g = 20, cw = ((sec.offsetWidth || 834) - 2 * m - 5 * g) / 6, H = sec.offsetHeight;
+          const body = { l: .294, w: .414, t: .049 }; // the phone inside its square video
+          const w = Math.min((3 * cw + 2 * g) / body.w, (H - 80) / (.985 - body.t));
+          const phoneL = m + 6 * cw + 5 * g - body.w * w;
+          return { w, l: phoneL - body.l * w, t: H - 40 - .985 * w, famH: .432 * w, famL: m + 1.5 * cw + g };
+        })() : null;
+        sec.style.overflowX = ph3 ? 'clip' : '';
         const famAt = (l, t, w) => { const fm = sec.querySelector('[data-herofam]'); if (!fm) return; const on = w > 0; [['left', (l + w * .5).toFixed(1) + 'px'], ['bottom', Math.round(sec.offsetHeight - t - w * .985) + 'px'], ['height', (w * .47).toFixed(1) + 'px']].forEach(([k, v]) => { if (on) fm.style.setProperty(k, v, 'important'); else if (fm._pjM) fm.style.setProperty(k, { left: 'calc(var(--famx,48%) + 300px)', bottom: '40px', height: 'var(--famh,43.2%)' }[k]); }); fm._pjM = on; };
         if (this.device === 'Tablet') {
           tg._pjM = true;
@@ -6928,15 +6938,17 @@ class Component extends DCLogic {
           { const sc0 = sec.getBoundingClientRect().height / (sec.offsetHeight || 1) || 1; const op0 = md.offsetParent || sec; const oR = op0.getBoundingClientRect(), sR = sec.getBoundingClientRect();
             const oL = (oR.left - sR.left) / sc0, oT = (oR.top - sR.top) / sc0;
             md.style.setProperty('left', (834 - m - vw - oL).toFixed(1) + 'px', 'important');
-            md.style.setProperty('top', (sec.offsetHeight - 40 - vw - oT).toFixed(1) + 'px', 'important'); }
+            md.style.setProperty('top', (sec.offsetHeight - 40 - vw - oT).toFixed(1) + 'px', 'important');
+            if (ph3) { md.style.setProperty('width', ph3.w.toFixed(1) + 'px', 'important'); md.style.setProperty('height', ph3.w.toFixed(1) + 'px', 'important'); md.style.setProperty('left', (ph3.l - oL).toFixed(1) + 'px', 'important'); md.style.setProperty('top', (ph3.t - oT).toFixed(1) + 'px', 'important'); } }
           famAt(834 - m - vw, sec.offsetHeight - 40 - vw, vw);
+          if (ph3) { const fm = sec.querySelector('[data-herofam]'); if (fm) { fm.style.setProperty('height', ph3.famH.toFixed(1) + 'px', 'important'); fm.style.setProperty('bottom', '40px', 'important'); fm.style.setProperty('left', (ph3.famL + ph3.famH * 1429 / 1100 / 2).toFixed(1) + 'px', 'important'); } }
           tg.style.position = 'absolute'; tg.style.left = m + 'px'; tg.style.marginTop = '0'; tg.style.paddingTop = '0'; tg.style.zIndex = '3';
           const op = tg.offsetParent || sec;
           const sc = sec.getBoundingClientRect().height / (sec.offsetHeight || 1) || 1;
           const mb = (md.getBoundingClientRect().bottom - op.getBoundingClientRect().top) / sc;
           const ol = (op.getBoundingClientRect().left - sec.getBoundingClientRect().left) / sc;
           tg.style.left = Math.round(m - ol) + 'px';
-          tg.style.top = Math.round(mb - tg.offsetHeight) + 'px';
+          tg.style.top = Math.round((ph3 ? (sR0 => (sR0.bottom - op.getBoundingClientRect().top) / sc - 40)(sec.getBoundingClientRect()) : mb) - tg.offsetHeight) + 'px';
         } else if (this.device === 'Mobile') {
           tg._pjM = true;
           const m = 20, W = sec.offsetWidth || 375;

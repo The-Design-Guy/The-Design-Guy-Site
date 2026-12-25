@@ -1,0 +1,7 @@
+{
+  "name": "the-design-guy-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "dependencies": { "@anthropic-ai/sdk": "1.25.0" }
+}

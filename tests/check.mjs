@@ -1,6 +1,7 @@
 // Quick checks that need no installs: node tests/check.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { current } from '../scripts/omni-knowledge.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const html = readFileSync(root + 'index.html', 'utf8');
@@ -49,6 +50,10 @@ for (const page of pageData) {
   if (next?.href) checkLink(next.href, `${page.name}: next project`);
 }
 for (const [path] of html.matchAll(/\.\/(?:images|icons)\/(?:[\w-]+\/)*[\w.-]+\.\w+/g)) check(existsSync(root + path.slice(2)), `Missing file ${path}`);
+
+check(current(), 'What DG OMNI knows is older than the content: run node scripts/omni-knowledge.mjs');
+const greeting = (file) => readFileSync(root + file, 'utf8').match(/GREETING = (".*?");/)?.[1];
+check(greeting('omni/omni.js') && greeting('omni/omni.js') === greeting('api/_lib/omni.mjs'), 'The greeting on the page and the spoken one differ');
 
 if (problems.length) {
   console.error(problems.join('\n'));

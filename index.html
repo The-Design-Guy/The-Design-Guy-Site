@@ -345,6 +345,10 @@ html[data-vwbar="hide"]::-webkit-scrollbar,html[data-vwbar="hide"] body::-webkit
 [data-view][data-dev="Mobile"] > #intro{height:var(--vh,100dvh) !important;margin-top:calc(-1 * var(--headh,64px));--stickyh:0px;--introhintb:20px}
 [data-view][data-dev="Tablet"] > #intro{height:var(--vh,100dvh) !important;margin-top:calc(-1 * var(--headh,64px));--stickyh:0px;--introhintb:20px}
 [data-view][data-dev="Desktop"] > #intro{height:var(--vh,100dvh) !important;margin-top:calc(-1 * var(--headh,76px))}
+[data-view] > #intro{--vh:100dvh}
+/* DG OMNI: on phones its dock carries the contact buttons (omni/omni.js); the bar itself stays in the page for its height */
+html[data-omni-on] [data-stickybar]{visibility:hidden}
+[data-view]:not([data-dev="Mobile"]) > [data-footer]{padding-bottom:40px !important}
 [data-intro="wave"] [data-stickybar],[data-view]:has(> header[data-hdrintro="1"]) [data-stickybar]{display:none !important}
 /* "this screen opens" sign: rings that run inward to a dot, on every screen whose 3D was not opened yet (the hand or arrow taps on the next one) */
 @keyframes scInward{0%{transform:scale(1);opacity:0}25%{opacity:1}100%{transform:scale(.24);opacity:0}}
@@ -631,7 +635,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-clsl] > div{position:relative;width:min(100cqw,100cqh);aspect-ratio:1;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 80%,transparent 100%);mask-composite:intersect}
 [data-clsl] img{translate:none !important;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease}
 [data-partkey="1"] :is([data-syol] > li,[data-imcard]){pointer-events:none}
-[data-parthint]{position:fixed;left:50%;bottom:12px;translate:-50% 8px;z-index:60;display:flex;flex-direction:column;align-items:center;padding:4px 12px;border:none;background:transparent;opacity:0;pointer-events:none;transition:opacity .4s ease,translate .4s ease}
+[data-parthint]{position:fixed;left:50%;bottom:84px;translate:-50% 8px;z-index:60;display:flex;flex-direction:column;align-items:center;padding:4px 12px;border:none;background:transparent;opacity:0;pointer-events:none;transition:opacity .4s ease,translate .4s ease}
 [data-parthint][data-on="1"]{opacity:1;pointer-events:auto;translate:-50% 0}
 [data-parthint] img{width:28px;height:28px;filter:invert(1);opacity:.75}
 [data-parthint] i{width:9px;height:9px;margin-top:-3px;background:url(./icons/down-chevron.svg) center/contain no-repeat;filter:invert(1);animation:chev 600ms linear infinite}
@@ -641,7 +645,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-parthint]:not([data-dev="Desktop"]) :is(img,i){display:none}
 [data-parthint] [data-hand]{display:block;position:relative;width:34px;height:64px;color:#f5f5f5;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
 [data-parthint][data-dev="Desktop"] [data-hand]{display:none}
-[data-parthint][data-dev="Mobile"]{bottom:64px}
+[data-parthint][data-dev="Mobile"]{bottom:92px}
 /* next project: its picture, on the right on wide screens and full width on phones and tablets */
 [data-nxcover]{position:absolute;top:0;right:0;bottom:0;left:0;display:block;overflow:hidden}
 [data-dev="Desktop"] [data-nxcover]{left:auto;width:min(calc(var(--vh,100dvh) - var(--headh,76px)),60%)}
@@ -2746,7 +2750,7 @@ class Component extends DCLogic {
     // mobile preview: the phone frame fills the preview height, so sticky bar + sections line up exactly like on a real phone
     if (this.emulated && d === 'Mobile' && winH >= 560) cfg.h = winH;
     const fit = this.emulated && cfg.h ? { h: cfg.h, w: cfg.w, scale: winH ? Math.min(1, winH / cfg.h) : 1 } : null;
-    root.style.setProperty('--vh', fit ? fit.h + 'px' : this.phoneWide ? '760px' : '100dvh');
+    root.style.setProperty('--vh', fit ? fit.h - this.dockH + 'px' : this.phoneWide ? '760px' : this.dockH ? 'calc(100dvh - ' + this.dockH + 'px)' : '100dvh');
     if (d === 'Desktop' && window.innerWidth <= 1024) { root.style.setProperty('--split', '1.1fr 0.9fr'); root.style.setProperty('--stack', 'row'); }
     else if (this.phoneWide) { root.style.setProperty('--margin', '20px'); root.style.setProperty('--gutter', '16px'); }
     else if (!fit) ['--margin', '--gutter', '--split', '--stack'].forEach((k) => root.style.removeProperty(k));
@@ -2766,7 +2770,7 @@ class Component extends DCLogic {
     root.style.setProperty('--framew', fit ? fit.w + 'px' : '100%');
     // menu drawer spans 3 columns on tablet, 4 on mobile (incl. outer margin + gutter)
     const mw = fit ? fit.w : window.innerWidth, col = cfg.w ? (mw - 2 * cfg.m - 5 * cfg.g) / 6 : 0;
-    root.style.setProperty('--stickyh', d === 'Mobile' ? '60px' : '0px');
+    root.style.setProperty('--stickyh', d === 'Mobile' ? '60px' : this.dockH + 'px');
     root.style.setProperty('--clmt', d === 'Desktop' ? '0px' : '24px');
     root.style.setProperty('--famdisp', 'block');
     root.style.setProperty('--svdotpos', d === 'Mobile' ? 'absolute' : 'static'); root.style.setProperty('--svdotb', d === 'Mobile' ? '20px' : 'auto'); root.style.setProperty('--svcardfs', d === 'Mobile' ? '15px' : 'clamp(16px,1.25vw,21px)');
@@ -3405,7 +3409,7 @@ class Component extends DCLogic {
     // the keyboard follows the same rule as the wheel
     this._onStepKey = (e) => {
       const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
-      if (!dir || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!dir || document.documentElement.dataset.omni === 'open' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
       const t = e.target;
       if (t && t.closest && (t.isContentEditable || t.closest('input,textarea,select,video,audio,aside,[role="dialog"],[role="slider"]') || (e.key === ' ' && t.closest('button,a,[role="button"],summary')))) return;
       if (this.state.introStage === 'wave' && !this.isProjectView) return;
@@ -3869,7 +3873,7 @@ class Component extends DCLogic {
         // mobile: video is the back layer, 50dvh minus header tall, pinned to the bottom of the content area
         const rs = getComputedStyle(r11);
         const vhRaw = rs.getPropertyValue('--vh').trim();
-        const vhPx = vhRaw.endsWith('px') ? parseFloat(vhRaw) : window.innerHeight;
+        const vhPx = vhRaw.endsWith('px') ? parseFloat(vhRaw) : this.stageH;
         const target = vhPx - (parseFloat(rs.getPropertyValue('--headh')) || 64);
         v.style.setProperty('--pfvh', ((vhPx * 0.5 - (parseFloat(rs.getPropertyValue('--headh')) || 64)) * 1.15).toFixed(1) + 'px');
         const pbSec = parseFloat(getComputedStyle(sec).paddingBottom) || 0;
@@ -3987,7 +3991,7 @@ class Component extends DCLogic {
         V('--talkfs', 'var(--font-h2)');
         h2.style.fontSize = 'var(--talkfs, var(--font-h2))';
         const rs = getComputedStyle(r0); const vhRaw = rs.getPropertyValue('--vh').trim();
-        const target = (vhRaw.endsWith('px') ? parseFloat(vhRaw) : window.innerHeight) - (parseFloat(rs.getPropertyValue('--headh')) || 100);
+        const target = (vhRaw.endsWith('px') ? parseFloat(vhRaw) : this.stageH) - (parseFloat(rs.getPropertyValue('--headh')) || 100);
         V('--talkh', target + 'px'); V('--talkov', 'hidden');
         const sc2 = tk.getBoundingClientRect().height / (tk.offsetHeight || 1) || 1;
         if (bd) { bd.style.width = Math.round(tspan) + 'px'; bd.style.maxWidth = Math.round(tspan) + 'px'; bd.style.minHeight = ''; bd.style.justifyContent = ''; bd.style.marginTop = ''; }
@@ -4016,7 +4020,7 @@ class Component extends DCLogic {
           tk.querySelectorAll('[data-ctq]').forEach((p) => { ['position', 'width', 'left', 'top', 'textAlign', 'margin'].forEach((k) => { p.style[k] = ''; }); p.removeAttribute('data-ctq'); });
           const sc4 = tk.getBoundingClientRect().height / (tk.offsetHeight || 1) || 1;
           const rs = getComputedStyle(r0); const vhRaw = rs.getPropertyValue('--vh').trim();
-          const target = (vhRaw.endsWith('px') ? parseFloat(vhRaw) : window.innerHeight) - (parseFloat(rs.getPropertyValue('--headh')) || 64);
+          const target = (vhRaw.endsWith('px') ? parseFloat(vhRaw) : this.stageH) - (parseFloat(rs.getPropertyValue('--headh')) || 64);
           V('--talkh', target + 'px'); V('--talkov', 'hidden');
           const full = W - 2 * m;
           if (bd) { bd.style.width = Math.round(full) + 'px'; bd.style.maxWidth = Math.round(full) + 'px'; bd.style.minHeight = ''; bd.style.justifyContent = ''; bd.style.marginTop = ''; }
@@ -5112,6 +5116,9 @@ class Component extends DCLogic {
   // a phone held sideways keeps the mobile design, with sections taller than the screen that scroll normally
   // a tablet held sideways: the desktop design in full width
   get tabWide() { return typeof window !== 'undefined' && this.device === 'Desktop' && window.innerWidth <= (this.touch ? 1400 : 1024); }
+  // DG OMNI's strip at the bottom of the screen (omni/omni-look.js): sections are laid out above it. On phones the strip is the contact bar, which sections already allow for.
+  get dockH() { return this.device === 'Mobile' ? 0 : 40; }
+  get stageH() { return window.innerHeight - this.dockH; }
   get phoneWide() { return typeof window !== 'undefined' && window.innerWidth > 560 && window.innerWidth <= 1024 && window.innerHeight <= 480 && this.sideways; }
   // no mouse: the hand hints and a tap instead of hover, also in the desktop design (the preview switch names its frames)
   get touch() { return typeof window !== 'undefined' && (window.name === 'dg-preview-touch' || !!(window.matchMedia && window.matchMedia('(hover: none)').matches)); }
@@ -6473,7 +6480,7 @@ class Component extends DCLogic {
     const root = this.rootRef.current; if (!root) return;
     const d = this.device, T = this.typeScale[d] || this.typeScale.Desktop;
     const vhRaw = root.style.getPropertyValue('--vh').trim();
-    const H = /px$/.test(vhRaw) ? parseFloat(vhRaw) : window.innerHeight;
+    const H = /px$/.test(vhRaw) ? parseFloat(vhRaw) : this.stageH;
     const compact = H < T.th, t = compact ? T.cmp : T.def, px = (n) => n + 'px';
     const set = (k, v) => { if (root.style.getPropertyValue(k) !== v) root.style.setProperty(k, v); };
     set('--font-h1', px(t.h1)); set('--font-h2', px(t.h2)); set('--font-h3', px(t.h3)); set('--font-eyebrow', px(t.eb)); set('--font-body', px(t.body)); set('--font-button', px(t.btn)); set('--font-meta', px(t.meta));
@@ -7813,7 +7820,7 @@ class Component extends DCLogic {
     if (this.tallStep(dir)) return;
     // at the end of a section taller than the screen the next one is already nearer, but it was not reached yet
     const off = this.headOffset(), at = els.filter((x) => x.offsetHeight && x.getBoundingClientRect().top <= off + 4).pop();
-    const i = at && at.id !== 'intro' && at.offsetHeight > window.innerHeight - off + 30 ? els.indexOf(at) : this.currentSection();
+    const i = at && at.id !== 'intro' && at.offsetHeight > this.stageH - off + 30 ? els.indexOf(at) : this.currentSection();
     if (this.partStep(els[i], dir)) return;
     const next = els[i + dir];
     if (next) {
@@ -7827,15 +7834,15 @@ class Component extends DCLogic {
   tallLeft(dir) {
     const off = this.headOffset(), el = this.sectionEls.filter((x) => x.offsetHeight && x.getBoundingClientRect().top <= off + 4).pop();
     if (!el || el.id === 'intro') return 0;
-    const r = el.getBoundingClientRect(), bottom = window.innerHeight - (this.device === 'Mobile' ? 60 : 0);
-    if (r.height <= window.innerHeight - off + 30) return 0;
+    const r = el.getBoundingClientRect(), bottom = this.stageH - (this.device === 'Mobile' ? 60 : 0);
+    if (r.height <= this.stageH - off + 30) return 0;
     const left = dir > 0 ? r.bottom - bottom : off - r.top;
     return left > 30 ? left : 0;
   }
   // a section taller than the screen is read to its end before the page moves to the next one
   tallStep(dir) {
     const left = this.tallLeft(dir); if (!left) return false;
-    const page = (window.innerHeight - this.headOffset() - (this.device === 'Mobile' ? 60 : 0)) * 0.8;
+    const page = (this.stageH - this.headOffset() - (this.device === 'Mobile' ? 60 : 0)) * 0.8;
     window.scrollBy({ top: dir * (left < page * 1.25 ? left : page), behavior: 'smooth' });
     return true;
   }
@@ -7939,7 +7946,7 @@ class Component extends DCLogic {
     const want = d === 'Mobile' ? 1 : d === 'Tablet' ? 1 : 0;
     const hFactor = d === 'Desktop' ? 1 : 1;
     const vhRaw = getComputedStyle(root).getPropertyValue('--vh').trim();
-    const vhPx = vhRaw.endsWith('px') ? parseFloat(vhRaw) : window.innerHeight;
+    const vhPx = vhRaw.endsWith('px') ? parseFloat(vhRaw) : this.stageH;
     const headPx = parseFloat(getComputedStyle(root).getPropertyValue('--headh')) || 76;
     const avail = d === 'Mobile' ? Math.max(280, vhPx - headPx - 24 - 40 - 80 - 12) : (d === 'Tablet' ? Math.max(320, vhPx - headPx - 40 - 20 - 7 - 22) : H - 52);
     let c = Math.min(avail * hFactor * 9 / 16, W);
@@ -9544,6 +9551,8 @@ class Component extends DCLogic {
 }
 </script>
 <!-- TEMPORARY size switch: remove before launch -->
+<script src="./omni/omni-look.js" defer></script>
+<script src="./omni/omni.js" defer></script>
 <script src="./preview-switch.js" defer></script>
 </body>
 </html>

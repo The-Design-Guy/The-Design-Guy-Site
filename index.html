@@ -314,6 +314,9 @@ html[data-vwbar="hide"]::-webkit-scrollbar,html[data-vwbar="hide"] body::-webkit
 [data-view][data-dev="Mobile"] #intro [data-cbub]:not([data-cbub="5"]){bottom:80px !important}
 [data-view][data-dev="Tablet"] #intro [data-cbub]:not([data-cbub="5"]){bottom:80px !important}
 @media (min-width:561px){[data-view][data-dev="Mobile"] #intro [data-introfly] video{object-fit:contain !important;object-position:50% 100%}[data-view][data-dev="Mobile"] #intro [data-flyvid8]{height:100% !important}}
+/* tablet: the clips are a little narrower than the screen, and their black is not fully black: soften the edges (not the hand clip, its arm goes on to the screen edge) */
+[data-view][data-dev="Tablet"] #intro [data-introfly] video:not([data-flyvid8]){-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+[data-view][data-dev="Tablet"] #intro [data-introfly][data-fallshade="1"] video:not([data-flyvid8]){-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 9%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 9%);mask-composite:intersect}
 /* his lines left of his head, tail towards him (the card with the hand is above his head there) */
 [data-view] #intro[data-bubside="left"] [data-cbub]:not([data-cbub="5"]){left:auto !important;right:var(--bubr,0px) !important;bottom:var(--bubb,0px) !important;transform-origin:100% 100% !important}
 [data-view] #intro[data-bubside="left"] [data-cbub]:not([data-cbub="5"]) > span:not(:first-child){left:auto !important;right:18px;transform:scaleX(-1)}
@@ -3254,6 +3257,21 @@ class Component extends DCLogic {
       const cv = root.querySelector('[data-armext]'), v = root.querySelector('[data-flyvid8]'), sec = root.querySelector('#intro'), box = root.querySelector('[data-introfly]');
       if (!cv || !v || !sec || !box) return;
       const op = +v.style.opacity || 0;
+      if (this.device === 'Tablet' && v.dataset.mob === '1' && op >= 0.02 && v.readyState >= 2 && v.videoWidth) {
+        // tablet: the clip is a little narrower than the screen, so the arm goes on from its right side to the edge, up at 45° like the arm itself
+        const S = sec.getBoundingClientRect(), sc = S.width / (sec.offsetWidth || 1) || 1, R = v.getBoundingClientRect();
+        const left = (R.right - S.left) / sc - 1, w = sec.offsetWidth - left, h = sec.offsetHeight;
+        if (w < 2) { cv.style.opacity = '0'; return; }
+        const dpr = Math.min(2, window.devicePixelRatio || 1), cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+        if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+        cv.style.left = left + 'px'; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+        const cx = cv.getContext('2d'); cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cw, ch);
+        cx.setTransform(1, -1, 0, 1, 0, 0);
+        try { cx.drawImage(v, v.videoWidth - 3, 0, 1, v.videoHeight, 0, (R.top - S.top) / sc * dpr, cw, R.height / sc * dpr); } catch (e) { cv.style.opacity = '0'; return; }
+        cx.setTransform(1, 0, 0, 1, 0, 0);
+        cv.style.opacity = String(op);
+        return;
+      }
       if (this.device === 'Desktop' || v.dataset.mob === '1' || op < 0.02 || v.readyState < 2) { if (cv.style.opacity !== '0') cv.style.opacity = '0'; return; }
       const S = sec.getBoundingClientRect(), sc = S.width / (sec.offsetWidth || 1) || 1, B = box.getBoundingClientRect();
       const left = (B.left - S.left) / sc, w = B.width / sc, h = Math.max(0, (B.top - S.top) / sc);
@@ -5971,7 +5989,8 @@ class Component extends DCLogic {
     const W = sec.offsetWidth, H = sec.offsetHeight; if (!W || !H) return;
     const tab = this.device === 'Tablet', bz = tab ? 1.25 : 0.5, bz5 = tab ? 1.6 : bz; // the zoom of the speech bubbles, same as in the CSS
     const sticky = parseFloat(getComputedStyle(sec).getPropertyValue('--stickyh')) || 0;
-    const wide = this.phoneWide, S = wide ? Math.round(H * 0.94) : W; // a phone held sideways: his whole body fits the height
+    // a phone held sideways: his whole body fits the height. Tablet: he stands fully below the card (76px from the top, 250px high), and keeps that one size in every scene
+    const wide = this.phoneWide, S = wide ? Math.round(H * 0.94) : tab ? Math.min(W, Math.round(H - 76 - 250 - 10)) : W;
     const top = Math.round(H - (sticky + 20) - S);
     const set = (k, v) => sec.style.setProperty(k, v);
     set('--ivh', S + 'px'); set('--ivtop0', (top - 40) + 'px');
@@ -5992,7 +6011,7 @@ class Component extends DCLogic {
     set('--b5cx', ((W / 2 + (wide ? S * 0.45 : 0) - cl) / bz) + 'px');
     {
       // the card with the hand hangs over his head: on a tablet, and on a phone too low for both, the lines go to the empty space left of his head
-      const card = sec.querySelector('[data-rcard]'), under = tab ? 100 + ((card && card.offsetHeight) || 268) : 64 + ((card && card.offsetHeight) || 248);
+      const card = sec.querySelector('[data-rcard]'), under = tab ? 76 + ((card && card.offsetHeight) || 250) : 64 + ((card && card.offsetHeight) || 248);
       const y0 = yb(top + S * 0.2), side = !wide && (tab || y0 - 84 < under);
       sec.toggleAttribute('data-bubside', false);
       if (side) {
@@ -6009,8 +6028,8 @@ class Component extends DCLogic {
     set('--enw', tab ? '40px' : '30px'); set('--enl', (W - (tab ? 40 : 20) - (tab ? 40 : 30)) + 'px'); set('--ent', yb(top + S * 0.18) + 'px'); set('--enh', Math.round(S * 0.5 * big) + 'px');
     set('--let', 'calc(100% - 60px - 1em)'); set('--lefs', tab ? '18px' : '13px'); set('--lel', '50%'); set('--letf', 'translateX(-50%)');
     if (tab || wide) {
-      // tablet and a phone held sideways: on him, in the middle of the screen
-      set('--letf', 'translate(-50%,-50%)'); set('--let', '50%'); set('--lefs', tab ? '32px' : '16px');
+      // tablet and a phone held sideways: on his chest, about the middle of the screen
+      set('--letf', 'translate(-50%,-50%)'); set('--let', tab ? Math.round(Math.max(H / 2, H - S * 0.64)) + 'px' : '50%'); set('--lefs', tab ? '32px' : '16px');
     }
     set('--ttlfs', Math.round(tab ? Math.min(W * 0.09, 80) : W * 0.117) + 'px'); set('--ttlblk', 'block'); set('--ttlsubfs', tab ? '13px' : '10px');
     sec._ivMob = true;
@@ -6134,7 +6153,7 @@ class Component extends DCLogic {
     const d = this.device, set = (k, v) => sec.style.setProperty(k, v);
     if (this.phoneWide) { set('--rcl', '20px'); set('--rcr', 'auto'); set('--rct', '50%'); set('--rcb', 'auto'); set('--rcty', '-50%'); set('--rcw', '270px'); set('--rch', '24px'); set('--rhs', '64px'); set('--rcpad', '16px 16px 56px'); set('--rcgap', '9px'); set('--rcbg', '#0a0a0a'); set('--rhpos', 'absolute'); set('--rhl', '50%'); set('--rht', 'calc(100% - var(--rhs,64px) / 2)'); set('--rhtf', 'translateX(-50%)'); }
     else if (d === 'Mobile') { set('--rcl', '20px'); set('--rcr', '20px'); set('--rct', '64px'); set('--rcb', 'auto'); set('--rcty', '0'); set('--rcw', 'auto'); set('--rch', '24px'); set('--rhs', '70px'); set('--rcpad', '16px 16px 64px'); set('--rcgap', '9px'); set('--rcbg', '#0a0a0a'); set('--rhpos', 'absolute'); set('--rhl', '50%'); set('--rht', 'calc(100% - var(--rhs,70px) / 2)'); set('--rhtf', 'translateX(-50%)'); }
-    else if (d === 'Tablet') { set('--rcl', '40px'); set('--rcr', '40px'); set('--rct', '100px'); set('--rcb', 'auto'); set('--rcty', '0'); set('--rcw', 'auto'); set('--rch', '32px'); set('--rhs', '84px'); set('--rcpad', '24px calc(50% + 24px) 24px 24px'); set('--rcgap', '12px'); set('--rcbg', '#0a0a0a'); set('--rhpos', 'absolute'); set('--rhl', '75%'); set('--rht', '50%'); set('--rhtf', 'translate(-50%,-50%)'); }
+    else if (d === 'Tablet') { set('--rcl', '40px'); set('--rcr', '40px'); set('--rct', '76px'); set('--rcb', 'auto'); set('--rcty', '0'); set('--rcw', 'auto'); set('--rch', '32px'); set('--rhs', '84px'); set('--rcpad', '24px 37% 24px 24px'); set('--rcgap', '12px'); set('--rcbg', '#0a0a0a'); set('--rhpos', 'absolute'); set('--rhl', '75%'); set('--rht', '50%'); set('--rhtf', 'translate(-50%,-50%)'); }
     else { set('--rcl', '80px'); set('--rcr', 'auto'); set('--rct', '50%'); set('--rcb', 'auto'); set('--rcty', '-50%'); set('--rcw', '340px'); set('--rch', '38px'); set('--rhs', '90px'); set('--rcpad', '24px 24px 80px'); set('--rcgap', '12px'); set('--rcbg', '#0a0a0a'); set('--rhpos', 'absolute'); set('--rhl', '50%'); set('--rht', 'calc(100% - var(--rhs,90px) / 2)'); set('--rhtf', 'translateX(-50%)'); }
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.setState({ rescueState: '', cardKind: kind, rHintOn: false }, () => this.setState({ rescueState: 'card', rescueMotion: reduce ? 'reduce' : 'full', rZoneOn: false, rDragging: false }, () => { [60, 400, 900].forEach((ms) => setTimeout(() => this._introLayout && this._introLayout(), ms)); }));

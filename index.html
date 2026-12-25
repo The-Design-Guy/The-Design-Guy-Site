@@ -412,7 +412,10 @@ html[data-omni-on] [data-view]:not([data-dev="Mobile"]) [data-footbase]{display:
 [data-wtsbtn]:hover [data-wtsarr],[data-sharebtn]:hover [data-wtsarr]{transform:scale(1.3)}
 [data-dev="Tablet"] #testimonials [data-tspopbox]{margin-top:4px}
 p[data-tswrap]{overflow:hidden !important;scrollbar-width:none}
-[data-dev="Tablet"] #about [data-bodyrise]:not([data-abok]){visibility:hidden !important}
+/* tablet: the text on the right ends 40px above the video, by layout alone, so it never moves after it is shown */
+[data-dev="Tablet"] #about [data-bodyrise]{align-self:flex-end !important;margin-bottom:20px !important;translate:none !important}
+[data-dev="Tablet"] #about [data-reelbox]{flex-shrink:1 !important}
+[data-dev="Tablet"] #about{padding-bottom:24px !important}
 [data-sharebtn] br{display:none}
 #work [data-card] [data-snapsheet]{display:none !important}
 [data-dev="Mobile"] #work [data-card] [data-title]{line-height:1.2 !important}
@@ -1342,9 +1345,9 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 
   <section data-homesec="1" id="proof" data-seckey="proof" style="padding:var(--pftop,var(--sec)) 0 var(--pfbot,var(--sec));min-height:var(--pfminh,0px);box-sizing:border-box;background:#0e0e0e;overflow:hidden">
     <div style="max-width:var(--maxw);margin:0 auto;padding:0 var(--margin);display:grid;grid-template-columns:var(--pfgrid,var(--split));column-gap:var(--pfcgap,var(--pfgap,clamp(32px,4vw,80px)));row-gap:var(--pfgap,clamp(32px,4vw,80px));align-items:var(--pfalign,center)">
-      <div data-parallax="1" style="z-index:0;margin-top:var(--pfvmt,0px);grid-column:var(--pfvcol,auto);grid-row:var(--pfvrow,auto);order:var(--pfo-v,0);margin-bottom:var(--pfvmb,0px);position:relative;aspect-ratio:3/4;height:var(--pfvh,auto);width:var(--pfvw,auto);justify-self:var(--pfjs,stretch);background:#0e0e0e;border-radius:3px;overflow:var(--pfov,hidden);will-change:transform">
+      <div data-parallax="1" style="z-index:0;align-self:var(--pfvas,auto);margin-top:var(--pfvmt,0px);grid-column:var(--pfvcol,auto);grid-row:var(--pfvrow,auto);order:var(--pfo-v,0);margin-bottom:var(--pfvmb,0px);position:relative;aspect-ratio:3/4;height:var(--pfvh,auto);width:var(--pfvw,auto);justify-self:var(--pfjs,stretch);background:#0e0e0e;border-radius:3px;overflow:var(--pfov,hidden);will-change:transform">
         <video data-lazyplay="1" data-pfvid="1" data-vsrc="{{ pf.video }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
-        <div data-pfline="1" style="position:absolute;left:var(--pfll,80px);right:var(--pflr,40px);bottom:0;height:var(--pflh,3px);background:var(--accent);z-index:2;pointer-events:none"></div>
+        <div data-pfline="1" style="display:var(--pfld,block);position:absolute;left:var(--pfll,80px);right:var(--pflr,40px);bottom:0;height:var(--pflh,3px);background:var(--accent);z-index:2;pointer-events:none"></div>
       </div>
       <div data-pfcol="1" style="position:relative;z-index:1;display:var(--pfcoldisp,block);order:var(--pfo-col,0)">
         <div style="position:relative;z-index:1;grid-column:var(--pffull,auto);order:1;font-family:JetBrains Mono;font-size:var(--pfebfs,12px);letter-spacing:.24em;color:var(--mid);margin-bottom:var(--pfebmb,22px);white-space:pre-line">{{ pf.eyebrow }}</div>
@@ -2969,7 +2972,7 @@ class Component extends DCLogic {
       }
       sec.style.boxSizing = 'border-box';
     });
-    root.style.setProperty('--menufootdrop', d === 'Mobile' ? '12px' : '0px');
+    root.style.setProperty('--menufootdrop', d === 'Mobile' ? '12px' : '-20px');
     root.style.setProperty('--menufootfs', d === 'Mobile' ? '9px' : '11px');
     root.style.setProperty('--menuw', d === 'Mobile' ? (this.phoneWide || !cfg.w ? '72%' : (cfg.m + 4 * col + 3 * cfg.g).toFixed(0) + 'px') : d === 'Tablet' ? (cfg.m + 3 * col + 2 * cfg.g).toFixed(0) + 'px' : '300px');
     root.style.setProperty('--menukidfs', d === 'Mobile' ? Math.max(11.5, Math.min(17, (4 * col + 2 * cfg.g - 26) / 11.9)).toFixed(1) + 'px' : '21px'); root.style.setProperty('--menupr', d === 'Mobile' && !this.phoneWide ? cfg.g + 'px' : 'var(--hpad,24px)'); root.style.setProperty('--menukidpad', d === 'Mobile' ? '6px' : '8px');
@@ -3736,22 +3739,6 @@ class Component extends DCLogic {
       }
       return true;
     };
-    // tablet ABOUT: the body text on the right sits 40px above the video
-    this._fitAboutTab = () => {
-      const root = this.rootRef.current; const sec = root && root.querySelector('#about'); if (!sec) return;
-      const body = sec.querySelector('[data-bodyrise]'), reel = sec.querySelector('[data-reelbox]');
-      if (!body || !reel) return;
-      if (this.device !== 'Tablet') { if (body._abT) { body.style.removeProperty('translate'); body._abT = false; } body.setAttribute('data-abok', '1'); return; }
-      const rv = reel.querySelector('video'); if (!reel.offsetHeight || (rv && !rv.videoWidth && !rv.poster)) return;
-      const sc = sec.getBoundingClientRect().height / (sec.offsetHeight || 1) || 1;
-      const cur = parseFloat((body.style.translate || '0 0').split(' ')[1]) || 0;
-      const natBottom = (body.getBoundingClientRect().bottom - sec.getBoundingClientRect().top) / sc - cur;
-      const want = (reel.getBoundingClientRect().top - sec.getBoundingClientRect().top) / sc - 80;
-      const dy = Math.round(want - natBottom);
-      if (Math.abs(dy - cur) > 0.5) body.style.setProperty('translate', '0 ' + dy + 'px');
-      body._abT = true;
-      if (!body.hasAttribute('data-abok')) requestAnimationFrame(() => body.setAttribute('data-abok', '1'));
-    };
     // desktop services on a low window: the spacing closes in steps until the longest text of all the tabs fits; past the last step READ MORE opens the rest
     this._fitSvText = (box, paras) => {
       const sec = box.closest('#services'), chips = sec.querySelector('[data-chiprow]'), h3 = sec.querySelector('h3');
@@ -3844,6 +3831,8 @@ class Component extends DCLogic {
       while (k > 0 && /[\s,.;:–-]/.test(flat[k - 1])) k--;
       apply(k || lo, true);
     };
+    // the owner's rule (tablet and mobile): the service cards are always 1:1 and their size follows the height that is left,
+    // so a taller screen shows less of the next cards and a lower one shows more. Checked by tests/services-cards.mjs
     // tablet: services video is a square sized to the screen height · dots 24px above section end, video 24px above dots
     this._fitSvVid = () => {
       const r9 = this.rootRef.current;
@@ -3862,11 +3851,11 @@ class Component extends DCLogic {
       const bottom = secR.height / sc - 55;
       // same video size + position on every tab: reserve room for the tallest service title + 3 text lines
       const h3 = sec.querySelector('h3');
-      let h3Max = h3.offsetHeight;
+      let h3Max = h3.offsetHeight; const h3All = [];
       const probe = h3.cloneNode(false);
       probe.style.cssText = h3.style.cssText + ';position:absolute;visibility:hidden;left:0;top:0;width:' + h3.offsetWidth + 'px;margin:0';
       h3.parentElement.appendChild(probe);
-      (this.svTabs || []).forEach((t) => { probe.textContent = t.claim || ''; h3Max = Math.max(h3Max, probe.offsetHeight); });
+      (this.svTabs || []).forEach((t) => { probe.textContent = t.claim || ''; h3All.push(probe.offsetHeight); h3Max = Math.max(h3Max, probe.offsetHeight); });
       probe.remove();
       const textBottom = (h3.getBoundingClientRect().top - secR.top) / sc + h3Max + (txt.getBoundingClientRect().top - h3.getBoundingClientRect().bottom) / sc + txt.offsetHeight;
       if (this.device === 'Mobile') {
@@ -3894,9 +3883,25 @@ class Component extends DCLogic {
         return;
       }
       const tfs2 = parseFloat(getComputedStyle(txt).fontSize) || 16, tlh2 = tfs2 * 1.6;
-      txt.style.setProperty('min-height', Math.round(tlh2 * 5) + 'px', 'important');
-      const txtTop = (txt.getBoundingClientRect().top - secR.top) / sc;
-      const topWant = txtTop + tlh2 * 5 + 40;
+      // the owner's rule: the service whose title and text run longest sets the room for all of them, and the pictures start 32px below it
+      const p0 = [...txt.querySelectorAll('p')].find((p) => p.offsetHeight);
+      const longSig = [txt.offsetWidth, tlh2, this.svTabs.map((t) => t.body).join('|'), document.fonts ? document.fonts.status : ''].join('|');
+      if (p0 && this._svLongSig !== longSig) {
+        const q = p0.cloneNode(false);
+        q.style.cssText += ';position:absolute;visibility:hidden;left:0;top:0;width:' + txt.offsetWidth + 'px;margin:0;display:block';
+        txt.appendChild(q);
+        this._svLong = [];
+        this.svTabs.forEach((t) => {
+          q.textContent = '';
+          this.richParts(String(t.body || '').replace(/\n\s*\n+/g, '\n')).forEach((b) => { const e = document.createElement('span'); e.style.fontWeight = b.weight; e.textContent = b.text; q.appendChild(e); });
+          this._svLong.push(Math.min(q.offsetHeight, tlh2 * 5));
+        });
+        q.remove();
+        this._svLongSig = longSig;
+      }
+      const longest = Math.max(...h3All.map((t3, i) => t3 + ((this._svLong || [])[i] || 0)));
+      txt.style.setProperty('min-height', '0px', 'important');
+      const topWant = (h3.getBoundingClientRect().top - secR.top) / sc + longest + (txt.getBoundingClientRect().top - h3.getBoundingClientRect().bottom) / sc + 32;
       const secH = secR.height / sc;
       const size = Math.max(120, Math.min(colsW, secH - 49 - topWant));
       r9.style.setProperty('--svcard', size.toFixed(1) + 'px');
@@ -3905,7 +3910,7 @@ class Component extends DCLogic {
       for (let i = 0; i < 5; i++) {
         const cur = (strip.getBoundingClientRect().top - secR.top) / sc;
         const mt = parseFloat(strip.style.marginTop) || 0;
-        const want = secH - 49 - size;
+        const want = topWant;
         if (Math.abs(want - cur) < 0.5) break;
         strip.style.marginTop = (mt + want - cur).toFixed(1) + 'px';
       }
@@ -3965,7 +3970,7 @@ class Component extends DCLogic {
       const tr = getComputedStyle(v).transform;
       const off = tr && tr !== 'none' ? new DOMMatrix(tr).m42 * sc : 0;
       for (let i = 0; i < 3; i++) {
-        const gap = (sec.getBoundingClientRect().bottom - (v.getBoundingClientRect().bottom - off)) / sc;
+        const gap = (sec.getBoundingClientRect().bottom - (v.getBoundingClientRect().bottom - off)) / sc + this.dockH;
         if (Math.abs(gap) < 0.5) break;
         v.style.marginTop = Math.max(0, (parseFloat(v.style.marginTop) || 0) + gap).toFixed(1) + 'px';
         v._pfFit = true;
@@ -4132,7 +4137,7 @@ class Component extends DCLogic {
     this._fitMoreT = setInterval(() => {
       this._baCopyFit && this._baCopyFit();
       this._ctCols && this._ctCols();
-      this._fitMore(); this._fitSvVid(); this._fitAboutTab && this._fitAboutTab(); this._fitTsPopImg && this._fitTsPopImg(); this._fitTalk(); this.pjFit(); this._introLayout();
+      this._fitMore(); this._fitSvVid(); this._fitTsPopImg && this._fitTsPopImg(); this._fitTalk(); this.pjFit(); this._introLayout();
       this._syncSecNav();
       if (this.isProjectView && !this.state.pjHeroHint) {
         const hs0 = this.rootRef.current && this.rootRef.current.querySelector('[data-screen-label="P1 Hero"]');
@@ -5174,6 +5179,9 @@ class Component extends DCLogic {
   // a tablet held sideways: the desktop design in full width
   get tabWide() { return typeof window !== 'undefined' && this.device === 'Desktop' && window.innerWidth <= (this.touch ? 1400 : 1024); }
   // DG OMNI's strip at the bottom of the screen (omni/omni-look.js): sections are laid out above it. On phones the strip is the contact bar, which sections already allow for.
+  // the owner's rule: the eyebrow's letters sit as far below the header as the text sits from the screen's sides.
+  // Returns the top padding that does it (the line box starts a little above the letters), or null where the rule is not on yet.
+  get ebTop() { return this.device !== 'Desktop' && !this.isProjectView ? this.gridM.m - 4 : null; }
   get dockH() { return this.phoneWide ? 0 : this.device === 'Mobile' ? 26 : 40; } // on phones only the hill around the microphone: the bar itself is --stickyh
   get stageH() { return window.innerHeight - this.dockH; }
   get phoneWide() { return typeof window !== 'undefined' && window.innerWidth > 560 && window.innerWidth <= 1024 && window.innerHeight <= 480 && this.sideways; }
@@ -6971,7 +6979,7 @@ class Component extends DCLogic {
     const set = (el, k, v) => el && el.style.setProperty(k, v, 'important');
     const md = tk.querySelector('[data-ctmedia]'), gr = tk.querySelector('[data-talkgrad]'), col = tk.querySelector('[data-talkcol]'), bd = tk.querySelector('[data-talkbody]'), bb = tk.querySelector('[data-talkbtns]');
     const G = this.gridM;
-    V('--talkh', 'calc(var(--vh,100dvh) - var(--headh,76px))'); V('--talkov', 'hidden'); V('--talkgh', '100%');
+    V('--talkh', 'calc(var(--vh,100dvh) - var(--headh,76px))'); V('--talkov', 'hidden'); V('--talkgh', '100%'); const eT = this.ebTop ?? 40; V('--talkpad', eT + 'px 0 80px');
     const H = tk.offsetHeight;
     // video: full section height, square, pinned right (left part may run off-screen), under the text
     const vH = this.device === 'Mobile' ? H - 60 : H;
@@ -6997,13 +7005,13 @@ class Component extends DCLogic {
       const lt = bb.querySelector('a'), sh = bb.querySelector('[data-sharebtn]');
       if (lt && sh) { const dx = (lt.offsetWidth - sh.offsetWidth) / 2; sh.style.setProperty('margin-left', Math.round(dx) + 'px', 'important'); }
     } }
-    { const sc = tk.getBoundingClientRect().height / (tk.offsetHeight || 1) || 1; const top = (eb.getBoundingClientRect().top - tk.getBoundingClientRect().top) / sc; const cur = parseFloat(col.style.getPropertyValue('padding-top')) || 0; const want = Math.max(0, Math.round(cur + 40 - top)); if (Math.abs(top - 40) > 0.5) set(col, 'padding', want + 'px 0 80px'); }
+    { const sc = tk.getBoundingClientRect().height / (tk.offsetHeight || 1) || 1; const top = (eb.getBoundingClientRect().top - tk.getBoundingClientRect().top) / sc; const cur = parseFloat(col.style.getPropertyValue('padding-top')) || 0; const want = Math.max(0, Math.round(cur + eT - top)); if (Math.abs(top - eT) > 0.5) set(col, 'padding', want + 'px 0 80px'); }
     if (M) {
       set(eb, 'max-width', Math.round(3 * G.cw + 2 * G.g) + 'px');
       const sc2 = tk.getBoundingClientRect().height / (tk.offsetHeight || 1) || 1;
       const top2 = (eb.getBoundingClientRect().top - tk.getBoundingClientRect().top) / sc2;
       const curT = parseFloat(col.style.getPropertyValue('translate').split(' ')[1]) || 0;
-      if (Math.abs(top2 - 40) > 0.5) col.style.setProperty('translate', '0 ' + Math.round(curT + 40 - top2) + 'px', 'important');
+      if (Math.abs(top2 - eT) > 0.5) col.style.setProperty('translate', '0 ' + Math.round(curT + eT - top2) + 'px', 'important');
     } else col.style.removeProperty('translate');
     if (M) { const vol = tk.querySelector('[data-ctvol]'); if (vol) { vol.style.setProperty('bottom', 'auto', 'important'); vol.style.setProperty('top', '20px', 'important'); vol.style.setProperty('right', '60px', 'important'); } }
     tk._oc = true;
@@ -8032,21 +8040,25 @@ class Component extends DCLogic {
     root.style.setProperty('--kindright', narrow ? '52px' : '20px');
     root.style.setProperty('--capreserve', narrow ? '150px' : '120px');
     root.style.setProperty('--reelgut', d === 'Tablet' ? '40px' : d === 'Desktop' ? '0px' : '20px');
-    root.style.setProperty('--reelbelow', d === 'Tablet' ? '80px' : '0px');
+    root.style.setProperty('--reelbelow', '0px');
     const bx2 = root.querySelector('[data-reelbox]');
     if (bx2) {
       bx2.style.maxHeight = '';
-      bx2.style.transform = d === 'Tablet' ? 'translateY(-40px)' : '';
+      bx2.style.transform = '';
     }
-    root.style.setProperty('--sectop', d === 'Tablet' ? '80px' : d === 'Desktop' ? '24px' : '40px');
-    root.style.setProperty('--sectop2', d === 'Mobile' ? '40px' : '80px');
+    root.style.setProperty('--sectop', this.ebTop != null ? this.ebTop + 'px' : d === 'Tablet' ? '80px' : d === 'Desktop' ? '24px' : '40px');
+    root.style.setProperty('--sectop2', this.ebTop != null ? this.ebTop + 'px' : d === 'Mobile' ? '40px' : '80px');
     root.style.setProperty('--learndisp', d === 'Desktop' ? 'inline-flex' : 'none');
     root.style.setProperty('--tspoph', d === 'Desktop' ? '119.36%' : '115%');
-    root.style.setProperty('--pftop', d === 'Mobile' ? '40px' : '80px');
+    const pfTop = this.ebTop != null ? this.ebTop : d === 'Mobile' ? 40 : this.stageH < 600 ? 56 : 80; // a low laptop window: the button stays clear of OMNI's hill
+    root.style.setProperty('--pftop', pfTop + 'px');
     root.style.setProperty('--pfgap', d === 'Desktop' ? 'clamp(32px,4vw,80px)' : '0px');
     root.style.setProperty('--pfcoldisp', d === 'Desktop' ? 'block' : 'contents');
     root.style.setProperty('--pfo-v', d === 'Desktop' ? '0' : '3');
-    root.style.setProperty('--pfvmb', '0px');
+    // computer and tablet: the family drawing has no line under it and runs down to the real bottom of the screen, behind OMNI's strip
+    root.style.setProperty('--pfld', d === 'Mobile' ? 'block' : 'none');
+    root.style.setProperty('--pfvas', d === 'Desktop' ? 'end' : 'auto');
+    root.style.setProperty('--pfvmb', d === 'Mobile' ? '0px' : -((d === 'Desktop' ? 80 : 0) + this.dockH) + 'px');
     root.style.setProperty('--pflr', d === 'Desktop' ? '40px' : 'calc(-1 * var(--margin,40px))');
     root.style.setProperty('--pfov', 'visible');
     root.style.setProperty('--pfll', d === 'Mobile' ? '40px' : '80px');
@@ -8059,7 +8071,7 @@ class Component extends DCLogic {
     root.style.setProperty('--pfh2fs', d === 'Tablet' ? '48px' : 'var(--h2)');
     root.style.setProperty('--pfh2mb', d === 'Desktop' ? '26px' : d === 'Mobile' ? '20px' : '40px');
     root.style.setProperty('--pfbot', d === 'Desktop' ? '80px' : d === 'Tablet' ? '0px' : 'var(--sec)');
-    root.style.setProperty('--pfvh', d === 'Desktop' ? 'calc(var(--vh,100dvh) - var(--headh,76px) - 160px)' : d === 'Tablet' ? 'calc((var(--vh,100dvh) - var(--headh,76px)) * 2 / 3)' : 'auto');
+    root.style.setProperty('--pfvh', d === 'Desktop' ? 'calc(var(--vh,100dvh) - var(--headh,76px) - ' + (pfTop - this.dockH) + 'px)' : d === 'Tablet' ? 'calc((var(--vh,100dvh) - var(--headh,76px)) * 2 / 3 + ' + this.dockH + 'px)' : 'auto');
     root.style.setProperty('--pfvw', 'auto');
     root.style.setProperty('--pfjs', d === 'Desktop' ? 'start' : 'end');
     const pfT = d === 'Tablet';
@@ -8072,7 +8084,7 @@ class Component extends DCLogic {
     root.style.setProperty('--pfbls', pfM ? '.14em' : '.12em');
     root.style.setProperty('--pfbpad', pfM ? '10px 16.5px' : '15px 26px');
     root.style.setProperty('--pfalign', d === 'Desktop' ? 'start' : 'center');
-    root.style.setProperty('--tstop', d === 'Mobile' ? 'var(--sectop2,80px)' : '80px');
+    root.style.setProperty('--tstop', d === 'Mobile' || this.ebTop != null ? 'var(--sectop2,80px)' : '80px');
     root.style.setProperty('--tsqfs', d === 'Desktop' ? '24vw' : '70vw');
     root.style.setProperty('--tspopnai', 'stretch');
     root.style.setProperty('--tspopnta', 'left');

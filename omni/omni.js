@@ -259,9 +259,9 @@
     };
     const span = (html) => { const e = document.createElement('span'); e.innerHTML = html; return e; };
     const social = [...document.querySelectorAll('[data-footer] a[target="_blank"][aria-label]')].filter((a) => a.querySelector('img')).map((a) => {
-      const c = document.createElement('a'), i = document.createElement('img');
+      const c = document.createElement('a'), i = document.createElement('i');
       c.href = a.href; c.target = '_blank'; c.rel = 'noopener'; c.title = a.getAttribute('aria-label'); c.setAttribute('aria-label', c.title);
-      i.src = a.querySelector('img').src; i.alt = ''; c.appendChild(i); return c;
+      i.style.setProperty('--ic', `url(${a.querySelector('img').src})`); c.appendChild(i); return c;
     });
 
     const notice = () => span('AI assistant. This site doesn’t save the conversation. <a href="./privacy.html" target="_blank" rel="noopener">Privacy</a>');

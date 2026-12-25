@@ -251,10 +251,10 @@ p { margin: 0; }
 .iv-foot svg { width: 17px; height: 17px; }
 [data-foot] { display: none; align-items: center; gap: 4px; letter-spacing: .02em; }
 .iv-dock:not([data-active="true"]) [data-foot="idle"], .iv-dock[data-active="true"] [data-foot="open"] { display: flex; }
-.iv-dockFoot [data-foot="idle"] a { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; transition: background .3s; }
-.iv-dockFoot [data-foot="idle"] a:hover { background: color-mix(in srgb, var(--iv-user) 30%, transparent); }
-.iv-dockFoot img { width: 15px; height: 15px; filter: invert(1); opacity: .8; }
-.iv-dockFoot a:hover img { opacity: 1; }
+.iv-dockFoot [data-foot="idle"] a { display: grid; place-items: center; width: 32px; height: 32px; }
+.iv-dockFoot i { width: 15px; height: 15px; background: #fff; opacity: .8; transition: background .3s, opacity .3s; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+.iv-dockFoot a:focus-visible i { background: var(--iv-user); opacity: 1; }
+@media (hover: hover) { .iv-dockFoot a:hover i { background: var(--iv-user); opacity: 1; } }
 .iv-foot[aria-pressed="false"] { opacity: .7; }
 .iv-dockFoot a:focus-visible, .iv-foot:focus-visible { outline: 2px solid var(--iv-focus); outline-offset: 2px; }
 .iv-type {

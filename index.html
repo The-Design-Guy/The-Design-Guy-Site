@@ -667,6 +667,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Desktop"]{--sqm:min(100%,calc(100vw - 104px - (100vw - 424px) / 12 - 424px))}
 [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-psq]{width:min(100cqh,calc(100vw - 104px - (100vw - 424px) / 12 - 424px)) !important}
 [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjtags]{max-width:max(340px,calc(100vw - 120px - (100vw - 424px) / 12 - (var(--vh,100dvh) - var(--headh,76px))))}
+html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjtags]{max-width:max(340px,min(50vw - 300px,100vw - 120px - (100vw - 424px) / 12 - (var(--vh,100dvh) - var(--headh,76px))))}
 [data-dev="Desktop"] :is([data-ocmedia],[data-ctmedia]){height:auto !important;top:auto !important;bottom:0 !important;width:min(calc(var(--vh,100dvh) - var(--headh,76px)),calc(100vw - 104px - (100vw - 424px) / 12 - 424px)) !important;aspect-ratio:1 / 1 !important}
 @media (max-height:740px),(max-width:1240px){[data-dev="Desktop"] [data-badrag]{display:none !important}}
 @media (max-aspect-ratio:3/2){[data-dev="Desktop"] [data-scbox]{--scpad:20px 64px 20px 20px}[data-dev="Desktop"] [data-scbox] > div:has(> [data-ldeckwrap]){flex:0 1 auto !important;height:calc((100cqw - 28px) / 2 * 820 / 375 / .86);max-height:100%;margin:auto 0}}

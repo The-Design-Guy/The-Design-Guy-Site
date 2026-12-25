@@ -386,6 +386,7 @@ p { margin: 0; }
   .iv-root { --iv-mid: 25dvh !important; --iv-wave-h: 56px !important; --iv-gap: 10px !important; }
   .iv-status { font-size: 10px; }
   .iv-notice { display: none; }
+  .iv-dock[data-phone="true"] .iv-contacts { height: 42px; }
 }
 .iv-root[data-typing="true"][data-phone="true"] .iv-captions { max-height: calc(100dvh - var(--iv-mid) - var(--iv-wave-h) / 2 - var(--iv-dock-peak) - 96px - 44px - var(--iv-kb, 0px)); }
 [data-phone="true"] .iv-top { height: 72px; }
@@ -621,6 +622,11 @@ p { margin: 0; }
       idle: { base: 58, mic: 56, micBottom: 16, peakGap: 14, spread: 48 },
       open: { base: 40, mic: 60, micBottom: 20, peakGap: 20, spread: 80 },
     },
+    // a phone held sideways is only about 340px high, so everything there is lower
+    low: {
+      idle: { base: 42, mic: 44, micBottom: 9, peakGap: 9, spread: 40 },
+      open: { base: 34, mic: 52, micBottom: 14, peakGap: 14, spread: 80 },
+    },
   };
   const SHAPE_W = 4000;
   const SHAPE_H = 140;
@@ -842,7 +848,7 @@ p { margin: 0; }
     /* Dock shape: morphs between closed and open in 460 ms */
     const morph = { t: 0, up: o.entrance ? 0 : 1, raf: 0 };
     function drawShape() {
-      const p = dockPath(isPhone() ? DOCK.phone : DOCK.desktop, morph.t, morph.up);
+      const p = dockPath(!isPhone() ? DOCK.desktop : window.innerHeight <= 480 ? DOCK.low : DOCK.phone, morph.t, morph.up);
       for (const k of ["--dk-mic", "--dk-mic-sm"]) dock.style.setProperty(k, p.g.mic.toFixed(2) + "px");
       dock.style.setProperty("--dk-mic-bottom", p.g.micBottom.toFixed(2) + "px");
       dock.style.setProperty("--dk-t", morph.t.toFixed(3));

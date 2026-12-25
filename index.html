@@ -520,6 +520,20 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Tablet"] [data-nuhead],[data-dev="Mobile"] [data-nuhead]{flex-direction:column;align-items:flex-start;gap:16px}
 [data-dev="Tablet"] [data-nugroup] dd{font-size:clamp(34px,5vw,46px)}
 [data-dev="Mobile"] [data-nuwrap]{padding:28px 20px calc(var(--stickyh,60px) + 16px);gap:16px}
+@media (max-height:720px){[data-dev="Mobile"] [data-nuwrap]{padding-top:20px;gap:8px}
+[data-dev="Mobile"] [data-nuhead]{gap:10px}
+[data-dev="Mobile"] [data-nunote]{line-height:1.45}
+[data-dev="Mobile"] [data-nugroup] dd{font-size:31px}
+[data-dev="Mobile"] [data-nugroup] dl > div{gap:1px}
+[data-dev="Mobile"] [data-nugroup] dt{font-size:13px;line-height:1.25}}
+@media (max-height:860px){[data-dev="Mobile"] [data-screen-label="P7 Impact"]:not([data-imphone="1"]){padding-bottom:68px !important}
+[data-dev="Mobile"] [data-screen-label="P7 Impact"]:not([data-imphone="1"]) [data-imgrid]{padding-bottom:0 !important}
+[data-dev="Mobile"] [data-screen-label="P7 Impact"]:not([data-imphone="1"]) [data-pfit] > h2 + div p{font-size:13px !important;line-height:1.35 !important}
+[data-dev="Mobile"] [data-screen-label="P7 Impact"]:not([data-imphone="1"]) [data-imtxt] > :first-child{font-size:14px !important;line-height:1.1 !important}
+[data-dev="Mobile"] [data-screen-label="P7 Impact"]:not([data-imphone="1"]) [data-imtxt] > :last-child{font-size:11.5px !important;line-height:1.2 !important}
+[data-dev="Mobile"] [data-screen-label="P7 Impact"]:not([data-imphone="1"]) [data-pfit]{padding-bottom:16px !important}
+[data-dev="Mobile"] [data-screen-label="P7 Impact"]:not([data-imphone="1"]) [data-imtxt]{gap:4px !important}
+[data-dev="Mobile"] [data-screen-label="P7 Impact"]:not([data-imphone="1"]) [data-pfit] > h2 + div{max-width:none !important;margin-top:14px !important}}
 [data-dev="Mobile"] [data-nutabs]{display:flex;gap:18px}
 [data-dev="Mobile"] [data-nutabs] button{background:transparent;border:none;border-bottom:2px solid transparent;padding:10px 0;font-family:JetBrains Mono;font-size:11px;letter-spacing:.1em;cursor:pointer}
 [data-dev="Mobile"] [data-nugrid]{display:block}
@@ -706,7 +720,7 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 [data-dev="Mobile"] [data-screen-label="P7 Impact"]:not([data-imphone="1"]) [data-imtxt] > :first-child{font-size:15px !important;padding-right:22px}
 [data-dev="Mobile"] [data-screen-label="P7 Impact"]:not([data-imphone="1"]) [data-imtxt] > :last-child{font-size:12px !important;line-height:1.3 !important}
 [data-dev="Mobile"][data-pjid="the-15-project"] [data-screen-label="P4 System"] h2 + p{display:none}
-[data-dev="Mobile"][data-pjid="the-15-project"] [data-scbox]{inset:max(-104px,calc(264px + 100vw - 100dvh)) 0 132px 0 !important}
+[data-dev="Mobile"][data-pjid="the-15-project"] [data-scbox]{inset:var(--sctop,0px) 0 132px 0 !important}
 /* phone held sideways: the mobile design, sized for the short wide screen */
 @media (min-width:561px){[data-view][data-dev="Mobile"] > #intro{--vh:100dvh;height:100dvh !important}[data-dev="Mobile"][data-pjid="the-15-project"] [data-scbox]{inset:0 0 100px 0 !important}[data-dev="Mobile"][data-pjid="the-15-project"] [data-syol][data-sycm]{padding-top:84px !important}[data-dev="Mobile"][data-pjid="the-15-project"] [data-scbox] button[aria-label*="rev"]{left:96px !important}[data-dev="Mobile"] [data-clsl]{align-items:flex-start !important;justify-content:flex-end !important;padding-right:var(--margin,20px)}[data-dev="Mobile"] [data-clsl] > div{width:330px !important}[data-dev="Mobile"] [data-ringviz] > div{width:270px !important}}
 }
@@ -2771,7 +2785,7 @@ class Component extends DCLogic {
       ['--h1', '--h2', '--body', '--sec'].forEach((k) => root.style.removeProperty(k));
     }
     const head = d === 'Mobile'
-      ? { h: 64, pad: 20, logo: 26, tag: 8, navfs: 11, navgap: 14, ctafs: 11, ctapad: '10px 14px' }
+      ? { h: this.phoneWide ? 48 : 64, pad: 20, logo: this.phoneWide ? 22 : 26, tag: 8, navfs: 11, navgap: 14, ctafs: 11, ctapad: '10px 14px' }
       : d === 'Tablet'
         ? { h: 100, pad: 40, logo: 50, tag: 13, navfs: 11, navgap: 18, ctafs: 11, ctapad: '10px 16px' }
         : window.innerWidth <= 1080 ? { h: 76, pad: cfg.m, logo: 32, tag: 9, navfs: 12, navgap: 18, ctafs: 12, ctapad: '11px 16px' }
@@ -2779,7 +2793,7 @@ class Component extends DCLogic {
     root.style.setProperty('--framew', fit ? fit.w + 'px' : '100%');
     // menu drawer spans 3 columns on tablet, 4 on mobile (incl. outer margin + gutter)
     const mw = fit ? fit.w : window.innerWidth, col = cfg.w ? (mw - 2 * cfg.m - 5 * cfg.g) / 6 : 0;
-    root.style.setProperty('--stickyh', d === 'Mobile' ? '60px' : this.dockH + 'px');
+    root.style.setProperty('--stickyh', this.phoneWide ? '44px' : d === 'Mobile' ? '60px' : this.dockH + 'px');
     root.style.setProperty('--clmt', d === 'Desktop' ? '0px' : '24px');
     root.style.setProperty('--famdisp', 'block');
     root.style.setProperty('--svdotpos', d === 'Mobile' ? 'absolute' : 'static'); root.style.setProperty('--svdotb', d === 'Mobile' ? '20px' : 'auto'); root.style.setProperty('--svcardfs', d === 'Mobile' ? '15px' : 'clamp(16px,1.25vw,21px)');
@@ -5160,7 +5174,7 @@ class Component extends DCLogic {
   // a tablet held sideways: the desktop design in full width
   get tabWide() { return typeof window !== 'undefined' && this.device === 'Desktop' && window.innerWidth <= (this.touch ? 1400 : 1024); }
   // DG OMNI's strip at the bottom of the screen (omni/omni-look.js): sections are laid out above it. On phones the strip is the contact bar, which sections already allow for.
-  get dockH() { return this.device === 'Mobile' ? 0 : 40; }
+  get dockH() { return this.phoneWide ? 0 : this.device === 'Mobile' ? 26 : 40; } // on phones only the hill around the microphone: the bar itself is --stickyh
   get stageH() { return window.innerHeight - this.dockH; }
   get phoneWide() { return typeof window !== 'undefined' && window.innerWidth > 560 && window.innerWidth <= 1024 && window.innerHeight <= 480 && this.sideways; }
   // no mouse: the hand hints and a tap instead of hover, also in the desktop design (the preview switch names its frames)
@@ -6962,7 +6976,7 @@ class Component extends DCLogic {
     // video: full section height, square, pinned right (left part may run off-screen), under the text
     const vH = this.device === 'Mobile' ? H - 60 : H;
     set(md, 'position', 'absolute'); set(md, 'top', '0px'); set(md, 'right', this.device === 'Mobile' ? '-40px' : '0px'); set(md, 'left', 'auto'); set(md, 'width', vH + 'px'); set(md, 'height', vH + 'px'); set(md, 'max-height', 'none'); set(md, 'aspect-ratio', '1 / 1'); set(md, 'margin', '0'); set(md, 'z-index', '0'); set(md, 'border-radius', '0');
-    const M = this.device === 'Mobile', tc = M ? (innerHeight < 740 ? 4 : 3) : 2;
+    const M = this.device === 'Mobile', tc = M ? (innerHeight < 860 ? 4 : 3) : 2;
     if (gr) { gr.style.setProperty('display', 'block', 'important'); gr.style.setProperty('--tgstop', ((G.m + (tc + 1) * G.cw + tc * G.g) / G.W * 100).toFixed(2) + '%'); }
     // text: columns 1-2, outcome type sizes and spacing
     set(col, 'position', 'relative'); set(col, 'z-index', '2'); set(col, 'margin-left', '0px'); set(col, 'width', Math.round(tc * G.cw + (tc - 1) * G.g) + 'px'); set(col, 'max-width', Math.round(tc * G.cw + (tc - 1) * G.g) + 'px'); if (!col.style.getPropertyValue('padding')) set(col, 'padding', '80px 0');
@@ -7155,9 +7169,10 @@ class Component extends DCLogic {
             const sT = sec.getBoundingClientRect().top;
             // full device width, exactly square, sitting right on top of the contact bar
             const room = lead && lead.offsetHeight && !md.querySelector('[data-scbox]') ? (lead.getBoundingClientRect().bottom - sT) / sc + 14 : 0;
-            // held sideways the stage would cover the title, so it starts under it
-            const h2s = W > 560 && sec.querySelector('h2'), under = h2s ? (h2s.getBoundingClientRect().bottom - sT) / sc + 16 : 0;
+            // on a low screen the stage would cover the title, so it starts under it
+            const h2s = sec.querySelector('h2'), under = h2s ? (h2s.getBoundingClientRect().bottom - sT) / sc + (W > 560 ? 16 : 10) : 0;
             const h = Math.round(Math.min(W, Math.max(240, sec.offsetHeight - 60 - Math.max(room, under)))), top = Math.round(sec.offsetHeight - 60 - h);
+            md.style.setProperty('--sctop', Math.round(Math.min(0, Math.max(-104, under - top))) + 'px'); // the phones may rise above the stage, never over the title
             md.style.setProperty('position', 'absolute', 'important'); md.style.setProperty('margin', '0', 'important');
             md.style.setProperty('left', '0px', 'important'); md.style.setProperty('top', top + 'px', 'important');
             md.style.setProperty('width', W + 'px', 'important'); md.style.setProperty('height', h + 'px', 'important');

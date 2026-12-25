@@ -458,7 +458,17 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-palrow]:hover [data-palsw]{transform:scale(1.1)}
 [data-admin] select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23F0EDE8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:right 14px center !important;background-size:10px 6px !important;padding-right:34px !important}
 [data-navdrop]{visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility .25s}
-[data-navwrap]:hover > [data-navdrop]{visibility:visible;opacity:1;transform:none}
+[data-view]:not([data-touch="1"]) [data-navwrap]:hover > [data-navdrop],[data-navwrap][data-open] > [data-navdrop]{visibility:visible;opacity:1;transform:none}
+/* opening: the panel (.65s) comes in empty, its line grows up from the bottom and ends half a second later, then the items follow one by one */
+[data-menu][data-on="true"] [data-mline]{animation:menuLine 1.15s cubic-bezier(.45,0,.2,1) both}
+[data-menu][data-on="true"] [data-min]{animation:menuIn .55s cubic-bezier(.16,.84,.34,1) calc(1.15s + var(--mi,0) * .2s) both}
+@keyframes menuLine{from{transform:scaleY(0)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){[data-menu] [data-mline],[data-menu] [data-min]{animation:none !important}}
+[data-mkids]{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s cubic-bezier(.22,.8,.25,1),visibility .35s}
+[data-mkids] > div{min-height:0;overflow:hidden;padding-left:5px}
+[data-mitem][data-open="true"] [data-mkids]{grid-template-rows:1fr;visibility:visible}
+[data-mchev]{display:block;transition:transform .35s cubic-bezier(.22,.8,.25,1)}
+[data-mitem][data-open="true"] [data-mchev]{transform:rotate(180deg)}
 [data-pdev="stack"] > [data-projsec]{height:calc(var(--vh,100dvh) - var(--headh,76px)) !important;min-height:0;overflow:hidden !important}
 [data-pdev="stack"] > [data-projsec] > div{height:100% !important}
 [data-pdev="stack"] [data-pfit]{overflow:visible !important;padding:40px 0 !important}
@@ -805,7 +815,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
           <div data-navwrap="1" style="position:relative;display:flex;align-items:center;height:var(--headh,76px)">
             <a href="{{ nv.href }}" data-navlink="1" style="position:relative;display:flex;align-items:center;height:var(--headh,76px);font-size:var(--navfs,13px);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62);font-weight:500" style-hover="color:var(--text)">{{ nv.label }}</a>
             <div data-navdrop="1" style="display:{{ nv.dropDisp }};position:absolute;top:100%;left:-16px;min-width:220px;flex-direction:column;padding:10px 0;background:rgba(16,16,16,.97);border:1px solid var(--line);border-top:none;border-radius:0 0 8px 8px;box-shadow:0 20px 50px rgba(0,0,0,.5)">
-              <sc-for list="{{ nv.kids }}" as="kd" hint-placeholder-count="0"><a href="{{ kd.href }}" style="display:block;padding:10px 16px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72);white-space:nowrap" style-hover="color:var(--accent);background:#161616">{{ kd.label }}</a></sc-for>
+              <sc-for list="{{ nv.kids }}" as="kd" hint-placeholder-count="0"><a href="{{ kd.href }}" onClick="{{ kd.go }}" style="display:block;padding:10px 16px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:{{ kd.fg }};white-space:nowrap" style-hover="color:var(--accent);background:#161616">{{ kd.label }}</a></sc-for>
             </div>
           </div>
         </sc-for>
@@ -821,19 +831,31 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
   </header>
 
   <div onClick="{{ closeMenu }}" style="position:fixed;top:var(--headh,76px);left:50%;transform:translateX(-50%);width:var(--framew,100%);bottom:0;z-index:120;overflow:hidden;display:{{ menuDisplay }};background:rgba(0,0,0,{{ menuVeil }});backdrop-filter:blur({{ menuBlur }});-webkit-backdrop-filter:blur({{ menuBlur }});transition:background .5s ease,backdrop-filter .5s ease">
-    <div onClick="{{ stopProp }}" style="position:absolute;top:0;bottom:0;left:0;width:var(--menuw,300px);background:#101010;border-right:2px solid var(--accent);display:flex;flex-direction:column;justify-content:space-between;padding:40px var(--hpad,24px) calc(48px - var(--menufootdrop,0px));transform:translateX({{ menuX }});transition:transform .65s cubic-bezier(.22,.8,.25,1)">
+    <div data-menu="1" data-on="{{ burgerOpen }}" onClick="{{ stopProp }}" style="position:absolute;top:0;bottom:0;left:0;width:var(--menuw,300px);background:#101010;transform:translateX({{ menuX }});transition:transform .65s cubic-bezier(.22,.8,.25,1)">
+      <span data-mline="1" aria-hidden="true" style="position:absolute;top:0;bottom:0;right:0;width:2px;background:var(--accent);transform-origin:50% 100%"></span>
+      <div data-mscroll="1" style="height:100%;overflow-y:auto;scrollbar-width:none;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:40px var(--menupr,var(--hpad,24px)) calc(48px - var(--menufootdrop,0px)) var(--hpad,24px)">
       <nav style="display:flex;flex-direction:column;gap:4px">
         <sc-for list="{{ navMenu }}" as="mn" hint-placeholder-count="5">
-          <a href="{{ mn.href }}" onClick="{{ closeMenu }}" style="position:relative;display:flex;align-items:center;gap:{{ mn.gap }};font-family:{{ mn.font }};font-weight:700;font-size:{{ mn.fs }};line-height:1.12;color:{{ mn.fg }};letter-spacing:{{ mn.ls }};animation:menuIn .5s cubic-bezier(.16,.84,.34,1) {{ mn.delay }} both" style-hover="color:var(--accent)">
-            <span aria-hidden="true" style="display:{{ mn.subDisp }};position:relative;flex:0 0 auto;width:24px;align-self:stretch"><span style="position:absolute;left:6.5px;top:-60%;bottom:50%;width:1px;background:rgba(255,255,255,.3)"></span><span style="position:absolute;left:6.5px;right:0;top:50%;height:1px;background:rgba(255,255,255,.3)"></span></span>
-            <span aria-hidden="true" style="flex:0 0 auto;width:{{ mn.dot }};height:{{ mn.dot }};border-radius:50%;box-sizing:border-box;border:1.5px solid {{ mn.dotBd }};background:{{ mn.dotBg }};box-shadow:{{ mn.dotGlow }};transition:background .3s,border-color .3s,box-shadow .3s"></span>
-            <span>{{ mn.label }}</span>
-          </a>
+          <div data-mitem="1" data-open="{{ mn.open }}" data-min="1" style="--mi:{{ mn.i }}">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <a href="{{ mn.href }}" onClick="{{ closeMenu }}" style="flex:0 1 auto;font-family:Karantina;font-weight:700;font-size:var(--menufs,52px);line-height:1.12;letter-spacing:.01em;color:{{ mn.fg }}" style-hover="color:var(--accent)">{{ mn.label }}</a>
+              <button data-mexp="1" onClick="{{ mn.toggle }}" aria-label="{{ mn.expLabel }}" aria-expanded="{{ mn.open }}" style="display:{{ mn.expDisp }};flex:1 1 auto;align-items:center;justify-content:flex-start;height:44px;margin:-6px 0;padding:0 14px;background:transparent;border:none;color:var(--accent);cursor:pointer"><svg data-mchev="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"></path></svg></button>
+            </div>
+            <div data-mkids="1"><div>
+              <sc-for list="{{ mn.kids }}" as="mk" hint-placeholder-count="0">
+                <a href="{{ mk.href }}" onClick="{{ mk.go }}" style="display:flex;align-items:center;gap:10px;padding:var(--menukidpad,7px) 0;font-family:Outfit;font-weight:700;font-size:var(--menukidfs,20px);line-height:1.2;letter-spacing:.04em;white-space:nowrap;color:{{ mk.fg }}" style-hover="color:var(--accent)">
+                  <span aria-hidden="true" style="flex:0 0 auto;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1.5px solid {{ mk.dotBd }};background:{{ mk.dotBg }};box-shadow:{{ mk.dotGlow }};transition:background .3s,border-color .3s,box-shadow .3s"></span>
+                  <span>{{ mk.label }}</span>
+                </a>
+              </sc-for>
+            </div></div>
+          </div>
         </sc-for>
       </nav>
       <div style="display:flex;flex-direction:column;gap:18px">
-        <a href="#talk" onClick="{{ closeMenu }}" style="display:block;text-align:center;background:transparent;border:1px solid var(--accent);color:var(--accent);font-family:Outfit;font-weight:800;font-size:var(--menuctafs,19px);letter-spacing:.12em;padding:10px 18px;border-radius:5px;animation:menuIn .5s cubic-bezier(.16,.84,.34,1) 0.95s both" style-hover="background:var(--accent);color:#000">LET'S TALK</a>
-        <div style="font-family:JetBrains Mono;font-size:var(--menufootfs,9px);letter-spacing:.14em;line-height:1.5;color:var(--text2);animation:menuIn .5s cubic-bezier(.16,.84,.34,1) 1.45s both">PHILADELPHIA ·<br>HYBRID &amp; REMOTE</div>
+        <a href="#talk" onClick="{{ closeMenu }}" data-min="1" style="--mi:{{ menuN }};display:block;text-align:center;background:transparent;border:1px solid var(--accent);color:var(--accent);font-family:Outfit;font-weight:800;font-size:var(--menuctafs,19px);letter-spacing:.12em;padding:10px 18px;border-radius:5px" style-hover="background:var(--accent);color:#000">LET'S TALK</a>
+        <div data-min="1" style="--mi:calc({{ menuN }} + 1);font-family:JetBrains Mono;font-size:var(--menufootfs,9px);letter-spacing:.14em;line-height:1.5;color:var(--text2)">PHILADELPHIA ·<br>HYBRID &amp; REMOTE</div>
+      </div>
       </div>
     </div>
   </div>
@@ -2732,8 +2754,8 @@ class Component extends DCLogic {
         : window.innerWidth <= 1080 ? { h: 76, pad: cfg.m, logo: 32, tag: 9, navfs: 12, navgap: 18, ctafs: 12, ctapad: '11px 16px' }
         : { h: 76, pad: cfg.m, logo: 34, tag: 10, navfs: 13, navgap: 28, ctafs: 13, ctapad: '12px 20px' };
     root.style.setProperty('--framew', fit ? fit.w + 'px' : '100%');
-    // menu drawer spans 2 columns on tablet, 3 on mobile (incl. outer margin + gutter)
-    const col = cfg.w ? (cfg.w - 2 * cfg.m - 5 * cfg.g) / 6 : 0;
+    // menu drawer spans 3 columns on tablet, 4 on mobile (incl. outer margin + gutter)
+    const mw = fit ? fit.w : window.innerWidth, col = cfg.w ? (mw - 2 * cfg.m - 5 * cfg.g) / 6 : 0;
     root.style.setProperty('--stickyh', d === 'Mobile' ? '60px' : '0px');
     root.style.setProperty('--clmt', d === 'Desktop' ? '0px' : '24px');
     root.style.setProperty('--famdisp', 'block');
@@ -2912,7 +2934,8 @@ class Component extends DCLogic {
     });
     root.style.setProperty('--menufootdrop', d === 'Mobile' ? '12px' : '0px');
     root.style.setProperty('--menufootfs', d === 'Mobile' ? '9px' : '11px');
-    root.style.setProperty('--menuw', d === 'Mobile' ? '72%' : d === 'Tablet' ? (cfg.m + 2 * col + cfg.g).toFixed(0) + 'px' : '300px');
+    root.style.setProperty('--menuw', d === 'Mobile' ? (this.phoneWide || !cfg.w ? '72%' : (cfg.m + 4 * col + 3 * cfg.g).toFixed(0) + 'px') : d === 'Tablet' ? (cfg.m + 3 * col + 2 * cfg.g).toFixed(0) + 'px' : '300px');
+    root.style.setProperty('--menukidfs', d === 'Mobile' ? Math.max(11.5, Math.min(17, (4 * col + 2 * cfg.g - 26) / 11.9)).toFixed(1) + 'px' : '21px'); root.style.setProperty('--menupr', d === 'Mobile' && !this.phoneWide ? cfg.g + 'px' : 'var(--hpad,24px)'); root.style.setProperty('--menukidpad', d === 'Mobile' ? '6px' : '8px');
     root.style.setProperty('--menufs', d === 'Mobile' ? '34px' : '40px');
     root.style.setProperty('--menuctafs', d === 'Mobile' ? '16px' : '19px');
     root.style.setProperty('--navdisplay', d === 'Desktop' ? 'flex' : 'none');
@@ -3393,6 +3416,11 @@ class Component extends DCLogic {
     // in-page menu links: glide instead of jumping
     this._onAnchor = (e) => {
       const a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+      // sideways tablet: no mouse to hover with, so the first tap on Work / Services opens its list and the second one goes there
+      const wrap = a && this.touch && a.matches('[data-navlink]') && a.closest('[data-navwrap]');
+      const shut = wrap && !wrap.hasAttribute('data-open') && wrap.querySelector('[data-navdrop] a');
+      document.querySelectorAll('[data-navwrap][data-open]').forEach((w) => w.removeAttribute('data-open'));
+      if (shut) { e.preventDefault(); e.stopPropagation(); wrap.setAttribute('data-open', '1'); return; }
       if (!a) return;
       const id = a.getAttribute('href').slice(1);
       if (!id || id === 'videos') return;
@@ -4176,6 +4204,7 @@ class Component extends DCLogic {
       this._navCur = cur;
       { const v = this.state.navVisited || []; const h = cur ? '#' + cur : ''; if (h && !v.includes(h)) this.setState({ navVisited: v.concat([h]), navCurH: h }); else if (h !== this.state.navCurH) this.setState({ navCurH: h }); }
       root.querySelectorAll('a[href^="#"]').forEach((a) => {
+        if (a.closest('[data-navdrop],[data-mkids]')) return; // the lists mark their own current link (navMenu / navTop)
         if (cur && a.getAttribute('href') === '#' + cur) a.setAttribute('data-active', '1');
         else a.removeAttribute('data-active');
       });
@@ -5067,6 +5096,13 @@ class Component extends DCLogic {
 
   wiredSections = ['manifesto', 'services', 'proof', 'testimonials', 'cta'];
 
+  // the list under a menu item; Services lists its own tabs, each link opens the section on that tab
+  navKids(it) {
+    const kids = (it.children || []).map((c) => ({ label: c.label, href: c.href || '#', go: () => {} }));
+    if (kids.length || it.href !== '#services') return kids;
+    const sec = this.pages.map((pg) => (pg.sections || []).find((x) => x.id === 'services')).find(Boolean) || {};
+    return (Array.isArray(sec.tabs) && sec.tabs.length ? sec.tabs : this.tabsData).map((t, i) => ({ label: t.label, href: '#services', tab: i, go: () => this.svTabGo(i) }));
+  }
   get svSection() { return (this.page.sections || []).find((x) => x.id === 'services') || {}; }
   // empty slots waiting for examples: only for the owner (edit panel open, or ?placeholders=1 in the address)
   get showPlaceholders() { return !!this.state.adminOpen || /[?&]placeholders=1(&|$)/.test(location.search); }
@@ -8635,7 +8671,7 @@ class Component extends DCLogic {
         if (this.state.menu) { this.closeMenuAnimated(); }
         else {
           clearTimeout(this._menuT);
-          this.setState({ menu: false, menuLeaving: true });
+          this.setState({ menu: false, menuLeaving: true, menuSub: null });
           requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ menu: true, menuLeaving: false })));
         }
       },
@@ -9046,8 +9082,6 @@ class Component extends DCLogic {
       ...(() => {
         const nav = this.treeRows('nav'), ft = this.treeRows('footer');
         const navList = this.treeGet('nav');
-        const flat = [];
-        navList.forEach((it) => { flat.push({ ...it, depth: 0 }); (it.children || []).forEach((c) => flat.push({ ...c, depth: 1 })); });
         const cur = this.devPick;
         const secs = this.page.sections || [];
         const si = this.state.secIdx || 0;
@@ -9075,17 +9109,30 @@ class Component extends DCLogic {
           })(),
           footRows: ft.rows, footEnd: ft.end, addFoot: ft.addItem,
           footCols: this.treeGet('footer').map((c) => ({ label: c.label, kids: (c.children || []).map((k) => ({ label: k.label, href: k.href || '#', target: /^https?:/.test(k.href || '') ? '_blank' : '_self' })) })),
-          navTop: (navList.some((x) => x.href === '#intro') ? navList : [{ label: 'Intro', href: '#intro', children: [] }].concat(navList)).map((it) => ({ label: it.label, href: it.href || '#', kids: (it.children || []).map((c) => ({ label: c.label, href: c.href || '#' })), dropDisp: (it.children || []).length ? 'flex' : 'none' })),
-          navMenu: (flat.some((x) => x.href === '#intro') ? flat : [{ label: 'Intro', href: '#intro', depth: 0 }].concat(flat)).map((it, i) => ({ label: it.label, href: it.href || '#', delay: (0.2 + i * 0.15).toFixed(2) + 's', font: it.depth ? 'Outfit' : 'Karantina', fs: it.depth ? 'calc(var(--menufs,52px) * .32 + 2px)' : 'var(--menufs,52px)', fg: it.depth ? 'rgba(255,255,255,.62)' : 'var(--text)', ls: it.depth ? '.12em' : '.01em',
-            ...(() => {
-              const h = it.href || '#';
-              const curH = this.isProjectView ? '#project/' + ((this.page || {}).id || '') : (this.state.navCurH || '');
-              const vis = (this.state.navVisited || []).includes(h);
-              const on = h === curH, sub = !!it.depth;
-              return { subDisp: sub ? 'block' : 'none', gap: sub ? '8px' : '14px', dot: sub ? '9px' : '14px',
-                dotBg: on ? 'var(--accent)' : vis ? '#8a8a8a' : 'transparent', dotBd: on ? 'var(--accent)' : '#8a8a8a',
-                dotGlow: on ? '0 0 0 4px rgba(var(--accrgb,255,182,0),.18)' : 'none' };
-            })() })),
+          ...(() => {
+            const items = (navList.some((x) => x.href === '#intro') ? navList : [{ label: 'Intro', href: '#intro', children: [] }].concat(navList)).map((it) => ({ label: it.label, href: it.href || '#', kids: this.navKids(it) }));
+            const curH = this.isProjectView ? '#project/' + ((this.page || {}).id || '') : (this.state.navCurH || '');
+            const isCur = (k) => (k.tab == null ? k.href === curH : curH === '#services' && k.tab === (this.state.tab || 0));
+            // names typed in capitals read like every other name in the menu: THE 15 PROJECT -> The 15 Project
+            const cap = (t) => (t === t.toUpperCase() && !t.includes('/') ? t.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase()) : t);
+            return {
+              navTop: items.map((it) => ({ ...it, kids: it.kids.map((k) => ({ ...k, fg: isCur(k) ? 'var(--accent)' : 'rgba(255,255,255,.72)' })), dropDisp: it.kids.length ? 'flex' : 'none' })),
+              menuN: String(items.length),
+              navMenu: items.map((it, i) => {
+                const open = this.state.menuSub === it.href;
+                return {
+                  label: it.label, href: it.href, i: String(i), fg: it.href === curH ? 'var(--accent)' : 'var(--text)',
+                  open: open ? 'true' : 'false', expDisp: it.kids.length ? 'flex' : 'none', expLabel: (open ? 'Close ' : 'Open ') + it.label + ' list',
+                  toggle: () => this.setState({ menuSub: open ? null : it.href }),
+                  kids: it.kids.map((k) => {
+                    const on = isCur(k), vis = k.tab == null && (this.state.navVisited || []).includes(k.href);
+                    return { label: cap(k.label), href: k.href, go: () => { k.go(); this.closeMenuAnimated(); }, fg: on ? 'var(--accent)' : 'rgba(255,255,255,.72)',
+                      dotBg: on ? 'var(--accent)' : vis ? '#8a8a8a' : 'transparent', dotBd: on ? 'var(--accent)' : '#8a8a8a', dotGlow: on ? '0 0 0 4px rgba(var(--accrgb,255,182,0),.18)' : 'none' };
+                  })
+                };
+              })
+            };
+          })(),
           devRadio: [['Desktop', '20px', '13px', '2px', 'block'], ['Tablet', '13px', '17px', '3px', 'none'], ['Mobile', '9px', '16px', '3px', 'none']].map(([dv, w, h, rr, st]) => ({ label: dv.toUpperCase(), go: () => this.setDevice(dv), w, h, r: rr, standDisp: st, ring: cur === dv ? 'var(--accent)' : 'rgba(255,255,255,.45)', fg: cur === dv ? 'var(--accent)' : 'rgba(255,255,255,.6)' })),
           drawerW: this.state.drawerOpen === false ? '0px' : '540px',
           toggleDrawer: () => this.setState((st) => ({ drawerOpen: st.drawerOpen === false })),

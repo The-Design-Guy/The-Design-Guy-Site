@@ -303,7 +303,10 @@ html[data-vwbar="hide"]::-webkit-scrollbar,html[data-vwbar="hide"] body::-webkit
 [data-intro="wave"]{background:#000 !important}
 [data-view]:has(> header[data-hdrintro="1"]){background:#000 !important}
 [data-view][data-dev="Mobile"] #intro [data-cbub]{zoom:.5}
-[data-view][data-dev="Tablet"] #intro [data-cbub]{zoom:.75}
+[data-view][data-dev="Tablet"] #intro [data-cbub]{zoom:1.25}
+[data-view][data-dev="Tablet"] #intro [data-cbub="5"]{zoom:1.6}
+[data-view][data-tabwide] #intro [data-cbub]{zoom:1.22}
+[data-view][data-tabwide] #intro [data-cbub="5"]{zoom:1.35}
 [data-view][data-dev="Mobile"] #intro[data-introleave="1"] [data-introfly]{animation-duration:.7s !important;animation-delay:0s !important;animation-timing-function:cubic-bezier(.5,0,.85,.4) !important}
 [data-view][data-dev="Tablet"] #intro[data-introleave="1"] [data-introfly]{animation-duration:.7s !important;animation-delay:0s !important;animation-timing-function:cubic-bezier(.5,0,.85,.4) !important}
 [data-view][data-dev="Mobile"] #intro [data-introfly][data-fallshade="1"] [data-fallshadeel]{opacity:1}
@@ -2702,17 +2705,17 @@ class Component extends DCLogic {
     root.style.setProperty('--blue', this.props.accent ?? '#FFB600');
     this.applyProjectAccent();
     const d = this.device;
+    root.toggleAttribute('data-tabwide', this.tabWide);
     const cfg = d === 'Mobile' ? { w: 375, h: 812, m: 20, g: 16, split: '1fr' }
       : d === 'Tablet' ? { w: 834, h: 1210, m: 40, g: 20, split: '1fr' }
-      : { w: 0, h: 0, m: 80, g: 24, split: '1.1fr 0.9fr' };
+      : { w: 0, h: 0, m: this.tabWide ? 24 : 80, g: 24, split: '1.1fr 0.9fr' }; // tablet held sideways: the outer margin equals the gap between columns
     // emulated frames keep their true device size and are visually scaled to the preview height
     const winH = typeof window !== 'undefined' ? window.innerHeight : 0;
     // mobile preview: the phone frame fills the preview height, so sticky bar + sections line up exactly like on a real phone
     if (this.emulated && d === 'Mobile' && winH >= 560) cfg.h = winH;
     const fit = this.emulated && cfg.h ? { h: cfg.h, w: cfg.w, scale: winH ? Math.min(1, winH / cfg.h) : 1 } : null;
     root.style.setProperty('--vh', fit ? fit.h + 'px' : this.phoneWide ? '760px' : '100dvh');
-    // a small tablet held sideways has the desktop design with the desktop margins
-    if (d === 'Desktop' && window.innerWidth <= 1024) { root.style.setProperty('--margin', '64px'); root.style.setProperty('--gutter', '20px'); root.style.setProperty('--split', '1.1fr 0.9fr'); root.style.setProperty('--stack', 'row'); }
+    if (d === 'Desktop' && window.innerWidth <= 1024) { root.style.setProperty('--split', '1.1fr 0.9fr'); root.style.setProperty('--stack', 'row'); }
     else if (this.phoneWide) { root.style.setProperty('--margin', '20px'); root.style.setProperty('--gutter', '16px'); }
     else if (!fit) ['--margin', '--gutter', '--split', '--stack'].forEach((k) => root.style.removeProperty(k));
     // vw-based type resolves against the real window, so recompute it from the frame width when emulating
@@ -2726,8 +2729,8 @@ class Component extends DCLogic {
       ? { h: 64, pad: 20, logo: 26, tag: 8, navfs: 11, navgap: 14, ctafs: 11, ctapad: '10px 14px' }
       : d === 'Tablet'
         ? { h: 100, pad: 40, logo: 50, tag: 13, navfs: 11, navgap: 18, ctafs: 11, ctapad: '10px 16px' }
-        : window.innerWidth <= 1080 ? { h: 76, pad: 40, logo: 32, tag: 9, navfs: 12, navgap: 18, ctafs: 12, ctapad: '11px 16px' }
-        : { h: 76, pad: 80, logo: 34, tag: 10, navfs: 13, navgap: 28, ctafs: 13, ctapad: '12px 20px' };
+        : window.innerWidth <= 1080 ? { h: 76, pad: cfg.m, logo: 32, tag: 9, navfs: 12, navgap: 18, ctafs: 12, ctapad: '11px 16px' }
+        : { h: 76, pad: cfg.m, logo: 34, tag: 10, navfs: 13, navgap: 28, ctafs: 13, ctapad: '12px 20px' };
     root.style.setProperty('--framew', fit ? fit.w + 'px' : '100%');
     // menu drawer spans 2 columns on tablet, 3 on mobile (incl. outer margin + gutter)
     const col = cfg.w ? (cfg.w - 2 * cfg.m - 5 * cfg.g) / 6 : 0;
@@ -2812,7 +2815,7 @@ class Component extends DCLogic {
     root.style.setProperty('--ftcols', d === 'Mobile' ? '2' : '4');
     root.style.setProperty('--ftpad', d === 'Desktop' ? '80px' : '48px');
     if (d === 'Desktop') root.style.removeProperty('--pstack'); else root.style.setProperty('--pstack', '1 / -1');
-    { const fw = cfg.w || window.innerWidth; const n = d === 'Desktop' ? 12 : 6; const m = cfg.w ? cfg.m : 80; const g = cfg.w ? cfg.g : 24; root.style.setProperty('--col1', Math.max(24, (fw - 2 * m - (n - 1) * g) / n).toFixed(1) + 'px'); }
+    { const fw = cfg.w || window.innerWidth; const n = d === 'Desktop' ? 12 : 6; const m = cfg.m, g = cfg.g; root.style.setProperty('--col1', Math.max(24, (fw - 2 * m - (n - 1) * g) / n).toFixed(1) + 'px'); }
     root.querySelectorAll(':scope > section').forEach((sec) => {
       sec.style.scrollMarginTop = 'var(--headh,76px)';
       sec.style.paddingBottom = d === 'Mobile' ? '80px' : '';
@@ -3993,7 +3996,7 @@ class Component extends DCLogic {
       const colEl = sec.querySelector('[data-talkcol]');
       if (this.device !== 'Desktop') { root.style.removeProperty('--talkml'); root.style.removeProperty('--talkw'); if (colEl) colEl.style.removeProperty('padding-left'); return; }
       if (colEl && colEl.style.getPropertyPriority('padding-left') !== 'important') colEl.style.setProperty('padding-left', '0px', 'important');
-      const W = sec.offsetWidth, m = 80, g = 24, c = (W - 2 * m - 11 * g) / 12;
+      const W = sec.offsetWidth, m = this.tabWide ? 24 : 80, g = 24, c = (W - 2 * m - 11 * g) / 12;
       const col = root.querySelector('#talk [data-talkcol]'); const cur = parseFloat(root.style.getPropertyValue('--talkml')) || 0; const left = col ? col.getBoundingClientRect().left - sec.getBoundingClientRect().left - cur : m; const ml = Math.max(0, Math.round(m + c + g - left)) + 'px', w = Math.round(5 * c + 4 * g) + 'px';
       if (root.style.getPropertyValue('--talkml') !== ml) root.style.setProperty('--talkml', ml);
       if (root.style.getPropertyValue('--talkw') !== w) root.style.setProperty('--talkw', w);
@@ -5039,6 +5042,8 @@ class Component extends DCLogic {
     return !(this.touch && t && t.startsWith('portrait') && window.top === window.self);
   }
   // a phone held sideways keeps the mobile design, with sections taller than the screen that scroll normally
+  // a tablet held sideways: the desktop design in full width
+  get tabWide() { return typeof window !== 'undefined' && this.device === 'Desktop' && window.innerWidth <= (this.touch ? 1400 : 1024); }
   get phoneWide() { return typeof window !== 'undefined' && window.innerWidth > 560 && window.innerWidth <= 1024 && window.innerHeight <= 480 && this.sideways; }
   // no mouse: the hand hints and a tap instead of hover, also in the desktop design (the preview switch names its frames)
   get touch() { return typeof window !== 'undefined' && (window.name === 'dg-preview-touch' || !!(window.matchMedia && window.matchMedia('(hover: none)').matches)); }
@@ -5902,8 +5907,21 @@ class Component extends DCLogic {
   }
   eff(base) { const v = this.state.introVol ?? 20; return this.state.introMuted ? 0 : Math.max(0, Math.min(1, base * v / 20)); }
   applyVol() { [this._music].concat(Object.values(this._sfx || {})).forEach((a) => { if (a && a._base != null) a.volume = this.eff(a._base); }); }
+  // a bubble whose text wraps keeps the full line width: narrow it to the text, so nothing is left empty on its right
+  _fitBubble() {
+    const root = this.rootRef.current, bub = root && [...root.querySelectorAll('[data-cbub]')].find((b) => b.offsetWidth);
+    const t = bub && bub.firstElementChild; if (!t) return;
+    const key = t.textContent + '|' + getComputedStyle(bub).maxWidth + '|' + getComputedStyle(t).fontSize + '|' + document.fonts.check('700 24px Karantina');
+    if (t._fitKey === key) return;
+    t._fitKey = key; t.style.width = '';
+    const h = t.offsetHeight; let lo = 20, hi = t.offsetWidth;
+    if (h < 1.5 * parseFloat(getComputedStyle(t).lineHeight)) return;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; t.style.width = mid + 'px'; if (t.offsetHeight > h || t.scrollWidth > mid) lo = mid; else hi = mid; }
+    t.style.width = hi + 1 + 'px';
+  }
   _introLayout() {
     const root = this.rootRef.current; const sec = root && root.querySelector('#intro'); if (!sec) return;
+    if (this.state.talk) this._fitBubble();
     const keys = ['--v8ar', '--b5cx', '--ttlblk', '--flytop0', '--flyFrom', '--flyTo', '--leaveTo', '--fallFrom', '--fallTo', '--ivh', '--ivtop0', '--cartl', '--cartt', '--bubr', '--bubb', '--bubr5', '--bubb5', '--cbubw', '--cbubw5', '--cb5l', '--enl', '--ent', '--enh', '--enw', '--let', '--lefs', '--ttlfs', '--ttlsubfs'];
     if (this.device === 'Desktop') {
       if (sec._ivMob) { keys.forEach((k) => sec.style.removeProperty(k)); sec.removeAttribute('data-bubside'); sec._ivMob = false; }
@@ -5914,7 +5932,7 @@ class Component extends DCLogic {
       return;
     }
     const W = sec.offsetWidth, H = sec.offsetHeight; if (!W || !H) return;
-    const tab = this.device === 'Tablet', bz = tab ? 0.75 : 0.5;
+    const tab = this.device === 'Tablet', bz = tab ? 1.25 : 0.5, bz5 = tab ? 1.6 : bz; // the zoom of the speech bubbles, same as in the CSS
     const sticky = parseFloat(getComputedStyle(sec).getPropertyValue('--stickyh')) || 0;
     const wide = this.phoneWide, S = wide ? Math.round(H * 0.94) : W; // a phone held sideways: his whole body fits the height
     const top = Math.round(H - (sticky + 20) - S);
@@ -5941,14 +5959,14 @@ class Component extends DCLogic {
       const y0 = yb(top + S * 0.2), side = !wide && (tab || y0 - 84 < under);
       sec.toggleAttribute('data-bubside', false);
       if (side) {
-        const x = W / 2 - S * (tab ? 0.1 : 0.14), y = Math.max(H - S + S * 0.215, under + (tab ? 84 : 58));
+        const x = W / 2 - S * (tab ? 0.1 : 0.14), y = Math.max(H - S + S * 0.215, under + (tab ? 104 : 58));
         sec.setAttribute('data-bubside', 'left');
         set('--bubr', ((cl - x) / bz) + 'px'); set('--bubb', ((y0 - y) / bz) + 'px');
         // the closing lines, when he stands: also beside his face, not on his forehead
         const x5 = W / 2 - S * (tab ? 0.17 : 0.15), y5 = tab ? H - S * 0.83 : Math.max(H - S * 0.83 * big, 274);
-        set('--bubr5', ((cl - x5) / bz) + 'px'); set('--bubb5', ((y0 - y5) / bz) + 'px');
-        if (!tab) set('--cbubw5', ((x5 - 10) / bz) + 'px');
-        set('--cbubw', (Math.min(tab ? 260 : 140, x - 12) / bz) + 'px');
+        set('--bubr5', ((cl - x5) / bz5) + 'px'); set('--bubb5', ((y0 - y5) / bz5) + 'px');
+        set('--cbubw5', ((x5 - (tab ? 20 : 10)) / bz5) + 'px');
+        set('--cbubw', (Math.min(tab ? 340 : 140, x - 12) / bz) + 'px');
       }
     }
     set('--enw', tab ? '40px' : '30px'); set('--enl', (W - (tab ? 40 : 20) - (tab ? 40 : 30)) + 'px'); set('--ent', yb(top + S * 0.18) + 'px'); set('--enh', Math.round(S * 0.5 * big) + 'px');
@@ -7372,7 +7390,7 @@ class Component extends DCLogic {
       if (this._introSilenced || this.state.introStage === 'done' || (!scroll && this._rescueDone)) { this.introTalkStop(); return; }
       if (document.hidden) { this._talkT = setTimeout(() => say(k), 500); return; }
       if (scroll && k === L.length - 1 && !auto) k = 0;
-      this.setState({ talk: { which, k } });
+      this.setState({ talk: { which, k } }, () => this._fitBubble());
       this._talkT = setTimeout(() => { if (scroll && k === L.length - 1 && auto && !this.isProjectView && !document.hidden) this.introToWork(); else say((k + 1) % L.length); }, L[k][1]);
     };
     say(0);

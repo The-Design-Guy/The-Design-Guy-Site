@@ -686,6 +686,13 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjtags]{max-width:max(340px,calc(100vw - 120px - (100vw - 424px) / 12 - (var(--vh,100dvh) - var(--headh,76px))))}
 html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjtags]{max-width:max(340px,min(50vw - 300px,100vw - 120px - (100vw - 424px) / 12 - (var(--vh,100dvh) - var(--headh,76px))))}
 [data-dev="Desktop"] :is([data-ocmedia],[data-ctmedia]){height:auto !important;top:auto !important;bottom:0 !important;width:min(calc(var(--vh,100dvh) - var(--headh,76px)),calc(100vw - 104px - (100vw - 424px) / 12 - 424px)) !important;aspect-ratio:1 / 1 !important}
+/* tablet held sideways: the closing video is as tall as the section (100dvh less the header and OMNI's strip), the text takes what is left beside it */
+[data-tabwide]{--tnw:min(calc(var(--vh,100dvh) - var(--headh,76px)),calc(100vw - 470px));--tntext:calc(100vw - var(--tnw) - 72px - (100vw - 312px) / 12)}
+[data-dev="Desktop"][data-tabwide] :is([data-ocmedia],[data-ctmedia]){width:var(--tnw) !important}
+[data-tabwide] [data-screen-label="P9 Outcome"] [data-pfit]{max-width:var(--tntext) !important}
+/* upright tablet: the closing video dissolves into the section's colour on its left; solid at the edge, still nearly solid at 10% */
+[data-dev="Tablet"] [data-talkgrad]{background:linear-gradient(90deg,rgb(16,16,16) 0%,rgba(16,16,16,.95) 10%,rgba(16,16,16,.75) calc(var(--tgstop,48.8%) * .62),rgba(16,16,16,0) calc(var(--tgstop,48.8%) + 8%)) !important}
+[data-dev="Tablet"] [data-ocgrad]{background:linear-gradient(90deg,rgb(1,3,2) 0%,rgba(1,3,2,.95) 10%,rgba(1,3,2,.75) calc(var(--ocgstop,48.8%) * .62),rgba(1,3,2,0) calc(var(--ocgstop,48.8%) + 8%)) !important}
 @media (max-height:740px),(max-width:1240px){[data-dev="Desktop"] [data-badrag]{display:none !important}}
 @media (max-aspect-ratio:3/2){[data-dev="Desktop"] [data-scbox]{--scpad:20px 64px 20px 20px}[data-dev="Desktop"] [data-scbox] > div:has(> [data-ldeckwrap]){flex:0 1 auto !important;height:calc((100cqw - 28px) / 2 * 820 / 375 / .86);max-height:100%;margin:auto 0}}
 /* a text column that is taller than its screen gets tighter, step by step (see pjFit) */
@@ -2761,12 +2768,29 @@ class Component extends DCLogic {
       el.setAttribute('style', st.replace(/#ffb600/gi, c).replace(/255,\s*182,\s*0/g, rgb));
     });
   }
+  // Turning a tablet (or resizing a window) switches to another layout. The fitting code writes inline sizes and positions and clears them again,
+  // which also wiped what the template had put there. So after a switch every element gets the template's own inline styles back, and is then fitted afresh.
+  _styleReset() {
+    const root = this.rootRef.current; if (!root) return;
+    const KEEP = /^(opacity|transform$|transition|animation|visibility|filter)/;
+    root.querySelectorAll('[data-view] > section:not(#intro), [data-view] > section:not(#intro) *').forEach((el) => {
+      const k = Object.keys(el).find((x) => x.startsWith('__reactProps$')), own = k && el[k] && el[k].style;
+      if (!own || typeof own !== 'object') return;
+      const kept = [...el.style].filter((p) => KEEP.test(p) || (p === 'color' && el.hasAttribute('data-ink'))).map((p) => [p, el.style.getPropertyValue(p), el.style.getPropertyPriority(p)]);
+      el.style.cssText = '';
+      Object.entries(own).forEach(([p, v]) => { if (v == null) return; if (p.startsWith('--')) el.style.setProperty(p, v); else el.style[p] = v; });
+      kept.forEach((x) => el.style.setProperty(...x));
+    });
+    this._svTextSig = this._svTextSize = this._fitSig = this._svLongSig = '';
+  }
   applyAccent() {
     const root = this.rootRef.current;
     if (!root) return;
     root.style.setProperty('--blue', this.props.accent ?? '#FFB600');
     this.applyProjectAccent();
     const d = this.device;
+    const was = root.getAttribute('data-dev');
+    if (was && was !== d) this._devTurned = true; // see _styleReset
     root.toggleAttribute('data-tabwide', this.tabWide);
     const cfg = d === 'Mobile' ? { w: 375, h: 812, m: 20, g: 16, split: '1fr' }
       : d === 'Tablet' ? { w: 834, h: 1210, m: 40, g: 20, split: '1fr' }
@@ -4130,11 +4154,11 @@ class Component extends DCLogic {
       if (this.device !== 'Desktop') { root.style.removeProperty('--talkml'); root.style.removeProperty('--talkw'); if (colEl) colEl.style.removeProperty('padding-left'); return; }
       if (colEl && colEl.style.getPropertyPriority('padding-left') !== 'important') colEl.style.setProperty('padding-left', '0px', 'important');
       const W = sec.offsetWidth, m = this.tabWide ? 24 : 80, g = 24, c = (W - 2 * m - 11 * g) / 12;
-      const col = root.querySelector('#talk [data-talkcol]'); const cur = parseFloat(root.style.getPropertyValue('--talkml')) || 0; const left = col ? col.getBoundingClientRect().left - sec.getBoundingClientRect().left - cur : m; const ml = Math.max(0, Math.round(m + c + g - left)) + 'px', w = Math.round(5 * c + 4 * g) + 'px';
+      const col = root.querySelector('#talk [data-talkcol]'); const cur = parseFloat(root.style.getPropertyValue('--talkml')) || 0; const left = col ? col.getBoundingClientRect().left - sec.getBoundingClientRect().left - cur : m; const ml = Math.max(0, Math.round(m + c + g - left)) + 'px', w = this.tabWide ? 'var(--tntext)' : Math.round(5 * c + 4 * g) + 'px';
       if (root.style.getPropertyValue('--talkml') !== ml) root.style.setProperty('--talkml', ml);
       if (root.style.getPropertyValue('--talkw') !== w) root.style.setProperty('--talkw', w);
     };
-    this._fitMoreT = setInterval(() => {
+    this._fitTick = () => {
       this._baCopyFit && this._baCopyFit();
       this._ctCols && this._ctCols();
       this._fitMore(); this._fitSvVid(); this._fitTsPopImg && this._fitTsPopImg(); this._fitTalk(); this.pjFit(); this._introLayout();
@@ -4225,7 +4249,7 @@ class Component extends DCLogic {
           if (ps.length) {
             const offY = (el) => { const t = getComputedStyle(el).transform; return t && t !== 'none' ? new DOMMatrix(t).m42 * scA : 0; };
             const gapA = ((lmA.getBoundingClientRect().top - offY(lmA)) - (ps[ps.length - 1].getBoundingClientRect().bottom - offY(bd))) / scA;
-            if (Math.abs(gapA - 40) > 0.5) {
+            if (lmA.offsetParent && Math.abs(gapA - 40) > 0.5) {
               const cur = parseFloat((bd.style.translate || '0 0').split(' ')[1]) || 0;
               bd.style.transition = 'none';
               bd.style.translate = '0 ' + (cur + gapA - 40).toFixed(1) + 'px';
@@ -4245,6 +4269,10 @@ class Component extends DCLogic {
         return;
       }
 
+    };
+    this._fitMoreT = setInterval(() => {
+      this._fitTick();
+      if (this._devTurned) { this._devTurned = false; this._styleReset(); this.applySecOrder(); this.applyAccent(); this.applyTheme(); this._fitTick(); }
     }, 500);
     window.addEventListener('resize', this._fitSvVid);
     window.addEventListener('resize', this._fitMore);

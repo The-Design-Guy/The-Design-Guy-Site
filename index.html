@@ -310,6 +310,11 @@ html[data-vwbar="hide"]::-webkit-scrollbar,html[data-vwbar="hide"] body::-webkit
 [data-view][data-dev="Tablet"] #intro [data-introfly][data-fallshade="1"] [data-fallshadeel]{opacity:1}
 [data-view][data-dev="Mobile"] #intro [data-cbub]:not([data-cbub="5"]){bottom:80px !important}
 [data-view][data-dev="Tablet"] #intro [data-cbub]:not([data-cbub="5"]){bottom:80px !important}
+@media (min-width:561px){[data-view][data-dev="Mobile"] #intro [data-introfly] video{object-fit:contain !important;object-position:50% 100%}[data-view][data-dev="Mobile"] #intro [data-flyvid8]{height:100% !important}}
+/* his lines left of his head, tail towards him (the card with the hand is above his head there) */
+[data-view] #intro[data-bubside="left"] [data-cbub]:not([data-cbub="5"]){left:auto !important;right:var(--bubr,0px) !important;bottom:var(--bubb,0px) !important;transform-origin:100% 100% !important}
+[data-view] #intro[data-bubside="left"] [data-cbub]:not([data-cbub="5"]) > span:not(:first-child){left:auto !important;right:18px;transform:scaleX(-1)}
+[data-view] #intro[data-bubside="left"] [data-cbub]:not([data-cbub="5"]) > span:last-child{right:21px}
 [data-view][data-dev="Mobile"] #intro [data-cbub="5"]{left:var(--b5cx,0px) !important;bottom:108px !important;translate:-50% 0;transform-origin:50% 100% !important}
 [data-view][data-dev="Tablet"] #intro [data-cbub="5"]{left:var(--b5cx,0px) !important;bottom:108px !important;translate:-50% 0;transform-origin:50% 100% !important}
 [data-view][data-dev="Mobile"] #intro [data-cbub="5"] > span:not(:first-child){display:none !important}
@@ -318,6 +323,9 @@ html[data-vwbar="hide"]::-webkit-scrollbar,html[data-vwbar="hide"] body::-webkit
 [data-view][data-dev="Tablet"] #intro [data-cbub="5"]::before{content:"";position:absolute;left:50%;bottom:-15px;margin-left:-9px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:15px solid #000}
 [data-view][data-dev="Mobile"] #intro [data-cbub="5"]::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid #fff}
 [data-view][data-dev="Tablet"] #intro [data-cbub="5"]::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid #fff}
+[data-view][data-dev] #intro[data-bubside="left"] [data-cbub="5"]{left:auto !important;right:var(--bubr5,0px) !important;bottom:var(--bubb5,0px) !important;translate:none;transform-origin:100% 100% !important}
+[data-view][data-dev] #intro[data-bubside="left"] [data-cbub="5"]::before{left:auto;right:18px}
+[data-view][data-dev] #intro[data-bubside="left"] [data-cbub="5"]::after{left:auto;right:21px}
 [data-view][data-dev="Mobile"] #intro [data-flyvid8]{top:auto !important;bottom:0 !important;height:calc(100% * var(--v8ar,1)) !important;inset:auto 0 0 0 !important}
 [data-view][data-dev="Tablet"] #intro [data-flyvid8]{top:auto !important;bottom:0 !important;height:calc(100% * var(--v8ar,1)) !important;inset:auto 0 0 0 !important}
 [data-view][data-dev="Mobile"] #intro [data-introvid]{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 20%);mask-image:linear-gradient(180deg,transparent 0%,#000 20%)}
@@ -873,7 +881,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
       <h2 style="margin:0;font-family:Karantina;font-weight:700;font-size:var(--ttlfs,min(9vw,13vh));line-height:.95;letter-spacing:1px;color:var(--text)"><span data-ttlline="1" style="display:block">EVERY GREAT IDEA</span><span data-ttlline="2" style="display:block;color:var(--accent)">STARTS WITH A LEAP.</span></h2>
       <span data-ttlsub="1" style="font-family:JetBrains Mono;font-size:var(--ttlsubfs,clamp(10px,1vw,13px));letter-spacing:.22em;color:rgba(255,255,255,.65)"><span style="display:var(--ttlblk,inline)">SOME LAND BETTER</span> <span style="display:var(--ttlblk,inline)">THAN OTHERS.</span></span>
     </div>
-    <div data-cartoon="{{ cartoonIdx }}" aria-live="polite" style="position:absolute;left:var(--cartl,calc(50% + (var(--vh,100dvh) - var(--headh,76px)) * .07));top:var(--cartt,calc(40px + (var(--vh,100dvh) - var(--headh,76px)) * .2));width:0;height:0;z-index:4;pointer-events:none;display:{{ cartoonDisp }}">
+    <div data-cartoon="{{ cartoonIdx }}" aria-live="polite" style="position:absolute;left:var(--cartl,calc(50% + (var(--vh,100dvh) - var(--headh,76px)) * .07));top:var(--cartt,calc(40px + (var(--vh,100dvh) - var(--headh,76px)) * .2));width:0;height:0;z-index:7;pointer-events:none;display:{{ cartoonDisp }}">
       <div data-cbub="0" style="position:absolute;left:0;bottom:0;width:max-content;max-width:var(--cbubw,min(320px,38vw));align-items:center;justify-content:center;padding:10px 18px 12px;background:#fff;border:3px solid #000;border-radius:26px;box-shadow:4px 4px 0 #000;transform-origin:0% 100%;box-sizing:border-box"><span style="font-family:Karantina;font-weight:700;font-size:clamp(24px,2.8vw,40px);line-height:.92;letter-spacing:1px;color:#000;text-wrap:balance">OH, MY BACK<span style="font-size:1.1em;line-height:0">!</span><span style="font-size:1.1em;line-height:0">!</span></span><span style="position:absolute;left:18px;bottom:-16px;width:0;height:0;border-left:10px solid transparent;border-right:14px solid transparent;border-top:18px solid #000"></span><span style="position:absolute;left:21px;bottom:-10px;width:0;height:0;border-left:7px solid transparent;border-right:10px solid transparent;border-top:13px solid #fff"></span></div>
       <div data-cbub="1" style="position:absolute;left:0;bottom:0;width:max-content;max-width:var(--cbubw,min(320px,38vw));align-items:center;justify-content:center;padding:10px 18px 12px;background:#fff;border:3px solid #000;border-radius:26px;box-shadow:4px 4px 0 #000;transform-origin:0% 100%;box-sizing:border-box"><span style="font-family:Karantina;font-weight:700;font-size:clamp(24px,2.8vw,40px);line-height:.92;letter-spacing:1px;color:#000;text-wrap:balance">OH, MAN<span style="font-size:1.1em;line-height:0">!</span></span><span style="position:absolute;left:18px;bottom:-16px;width:0;height:0;border-left:10px solid transparent;border-right:14px solid transparent;border-top:18px solid #000"></span><span style="position:absolute;left:21px;bottom:-10px;width:0;height:0;border-left:7px solid transparent;border-right:10px solid transparent;border-top:13px solid #fff"></span></div>
       <div data-cbub="2" style="position:absolute;left:0;bottom:0;width:max-content;max-width:var(--cbubw,min(320px,38vw));align-items:center;justify-content:center;padding:10px 18px 12px;background:#fff;border:3px solid #000;border-radius:26px;box-shadow:4px 4px 0 #000;transform-origin:0% 100%;box-sizing:border-box"><span style="font-family:Karantina;font-weight:700;font-size:clamp(24px,2.8vw,40px);line-height:.92;letter-spacing:1px;color:#000;text-wrap:balance">LUCKY I HAVE INSURANCE.</span><span style="position:absolute;left:18px;bottom:-16px;width:0;height:0;border-left:10px solid transparent;border-right:14px solid transparent;border-top:18px solid #000"></span><span style="position:absolute;left:21px;bottom:-10px;width:0;height:0;border-left:7px solid transparent;border-right:10px solid transparent;border-top:13px solid #fff"></span></div>
@@ -5896,9 +5904,9 @@ class Component extends DCLogic {
   applyVol() { [this._music].concat(Object.values(this._sfx || {})).forEach((a) => { if (a && a._base != null) a.volume = this.eff(a._base); }); }
   _introLayout() {
     const root = this.rootRef.current; const sec = root && root.querySelector('#intro'); if (!sec) return;
-    const keys = ['--v8ar', '--b5cx', '--ttlblk', '--flytop0', '--flyFrom', '--flyTo', '--leaveTo', '--fallFrom', '--fallTo', '--ivh', '--ivtop0', '--cartl', '--cartt', '--cbubw', '--cbubw5', '--cb5l', '--enl', '--ent', '--enh', '--enw', '--let', '--lefs', '--ttlfs', '--ttlsubfs'];
+    const keys = ['--v8ar', '--b5cx', '--ttlblk', '--flytop0', '--flyFrom', '--flyTo', '--leaveTo', '--fallFrom', '--fallTo', '--ivh', '--ivtop0', '--cartl', '--cartt', '--bubr', '--bubb', '--bubr5', '--bubb5', '--cbubw', '--cbubw5', '--cb5l', '--enl', '--ent', '--enh', '--enw', '--let', '--lefs', '--ttlfs', '--ttlsubfs'];
     if (this.device === 'Desktop') {
-      if (sec._ivMob) { keys.forEach((k) => sec.style.removeProperty(k)); sec._ivMob = false; }
+      if (sec._ivMob) { keys.forEach((k) => sec.style.removeProperty(k)); sec.removeAttribute('data-bubside'); sec._ivMob = false; }
       sec.querySelectorAll('[data-introfly] video').forEach((v) => { if (v._arFit) { ['top', 'bottom', 'height', 'inset'].forEach((k) => v.style.removeProperty(k)); v._arFit = false; } });
       const v8d = sec.querySelector('[data-flyvid8]'); if (v8d && v8d.dataset.mob === '1') { v8d.dataset.mob = ''; v8d.src = v8d.dataset.orig; try { v8d.load(); } catch (e) {} }
       // LOW ENERGY over his legs
@@ -5908,7 +5916,7 @@ class Component extends DCLogic {
     const W = sec.offsetWidth, H = sec.offsetHeight; if (!W || !H) return;
     const tab = this.device === 'Tablet', bz = tab ? 0.75 : 0.5;
     const sticky = parseFloat(getComputedStyle(sec).getPropertyValue('--stickyh')) || 0;
-    const S = W;
+    const wide = this.phoneWide, S = wide ? Math.round(H * 0.94) : W; // a phone held sideways: his whole body fits the height
     const top = Math.round(H - (sticky + 20) - S);
     const set = (k, v) => sec.style.setProperty(k, v);
     set('--ivh', S + 'px'); set('--ivtop0', (top - 40) + 'px');
@@ -5923,28 +5931,45 @@ class Component extends DCLogic {
     set('--cartl', Math.round(Math.max(20, Math.min(W / 2 + S * 0.07, W - 20 - bw))) + 'px');
     const big = this._introBig ? 1.25 : 1, yb = (y) => Math.round(H - (H - y) * big);
     set('--cartt', yb(top + S * 0.2) + 'px');
-    { const cl = Math.round(Math.max(20, Math.min(W / 2 + S * 0.07, W - 20 - bw))); set('--b5cx', ((W / 2 - cl) / bz) + 'px'); }
+    // held sideways there is no room above his head: the lines stand right of it
+    const cl = Math.round(wide ? W / 2 + S * 0.27 : Math.max(20, Math.min(W / 2 + S * 0.07, W - 20 - bw)));
+    if (wide) { set('--cartl', cl + 'px'); set('--cartt', Math.round(H - S + S * 0.17 + 40) + 'px'); }
+    set('--b5cx', ((W / 2 + (wide ? S * 0.45 : 0) - cl) / bz) + 'px');
+    {
+      // the card with the hand hangs over his head: on a tablet, and on a phone too low for both, the lines go to the empty space left of his head
+      const card = sec.querySelector('[data-rcard]'), under = tab ? 100 + ((card && card.offsetHeight) || 268) : 64 + ((card && card.offsetHeight) || 248);
+      const y0 = yb(top + S * 0.2), side = !wide && (tab || y0 - 84 < under);
+      sec.toggleAttribute('data-bubside', false);
+      if (side) {
+        const x = W / 2 - S * (tab ? 0.1 : 0.14), y = Math.max(H - S + S * 0.215, under + (tab ? 84 : 58));
+        sec.setAttribute('data-bubside', 'left');
+        set('--bubr', ((cl - x) / bz) + 'px'); set('--bubb', ((y0 - y) / bz) + 'px');
+        // the closing lines, when he stands: also beside his face, not on his forehead
+        const x5 = W / 2 - S * (tab ? 0.17 : 0.15), y5 = tab ? H - S * 0.83 : Math.max(H - S * 0.83 * big, 274);
+        set('--bubr5', ((cl - x5) / bz) + 'px'); set('--bubb5', ((y0 - y5) / bz) + 'px');
+        if (!tab) set('--cbubw5', ((x5 - 10) / bz) + 'px');
+        set('--cbubw', (Math.min(tab ? 260 : 140, x - 12) / bz) + 'px');
+      }
+    }
     set('--enw', tab ? '40px' : '30px'); set('--enl', (W - (tab ? 40 : 20) - (tab ? 40 : 30)) + 'px'); set('--ent', yb(top + S * 0.18) + 'px'); set('--enh', Math.round(S * 0.5 * big) + 'px');
     set('--let', 'calc(100% - 60px - 1em)'); set('--lefs', tab ? '18px' : '13px'); set('--lel', '50%'); set('--letf', 'translateX(-50%)');
-    if (tab) {
-      // tablet: under the card, left-aligned with its text (card is 40px in, 24px padding)
-      const card = sec.querySelector('[data-rcard]');
-      const ch = card && card.offsetHeight ? card.offsetHeight : 0;
-      set('--lel', '64px'); set('--letf', 'none');
-      set('--let', ch ? Math.round(100 + ch + 24) + 'px' : 'calc(100px + 220px)');
+    if (tab || wide) {
+      // tablet and a phone held sideways: on him, in the middle of the screen
+      set('--letf', 'translate(-50%,-50%)'); set('--let', '50%'); set('--lefs', tab ? '32px' : '16px');
     }
     set('--ttlfs', Math.round(tab ? Math.min(W * 0.09, 80) : W * 0.117) + 'px'); set('--ttlblk', 'block'); set('--ttlsubfs', tab ? '13px' : '10px');
     sec._ivMob = true;
     // mobile: any non-square clip keeps its full height (bottom-aligned, grows upward) instead of being cropped
     sec.querySelectorAll('[data-introfly] video').forEach((v) => {
       if (v.hasAttribute('data-flyvid8')) return;
-      const fit = () => { if (!v.videoWidth || !v.videoHeight) return; const ar = v.videoHeight / v.videoWidth; if (Math.abs(ar - 1) < 0.02) { if (v._arFit) { ['top', 'bottom', 'height', 'inset'].forEach((k) => v.style.removeProperty(k)); v._arFit = false; } return; } v.style.setProperty('inset', 'auto 0 0 0'); v.style.setProperty('height', (ar * 100) + '%'); v._arFit = true; };
+      const fit = () => { if (this.phoneWide) { ['top', 'bottom', 'height', 'inset'].forEach((k) => v.style.removeProperty(k)); v._arFit = false; return; } if (!v.videoWidth || !v.videoHeight) return; const ar = v.videoHeight / v.videoWidth; if (Math.abs(ar - 1) < 0.02) { if (v._arFit) { ['top', 'bottom', 'height', 'inset'].forEach((k) => v.style.removeProperty(k)); v._arFit = false; } return; } v.style.setProperty('inset', 'auto 0 0 0'); v.style.setProperty('height', (ar * 100) + '%'); v._arFit = true; };
       if (!v._arHook) { v._arHook = true; v.addEventListener('loadedmetadata', fit); }
       fit();
     });
     // mobile gets its own tall 9:16 helping-hand clip
     const v8 = sec.querySelector('[data-flyvid8]');
     const MOBV8 = 'https://video.wixstatic.com/video/59d370_952ccd0cdbd44b9db084fb079d8255e5/720p/mp4/file.mp4';
+    if (wide) { if (v8 && v8.dataset.mob === '1') { v8.dataset.mob = ''; v8.src = v8.dataset.orig; try { v8.load(); } catch (e) {} } return; } // the wide clip fits the wide screen
     if (v8 && !v8.hasAttribute('data-introsrc') && (v8.dataset.mob !== '1' || (v8.getAttribute('src') !== MOBV8 && !String(v8.getAttribute('src')).startsWith('blob:')))) { if (v8.dataset.mob !== '1') v8.dataset.orig = v8.getAttribute('src') || ''; v8.dataset.mob = '1'; v8.addEventListener('loadedmetadata', () => { if (v8.dataset.mob === '1' && v8.videoWidth) sec.style.setProperty('--v8ar', String(v8.videoHeight / v8.videoWidth)); }); v8.src = 'https://video.wixstatic.com/video/59d370_952ccd0cdbd44b9db084fb079d8255e5/720p/mp4/file.mp4'; try { v8.load(); } catch (e) {} }
   }
   introSfx(url, vol) {
@@ -6052,7 +6077,8 @@ class Component extends DCLogic {
     const zw = (B.width / sc) * 0.20, zh = (B.height / sc) * 0.38;
     this._rZone = { x: zx, y: zy, w: zw, h: zh };
     const d = this.device, set = (k, v) => sec.style.setProperty(k, v);
-    if (d === 'Mobile') { set('--rcl', '20px'); set('--rcr', '20px'); set('--rct', '64px'); set('--rcb', 'auto'); set('--rcty', '0'); set('--rcw', 'auto'); set('--rch', '24px'); set('--rhs', '70px'); set('--rcpad', '16px 16px 64px'); set('--rcgap', '9px'); set('--rcbg', '#0a0a0a'); set('--rhpos', 'absolute'); set('--rhl', '50%'); set('--rht', 'calc(100% - var(--rhs,70px) / 2)'); set('--rhtf', 'translateX(-50%)'); }
+    if (this.phoneWide) { set('--rcl', '20px'); set('--rcr', 'auto'); set('--rct', '50%'); set('--rcb', 'auto'); set('--rcty', '-50%'); set('--rcw', '270px'); set('--rch', '24px'); set('--rhs', '64px'); set('--rcpad', '16px 16px 56px'); set('--rcgap', '9px'); set('--rcbg', '#0a0a0a'); set('--rhpos', 'absolute'); set('--rhl', '50%'); set('--rht', 'calc(100% - var(--rhs,64px) / 2)'); set('--rhtf', 'translateX(-50%)'); }
+    else if (d === 'Mobile') { set('--rcl', '20px'); set('--rcr', '20px'); set('--rct', '64px'); set('--rcb', 'auto'); set('--rcty', '0'); set('--rcw', 'auto'); set('--rch', '24px'); set('--rhs', '70px'); set('--rcpad', '16px 16px 64px'); set('--rcgap', '9px'); set('--rcbg', '#0a0a0a'); set('--rhpos', 'absolute'); set('--rhl', '50%'); set('--rht', 'calc(100% - var(--rhs,70px) / 2)'); set('--rhtf', 'translateX(-50%)'); }
     else if (d === 'Tablet') { set('--rcl', '40px'); set('--rcr', '40px'); set('--rct', '100px'); set('--rcb', 'auto'); set('--rcty', '0'); set('--rcw', 'auto'); set('--rch', '32px'); set('--rhs', '84px'); set('--rcpad', '24px calc(50% + 24px) 24px 24px'); set('--rcgap', '12px'); set('--rcbg', '#0a0a0a'); set('--rhpos', 'absolute'); set('--rhl', '75%'); set('--rht', '50%'); set('--rhtf', 'translate(-50%,-50%)'); }
     else { set('--rcl', '80px'); set('--rcr', 'auto'); set('--rct', '50%'); set('--rcb', 'auto'); set('--rcty', '-50%'); set('--rcw', '340px'); set('--rch', '38px'); set('--rhs', '90px'); set('--rcpad', '24px 24px 80px'); set('--rcgap', '12px'); set('--rcbg', '#0a0a0a'); set('--rhpos', 'absolute'); set('--rhl', '50%'); set('--rht', 'calc(100% - var(--rhs,90px) / 2)'); set('--rhtf', 'translateX(-50%)'); }
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6098,7 +6124,7 @@ class Component extends DCLogic {
       const box = root.querySelector('[data-introfly]');
       if (box) box.removeAttribute('data-fallshade');
       if (box && this.device === 'Desktop') { box.style.transition = 'translate .6s cubic-bezier(.22,.8,.25,1)'; box.style.translate = '0 -40px'; }
-      if (box && this.device === 'Mobile') {
+      if (box && this.device === 'Mobile' && !this.phoneWide) {
         // grow 25% during the tornado: from 0.8s to 3s of the clip, around the screen's centre line, bottom stays put
         const sec0 = root.querySelector('#intro');
         const ty = sec0 ? parseFloat(sec0.style.getPropertyValue('--fallTo')) || 0 : 0;

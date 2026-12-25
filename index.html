@@ -348,6 +348,13 @@ html[data-vwbar="hide"]::-webkit-scrollbar,html[data-vwbar="hide"] body::-webkit
 [data-view] > #intro{--vh:100dvh}
 /* DG OMNI: on phones its dock carries the contact buttons (omni/omni.js); the bar itself stays in the page for its height */
 html[data-omni-on] [data-stickybar]{visibility:hidden}
+#services[data-svtight]{--svebmb:28px;--svtabmb:26px;--svchipsbottom:56px;--svrmb:56px;--svrows:minmax(0,1fr)}
+#services:is([data-svtight="2"],[data-svtight="3"],[data-svtight="4"]){--sectop2:48px;--svebmb:24px;--svtabmb:22px;--svh3m:0 0 12px;--svpm:0 0 16px;--svtabpad:10px 7px}
+#services:is([data-svtight="3"],[data-svtight="4"]){--sectop2:28px;--svchipsbottom:48px;--svrmb:48px;--svebmb:22px;--svpmax:none;--svtabgap:0px;--svtabwrap:nowrap;--svtabpad:10px 5px}
+#services:is([data-svtight="3"],[data-svtight="4"]) [data-tab]{letter-spacing:.08em !important}
+#services[data-svtight="4"]{--svpm:0 0 4px}
+#services[data-svtight="4"][data-svclip]{--svmoredisp:block}
+#services[data-svtight] [data-svbox]{aspect-ratio:auto !important;flex:0 1 453px !important}
 [data-view]:not([data-dev="Mobile"]) > [data-footer]{padding-bottom:40px !important}
 [data-intro="wave"] [data-stickybar],[data-view]:has(> header[data-hdrintro="1"]) [data-stickybar]{display:none !important}
 /* "this screen opens" sign: rings that run inward to a dot, on every screen whose 3D was not opened yet (the hand or arrow taps on the next one) */
@@ -3729,6 +3736,38 @@ class Component extends DCLogic {
       body._abT = true;
       if (!body.hasAttribute('data-abok')) requestAnimationFrame(() => body.setAttribute('data-abok', '1'));
     };
+    // desktop services on a low window: the spacing closes in steps until the longest text of all the tabs fits; past the last step READ MORE opens the rest
+    this._fitSvText = (box, paras) => {
+      const sec = box.closest('#services'), chips = sec.querySelector('[data-chiprow]'), h3 = sec.querySelector('h3');
+      if (!chips || !h3 || !paras.length || !sec.offsetHeight) return;
+      const sig = [innerWidth, sec.offsetHeight, this.state.tab || 0, box.textContent.length, getComputedStyle(paras[0]).fontFamily, document.fonts ? document.fonts.status : ''].join('|');
+      if (sig === this._svTextSig) return;
+      this._svTextSig = sig;
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;width:100%;display:flex;flex-direction:column;gap:14px';
+      box.appendChild(probe);
+      const need = () => {
+        let h = paras[paras.length - 1].offsetTop + paras[paras.length - 1].offsetHeight - paras[0].offsetTop;
+        (this.svTabs || []).forEach((t) => {
+          probe.textContent = '';
+          String(t.body || '').split(/\n\s*\n/).forEach((x) => { const q = paras[0].cloneNode(false); q.textContent = x.replace(/\*/g, ''); probe.appendChild(q); });
+          h = Math.max(h, probe.offsetHeight);
+        });
+        const c = h3.cloneNode(false); c.style.position = 'absolute'; c.style.visibility = 'hidden'; c.style.width = h3.offsetWidth + 'px';
+        h3.parentElement.appendChild(c);
+        let t3 = h3.offsetHeight; (this.svTabs || []).forEach((t) => { c.textContent = t.claim || ''; t3 = Math.max(t3, c.offsetHeight); });
+        c.remove();
+        return h + t3 - h3.offsetHeight;
+      };
+      const room = () => { const z = sec.getBoundingClientRect().width / (sec.offsetWidth || 1) || 1; return (chips.getBoundingClientRect().top - box.getBoundingClientRect().top) / z - (parseFloat(getComputedStyle(box).marginBottom) || 0); };
+      const size = innerWidth + 'x' + sec.offsetHeight;
+      let k = this._svTextSize === size ? this._svTextStep || 0 : 0; // one step for all the tabs, so nothing moves when the tab changes
+      this._svTextSize = size;
+      for (; k <= 4; k++) { if (k) sec.setAttribute('data-svtight', k); else sec.removeAttribute('data-svtight'); if (need() <= room() + 1) break; }
+      this._svTextStep = Math.min(k, 4);
+      probe.remove();
+      sec.toggleAttribute('data-svclip', box.scrollHeight > box.clientHeight + 2);
+    };
     // tablet services: clamp to 4 lines with "... READ MORE" right after the last visible word
     this._fitMore = () => {
       const r8 = this.rootRef.current;
@@ -3740,8 +3779,10 @@ class Component extends DCLogic {
         if (ov) ov.remove();
         paras.forEach((p) => { p.style.visibility = ''; p.style.display = ''; });
         this._fitSig = '';
+        if (this.device === 'Desktop') this._fitSvText(box, paras); else box.closest('#services').removeAttribute('data-svtight');
         return;
       }
+      box.closest('#services').removeAttribute('data-svtight');
       const sig = paras.map((p) => p.textContent).join('|') + '|' + box.clientWidth + '|' + getComputedStyle(box).maxHeight;
       if (sig === this._fitSig && ov) return;
       this._fitSig = sig;

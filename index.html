@@ -14,6 +14,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#101010">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/app-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Design Guy">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{localStorage.setItem("dg-t","1");localStorage.removeItem("dg-t");}catch(e){try{var m={};Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}}}});}catch(_){}}})();</script>
@@ -230,7 +236,7 @@ header button[aria-label="Open site admin"]{opacity:1 !important}
 [data-ovmedia]:hover{filter:grayscale(0)}
 [data-view="project"][data-pjgrad="off"] > [data-projsec]:not([data-screen-label="P6 Experience"]) [style*="linear-gradient"]:not([data-keepgrad]){background-image:none !important;-webkit-mask-image:none !important;mask-image:none !important}
 [data-view="project"][data-pjgrad="off"] > [data-projsec]:not([data-screen-label="P6 Experience"]) [style*="linear-gradient"]:empty:not([data-keepgrad]){display:none !important}
-[data-pmedia][data-syfull="1"]{position:fixed !important;top:6vh !important;bottom:6vh !important;left:110px !important;right:110px !important;margin:0 !important;z-index:300 !important;border-radius:10px;box-shadow:0 0 0 100vmax rgba(0,0,0,.88)}
+[data-pmedia][data-syfull="1"]{position:fixed !important;top:6dvh !important;bottom:6dvh !important;left:110px !important;right:110px !important;margin:0 !important;z-index:300 !important;border-radius:10px;box-shadow:0 0 0 100vmax rgba(0,0,0,.88)}
 [data-pmedia][data-syfull="1"] [data-sygrad]{display:none}
 [data-pmedia][data-syfull="1"] > button[aria-label$="full screen"]{right:16px !important}
 [data-pmedia][data-syfull="1"] > button[aria-label="Next image"]{right:16px !important}
@@ -439,7 +445,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 @keyframes sySlideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @keyframes sySlideOut{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 [data-pbafull="1"]::after{content:"";position:fixed;inset:0;z-index:290;background:rgba(0,0,0,.88);backdrop-filter:blur(6px)}
-[data-pbafull="1"] [data-pba]{position:fixed !important;top:50% !important;left:50% !important;bottom:auto !important;right:auto !important;transform:translate(-50%,-50%) !important;width:min(calc(100vw - 220px), calc(88vh * var(--baAr,1.5))) !important;height:auto !important;aspect-ratio:var(--baAr,1.5) !important;max-height:88vh !important;margin:0 !important;z-index:300 !important}
+[data-pbafull="1"] [data-pba]{position:fixed !important;top:50% !important;left:50% !important;bottom:auto !important;right:auto !important;transform:translate(-50%,-50%) !important;width:min(calc(100vw - 220px), calc(88dvh * var(--baAr,1.5))) !important;height:auto !important;aspect-ratio:var(--baAr,1.5) !important;max-height:88dvh !important;margin:0 !important;z-index:300 !important}
 [data-pbafull="1"] [data-pbanav]{position:fixed !important;top:50% !important;margin:-22px 0 0 0 !important;z-index:301 !important;display:flex !important}
 [data-pbafull="1"] [data-pbanav="prev"]{left:40px !important}
 [data-pbafull="1"] [data-pbanav="next"]{right:40px !important}
@@ -487,7 +493,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-pdev="stack"] [data-pcards]{grid-template-rows:auto !important;padding:0 0 40px !important}
 [data-pdev="stack"] [data-pcards] > div{min-height:160px}
 [data-pdev="stack"] [data-pba]{aspect-ratio:4 / 3;grid-row:auto !important}
-[data-nuwrap]{height:100%;box-sizing:border-box;padding:clamp(28px,6.5vh,72px) calc(var(--margin,80px) + (100% - 2 * var(--margin,80px)) / 12);display:flex;flex-direction:column;gap:clamp(20px,4.5vh,48px)}
+[data-nuwrap]{height:100%;box-sizing:border-box;padding:clamp(28px,6.5dvh,72px) calc(var(--margin,80px) + (100% - 2 * var(--margin,80px)) / 12);display:flex;flex-direction:column;gap:clamp(20px,4.5dvh,48px)}
 [data-nuhead]{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
 [data-nunote]{margin:0;max-width:44ch;font-size:var(--bodyfs,14px);line-height:1.6;color:rgba(255,255,255,.76)}
 [data-nutabs]{display:none}
@@ -496,7 +502,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-nugroup] h3{margin:0;padding-bottom:12px;border-bottom:2px solid var(--accent);font-family:JetBrains Mono;font-weight:400;font-size:12px;letter-spacing:.18em;color:var(--text)}
 [data-nugroup] dl{margin:0;flex:1 1 auto;display:grid;grid-template-rows:repeat(4,minmax(0,1fr))}
 [data-nugroup] dl > div{display:flex;flex-direction:column-reverse;justify-content:center;gap:4px;border-bottom:1px solid var(--line)}
-[data-nugroup] dd{margin:0;font-family:Karantina;font-weight:700;font-size:clamp(34px,6.4vh,68px);line-height:.95;letter-spacing:1px;color:var(--accent);white-space:nowrap}
+[data-nugroup] dd{margin:0;font-family:Karantina;font-weight:700;font-size:clamp(34px,6.4dvh,68px);line-height:.95;letter-spacing:1px;color:var(--accent);white-space:nowrap}
 [data-nugroup] dt{font-size:var(--bodyfs,14px);line-height:1.4;color:rgba(255,255,255,.76)}
 [data-dev="Tablet"] [data-nuwrap]{padding:40px var(--margin,40px)}
 [data-dev="Tablet"] [data-nuhead],[data-dev="Mobile"] [data-nuhead]{flex-direction:column;align-items:flex-start;gap:16px}
@@ -509,7 +515,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Mobile"] [data-nugroup][data-nuon="0"],[data-dev="Mobile"] [data-nugroup] h3{display:none}
 [data-impop] > div video,[data-impop] > div img[data-isrc]{filter:brightness(.24)}
 [data-dev="Mobile"] [data-impop] > button{display:none !important}
-[data-dev="Mobile"] [data-impop] > div{width:calc(100vw - 40px) !important;height:min(70vh,560px) !important}
+[data-dev="Mobile"] [data-impop] > div{width:calc(100vw - 40px) !important;height:min(70dvh,560px) !important}
 [data-dev="Mobile"] [data-impop] > div > div:has(> [data-refade]){padding:28px 24px !important}
 [data-dev="Mobile"] [data-imcard]{padding:16px !important}
 [data-dev="Mobile"] [data-imcard] [data-imtxt]{transform:none !important;gap:4px !important}
@@ -876,7 +882,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
   </div>
 
   <div onClick="{{ svModalClose }}" style="position:fixed;inset:0;z-index:400;display:{{ svModalDisplay }};align-items:center;justify-content:center;background:rgba(0,0,0,.84);backdrop-filter:blur(10px)">
-            <div onClick="{{ svStop }}" style="position:relative;width:min(88vw,82vh);aspect-ratio:1 / 1;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)">
+            <div onClick="{{ svStop }}" style="position:relative;width:min(88vw,82dvh);aspect-ratio:1 / 1;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)">
               <sc-if value="{{ svModalOpen }}" hint-placeholder-val="{{ false }}">
                 <video data-svmodal="1" ref="{{ svModalRef }}" data-vsrc="{{ tab.card.video }}" controls="{{ true }}" autoPlay="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000"></video>
               </sc-if>
@@ -907,7 +913,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
   <section data-homesec="1" id="intro" data-seckey="intro" data-screen-label="00 Intro" data-introphase="{{ introPhase }}" data-introleave="{{ introLeave }}" data-introfall="{{ introFall }}" style="position:relative;height:calc(var(--vh,100dvh) - var(--headh,76px));background:#000;overflow:hidden;isolation:isolate">
     <canvas data-introstars="1" aria-hidden="true" style="position:fixed;top:0;left:50%;width:var(--framew,100%);height:var(--vh,100dvh);transform:translateX(-50%);z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease"></canvas>
     <div data-ttl="{{ ttlState }}" aria-live="polite" style="position:absolute;inset:0;z-index:3;display:{{ ttlDisp }};flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 var(--margin,20px);text-align:center;pointer-events:none">
-      <h2 style="margin:0;font-family:Karantina;font-weight:700;font-size:var(--ttlfs,min(9vw,13vh));line-height:.95;letter-spacing:1px;color:var(--text)"><span data-ttlline="1" style="display:block">EVERY GREAT IDEA</span><span data-ttlline="2" style="display:block;color:var(--accent)">STARTS WITH A LEAP.</span></h2>
+      <h2 style="margin:0;font-family:Karantina;font-weight:700;font-size:var(--ttlfs,min(9vw,13dvh));line-height:.95;letter-spacing:1px;color:var(--text)"><span data-ttlline="1" style="display:block">EVERY GREAT IDEA</span><span data-ttlline="2" style="display:block;color:var(--accent)">STARTS WITH A LEAP.</span></h2>
       <span data-ttlsub="1" style="font-family:JetBrains Mono;font-size:var(--ttlsubfs,clamp(10px,1vw,13px));letter-spacing:.22em;color:rgba(255,255,255,.65)"><span style="display:var(--ttlblk,inline)">SOME LAND BETTER</span> <span style="display:var(--ttlblk,inline)">THAN OTHERS.</span></span>
     </div>
     <div data-cartoon="{{ cartoonIdx }}" aria-live="polite" style="position:absolute;left:var(--cartl,calc(50% + (var(--vh,100dvh) - var(--headh,76px)) * .07));top:var(--cartt,calc(40px + (var(--vh,100dvh) - var(--headh,76px)) * .2));width:0;height:0;z-index:7;pointer-events:none;display:{{ cartoonDisp }}">
@@ -963,7 +969,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
       <span data-poofx="1" aria-hidden="true" style="position:absolute;left:50%;top:54%;width:8%;aspect-ratio:1;z-index:6;border-radius:50%;background:#fff;pointer-events:none;--dx:0%;--dy:-62%;transform:translate(-50%,-50%) scale(0);animation:poofBit .75s cubic-bezier(.2,.7,.3,1) .38s both"></span>
       <span data-poofx="1" aria-hidden="true" style="position:absolute;left:50%;top:54%;width:6%;aspect-ratio:1;z-index:6;border-radius:50%;background:#fff;pointer-events:none;--dx:0%;--dy:60%;transform:translate(-50%,-50%) scale(0);animation:poofBit .75s cubic-bezier(.2,.7,.3,1) .38s both"></span>
     </div>
-    <div data-energy="1" aria-hidden="true" style="position:absolute;left:var(--enl,calc(50% + min(26vh, 20vw)));top:var(--ent,22%);height:var(--enh,46%);width:var(--enw,40px);z-index:5;pointer-events:none;opacity:0;transform:translateX(12px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;align-items:center;gap:10px">
+    <div data-energy="1" aria-hidden="true" style="position:absolute;left:var(--enl,calc(50% + min(26dvh, 20vw)));top:var(--ent,22%);height:var(--enh,46%);width:var(--enw,40px);z-index:5;pointer-events:none;opacity:0;transform:translateX(12px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;align-items:center;gap:10px">
       <span style="font-family:JetBrains Mono;font-size:var(--font-meta,9px);letter-spacing:.22em;color:rgba(255,255,255,.7)">ENERGY</span>
       <div style="position:relative;flex:1 1 auto;width:40px">
         <div style="position:absolute;inset:0;clip-path:polygon(0 0, 100% 0, 50% 100%);background:rgba(255,255,255,.08)"></div>
@@ -1011,7 +1017,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
     </div>
     <button data-introskip="1" onClick="{{ introSkip }}" style="position:fixed;top:24px;right:calc(50% - var(--framew,100%) / 2 + 24px);z-index:160;opacity:{{ introUiOp }};pointer-events:{{ introUiPe }};transition:opacity .8s ease,color .3s;display:{{ introUiDisp }};background:transparent;border:none;padding:6px 2px;font-family:JetBrains Mono;font-size:var(--font-meta,11px);letter-spacing:.22em;color:#fff;cursor:pointer;transition:color .3s" style-hover="color:var(--accent)">SKIP ›</button>
     <div data-skipfx="{{ skipFx }}" aria-live="polite" style="position:absolute;inset:0;z-index:60;display:{{ skipDisp }};align-items:center;justify-content:center;background:#000;opacity:0;transition:opacity .6s ease;pointer-events:none">
-      <span style="font-family:Karantina;font-weight:700;font-size:min(8vw,12vh);letter-spacing:1px;color:var(--text)">OK, MOVING ON...</span>
+      <span style="font-family:Karantina;font-weight:700;font-size:min(8vw,12dvh);letter-spacing:1px;color:var(--text)">OK, MOVING ON...</span>
     </div>
     <div data-introhint="1" aria-hidden="true" style="position:absolute;left:50%;bottom:var(--introhintb,40px);transform:translateX(-50%);z-index:50;opacity:{{ introHintOp }};pointer-events:none;transition:opacity .8s ease;display:flex;align-items:flex-end;justify-content:center;background:transparent;border:none;padding:8px">
       <span style="display:var(--intromouse,block);position:relative;width:26px;height:40px"><svg viewBox="0 0 26 40" fill="none" stroke="#f5f5f5" stroke-width="2.25" style="position:absolute;inset:0;width:100%;height:100%"><rect x="1.125" y="1.125" width="23.75" height="37.75" rx="12.8"></rect></svg><span data-k3anim="1" style="position:absolute;left:50%;top:9px;width:4.25px;height:8px;margin-left:-2.125px;border-radius:2.125px;background:#f5f5f5;display:block;animation:k3Wheel 1.6s ease-in-out infinite"></span></span>
@@ -1423,7 +1429,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
           <span style="position:absolute;left:8px;right:8px;top:17px;height:1px;background:var(--text);transform:rotate(-45deg)"></span>
         </button>
         <sc-if value="{{ tsPop.hasVideo }}" hint-placeholder-val="{{ false }}">
-          <video data-tsvid="1" data-vsrc="{{ tsPop.video }}" controls="{{ true }}" muted="{{ true }}" preload="metadata" playsInline="{{ true }}" style="width:100%;max-height:60vh;background:#000;border-radius:6px"></video>
+          <video data-tsvid="1" data-vsrc="{{ tsPop.video }}" controls="{{ true }}" muted="{{ true }}" preload="metadata" playsInline="{{ true }}" style="width:100%;max-height:60dvh;background:#000;border-radius:6px"></video>
         </sc-if>
         <p style="display:{{ tsPop.quoteDisplay }};margin:0;font-family:Outfit;font-weight:500;font-size:clamp(17px,1.4vw,22px);line-height:1.45;letter-spacing:-.015em;color:var(--text);white-space:pre-line">{{ tsPop.quote }}</p>
         <div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:18px">
@@ -1534,7 +1540,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
     <div style="display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));column-gap:var(--gutter,24px);padding:0 var(--margin,80px);height:100%;box-sizing:border-box">
       <div data-pmedia="1" style="grid-column:var(--pstack,1 / 7);margin-left:calc(var(--margin,80px) * -1);position:relative;min-height:0;overflow:hidden">
         <div data-ringviz="1" aria-hidden="false" style="position:absolute;inset:0;z-index:3;display:none;background:radial-gradient(120% 90% at 55% 45%,#141414 0%,#0b0b0b 60%,#0b0b0b 100%);overflow:hidden">
-          <div style="position:absolute;left:var(--rzx,58%);top:var(--rzy,46%);width:var(--rzw,min(70%,calc(100% - 80px),70vh));aspect-ratio:1;transform:translate(-50%,-50%)"><svg viewBox="-40 -40 480 480" role="img" aria-label="A 24-hour day: sleep, tasks, work and family, with 15 minutes left for a workout" style="width:100%;height:100%;overflow:visible">
+          <div style="position:absolute;left:var(--rzx,58%);top:var(--rzy,46%);width:var(--rzw,min(70%,calc(100% - 80px),70dvh));aspect-ratio:1;transform:translate(-50%,-50%)"><svg viewBox="-40 -40 480 480" role="img" aria-label="A 24-hour day: sleep, tasks, work and family, with 15 minutes left for a workout" style="width:100%;height:100%;overflow:visible">
   <defs><mask id="rz-mask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="480" height="480"><rect x="-40" y="-40" width="480" height="480" fill="#000"/><g fill="none" stroke="#fff" stroke-width="30"><path d="M204.63 82.09 A118 118 0 0 1 305.83 252.19"/><path d="M301.41 260.33 A118 118 0 0 1 237.93 311.74"/><path d="M229.05 314.37 A118 118 0 0 1 91.58 153.42"/><path d="M95.57 145.06 A118 118 0 0 1 167.97 86.43"/></g></mask></defs>
   <g fill="none" stroke-width="30" stroke-linecap="butt"><path d="M204.63 82.09 A118 118 0 0 1 305.83 252.19" stroke="#383838"/><path data-rzlit="0" d="M204.63 82.09 A118 118 0 0 1 305.83 252.19" stroke="#fff" style="opacity:0;animation:rzLit 10s ease-in-out infinite;animation-delay:0s"/><path d="M301.41 260.33 A118 118 0 0 1 237.93 311.74" stroke="#545454"/><path data-rzlit="1" d="M301.41 260.33 A118 118 0 0 1 237.93 311.74" stroke="#fff" style="opacity:0;animation:rzLit 10s ease-in-out infinite;animation-delay:1.4s"/><path d="M229.05 314.37 A118 118 0 0 1 91.58 153.42" stroke="#6a6a6a"/><path data-rzlit="2" d="M229.05 314.37 A118 118 0 0 1 91.58 153.42" stroke="#fff" style="opacity:0;animation:rzLit 10s ease-in-out infinite;animation-delay:2.8s"/><path d="M95.57 145.06 A118 118 0 0 1 167.97 86.43" stroke="#868686"/><path data-rzlit="3" d="M95.57 145.06 A118 118 0 0 1 167.97 86.43" stroke="#fff" style="opacity:0;animation:rzLit 10s ease-in-out infinite;animation-delay:4.199999999999999s"/>
     <path data-rzlime="1" d="M176.98 84.27 A118 118 0 0 1 195.37 82.09" stroke="var(--accent)" style="animation:rzLime 10s ease-in-out infinite"/>
@@ -1601,7 +1607,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
               </div>
               <div style="position:relative;flex:1 1 0;min-height:60px;order:1;border-radius:10px;overflow:hidden;background:#0c0c0c">
                 <div data-ringviz="1" aria-hidden="false" style="position:absolute;inset:0;z-index:3;display:none;background:radial-gradient(120% 90% at 55% 45%,#141414 0%,#0b0b0b 60%,#0b0b0b 100%);overflow:hidden">
-                  <div style="position:absolute;left:var(--rzx,58%);top:var(--rzy,46%);width:var(--rzw,min(70%,calc(100% - 80px),70vh));aspect-ratio:1;transform:translate(-50%,-50%)"><svg viewBox="-40 -40 480 480" role="img" aria-label="A 24-hour day: sleep, tasks, work and family, with 15 minutes left for a workout" style="width:100%;height:100%;overflow:visible">
+                  <div style="position:absolute;left:var(--rzx,58%);top:var(--rzy,46%);width:var(--rzw,min(70%,calc(100% - 80px),70dvh));aspect-ratio:1;transform:translate(-50%,-50%)"><svg viewBox="-40 -40 480 480" role="img" aria-label="A 24-hour day: sleep, tasks, work and family, with 15 minutes left for a workout" style="width:100%;height:100%;overflow:visible">
   <defs><mask id="rz-mask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="480" height="480"><rect x="-40" y="-40" width="480" height="480" fill="#000"/><g fill="none" stroke="#fff" stroke-width="30"><path d="M204.63 82.09 A118 118 0 0 1 305.83 252.19"/><path d="M301.41 260.33 A118 118 0 0 1 237.93 311.74"/><path d="M229.05 314.37 A118 118 0 0 1 91.58 153.42"/><path d="M95.57 145.06 A118 118 0 0 1 167.97 86.43"/></g></mask></defs>
   <g fill="none" stroke-width="30" stroke-linecap="butt"><path d="M204.63 82.09 A118 118 0 0 1 305.83 252.19" stroke="#383838"/><path data-rzlit="0" d="M204.63 82.09 A118 118 0 0 1 305.83 252.19" stroke="#fff" style="opacity:0;animation:rzLit 10s ease-in-out infinite;animation-delay:0s"/><path d="M301.41 260.33 A118 118 0 0 1 237.93 311.74" stroke="#545454"/><path data-rzlit="1" d="M301.41 260.33 A118 118 0 0 1 237.93 311.74" stroke="#fff" style="opacity:0;animation:rzLit 10s ease-in-out infinite;animation-delay:1.4s"/><path d="M229.05 314.37 A118 118 0 0 1 91.58 153.42" stroke="#6a6a6a"/><path data-rzlit="2" d="M229.05 314.37 A118 118 0 0 1 91.58 153.42" stroke="#fff" style="opacity:0;animation:rzLit 10s ease-in-out infinite;animation-delay:2.8s"/><path d="M95.57 145.06 A118 118 0 0 1 167.97 86.43" stroke="#868686"/><path data-rzlit="3" d="M95.57 145.06 A118 118 0 0 1 167.97 86.43" stroke="#fff" style="opacity:0;animation:rzLit 10s ease-in-out infinite;animation-delay:4.199999999999999s"/>
     <path data-rzlime="1" d="M176.98 84.27 A118 118 0 0 1 195.37 82.09" stroke="var(--accent)" style="animation:rzLime 10s ease-in-out infinite"/>
@@ -1904,14 +1910,14 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
     </div>
     <div data-impop="1" onClick="{{ pj.im.pop.close }}" style="position:fixed;inset:0;z-index:300;display:{{ pj.im.pop.disp }};align-items:center;justify-content:center;gap:24px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:syIn .4s ease">
       <button onClick="{{ pj.im.pop.prev }}" aria-label="Previous result" style="flex:0 0 auto;display:{{ pj.im.pop.navDisp }};align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.08);cursor:pointer;padding:0;transition:background .3s" style-hover="background:rgba(255,255,255,.2)"><img src="./icons/left-chevron.svg" alt="" style="width:14px;height:14px;filter:brightness(0) invert(1)" /></button>
-      <div onClick="{{ stopProp }}" style="position:relative;width:min(72vh,76vw);height:min(72vh,76vw);border-radius:10px;overflow:hidden;background:var(--gray);box-shadow:0 30px 80px rgba(0,0,0,.6)">
+      <div onClick="{{ stopProp }}" style="position:relative;width:min(72dvh,76vw);height:min(72dvh,76vw);border-radius:10px;overflow:hidden;background:var(--gray);box-shadow:0 30px 80px rgba(0,0,0,.6)">
         <sc-if value="{{ pj.im.pop.x.prev.isVideo }}" hint-placeholder-val="{{ false }}"><video key="{{ pj.im.pop.x.prevKey }}" data-vsrc="{{ pj.im.pop.x.prev.src }}" data-vposter="{{ pj.im.pop.x.prev.poster }}" muted="{{ true }}" loop="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:{{ pj.im.pop.x.prevAnim }}"></video></sc-if><sc-if value="{{ pj.im.pop.x.prev.isImg }}" hint-placeholder-val="{{ false }}"><img key="{{ pj.im.pop.x.prevKey }}" data-isrc="{{ pj.im.pop.x.prev.src }}" alt="" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:{{ pj.im.pop.x.prevAnim }}" /></sc-if><sc-if value="{{ pj.im.pop.x.cur.isVideo }}" hint-placeholder-val="{{ false }}"><video key="{{ pj.im.pop.x.curKey }}" data-vsrc="{{ pj.im.pop.x.cur.src }}" data-vposter="{{ pj.im.pop.x.cur.poster }}" muted="{{ true }}" loop="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:{{ pj.im.pop.x.anim }}"></video></sc-if><sc-if value="{{ pj.im.pop.x.cur.isImg }}" hint-placeholder-val="{{ false }}"><img key="{{ pj.im.pop.x.curKey }}" data-isrc="{{ pj.im.pop.x.cur.src }}" alt="" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:{{ pj.im.pop.x.anim }}" /></sc-if>
         <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,16,16,.55) 0%,rgba(16,16,16,.2) 35%,rgba(16,16,16,.85) 100%);pointer-events:none"></div>
         <div style="position:relative;height:100%;box-sizing:border-box;padding:48px;display:flex;flex-direction:column;justify-content:space-between">
           <span data-refade="1" style="font-family:Karantina;font-weight:700;font-size:calc(var(--h2) * 2.6);line-height:.85;color:var(--accent);animation:syIn .5s ease both">{{ pj.im.pop.num }}</span>
           <div data-refade="1" style="display:flex;flex-direction:column;gap:16px;animation:syIn .5s ease .1s both">
             <span style="font-family:Karantina;font-weight:700;font-size:var(--h2);line-height:.95;letter-spacing:1px;color:var(--text)">{{ pj.im.pop.title }}</span>
-            <div style="display:flex;flex-direction:column;gap:12px;max-height:34vh;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain"><sc-for list="{{ pj.im.pop.full }}" as="fp" hint-placeholder-count="1"><p style="margin:0;max-width:52ch;font-size:var(--font-body);line-height:1.6;color:rgba(255,255,255,.85);white-space:pre-line"><sc-for list="{{ fp.parts }}" as="pt" hint-placeholder-count="1"><span style="color:{{ pt.color }};font-weight:{{ pt.weight }}">{{ pt.text }}</span></sc-for></p></sc-for></div>
+            <div style="display:flex;flex-direction:column;gap:12px;max-height:34dvh;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain"><sc-for list="{{ pj.im.pop.full }}" as="fp" hint-placeholder-count="1"><p style="margin:0;max-width:52ch;font-size:var(--font-body);line-height:1.6;color:rgba(255,255,255,.85);white-space:pre-line"><sc-for list="{{ fp.parts }}" as="pt" hint-placeholder-count="1"><span style="color:{{ pt.color }};font-weight:{{ pt.weight }}">{{ pt.text }}</span></sc-for></p></sc-for></div>
             <div style="display:{{ pj.im.pop.navDisp }};gap:8px;margin-top:8px"><sc-for list="{{ pj.im.pop.dots }}" as="dt" hint-placeholder-count="4"><button onClick="{{ dt.go }}" aria-label="Show result" style="width:{{ dt.w }};height:8px;border-radius:4px;border:none;padding:0;cursor:pointer;background:{{ dt.bg }};transition:width .3s,background .3s"></button></sc-for></div>
           </div>
         </div>
@@ -2770,7 +2776,7 @@ class Component extends DCLogic {
     root.style.setProperty('--pjmouse', d === 'Desktop' && !this.touch ? 'flex' : 'none');
     root.style.setProperty('--pjhand', d === 'Desktop' && !this.touch ? 'none' : 'block');
     root.style.setProperty('--prmob', d === 'Mobile' ? 'flex' : 'none');
-    { const M = d === 'Mobile', T = d === 'Tablet'; const v = { '--gmpad': M ? '20px' : T ? '40px' : '80px', '--gmcols': M ? '3' : '5', '--gmdg': M ? '10px' : T ? '14px' : '24px', '--gmtok': M ? '56px' : T ? '86px' : '88px', '--gmtg': M ? '12px' : '22px', '--gmlab': M ? '7px' : T ? '8px' : '11px', '--gmq': M ? '18px' : T ? '46px' : '36px', '--gmbw': M ? '820px' : 'min(100%, calc((100vh - 200px) * 2.5))', '--gmh2': M ? '28px' : '40px', '--gmh': M ? '44px' : T ? '64px' : 'clamp(56px,5vw,88px)', '--gmtop': M ? '18px' : '32px', '--gmgap': M ? '14px' : '24px', '--gmenddir': M || T ? 'column' : 'row', '--gmintrograd': d === 'Desktop' ? 'block' : 'none' }; root.querySelectorAll('[data-ovsec]').forEach((x) => { if (T) x.setAttribute('data-ovtab', '1'); else x.removeAttribute('data-ovtab'); }); root.style.setProperty('--ovbigclip', T ? 'block' : 'none'); root.style.setProperty('--gmslotup', d === 'Desktop' ? '2px' : d === 'Tablet' ? '4px' : '0px'); root.style.setProperty('--gmbot', d === 'Desktop' ? '30px' : '0px');
+    { const M = d === 'Mobile', T = d === 'Tablet'; const v = { '--gmpad': M ? '20px' : T ? '40px' : '80px', '--gmcols': M ? '3' : '5', '--gmdg': M ? '10px' : T ? '14px' : '24px', '--gmtok': M ? '56px' : T ? '86px' : '88px', '--gmtg': M ? '12px' : '22px', '--gmlab': M ? '7px' : T ? '8px' : '11px', '--gmq': M ? '18px' : T ? '46px' : '36px', '--gmbw': M ? '820px' : 'min(100%, calc((100dvh - 200px) * 2.5))', '--gmh2': M ? '28px' : '40px', '--gmh': M ? '44px' : T ? '64px' : 'clamp(56px,5vw,88px)', '--gmtop': M ? '18px' : '32px', '--gmgap': M ? '14px' : '24px', '--gmenddir': M || T ? 'column' : 'row', '--gmintrograd': d === 'Desktop' ? 'block' : 'none' }; root.querySelectorAll('[data-ovsec]').forEach((x) => { if (T) x.setAttribute('data-ovtab', '1'); else x.removeAttribute('data-ovtab'); }); root.style.setProperty('--ovbigclip', T ? 'block' : 'none'); root.style.setProperty('--gmslotup', d === 'Desktop' ? '2px' : d === 'Tablet' ? '4px' : '0px'); root.style.setProperty('--gmbot', d === 'Desktop' ? '30px' : '0px');
     root.style.setProperty('--gmmissb', d === 'Desktop' ? '40px' : '80px'); root.style.setProperty('--gmscore', d === 'Mobile' ? '56px' : d === 'Tablet' ? '64px' : '80px'); root.style.setProperty('--gmendimg', d === 'Desktop' ? 'block' : 'none'); root.style.setProperty('--gmpop', d === 'Mobile' ? '108px' : d === 'Tablet' ? '144px' : '180px');
     root.style.setProperty('--gmmissw', d === 'Tablet' ? 'calc(5 * (100% - 180px) / 6 + 80px)' : 'min(640px, calc(100% - 80px))');
     { const T2 = d === 'Tablet'; root.style.setProperty('--gmlabdn', T2 ? '6px' : '0px'); root.style.setProperty('--gmlabk', T2 ? '1.6' : '1'); root.style.setProperty('--gmlabpad', T2 ? '.6em 2px' : '.35em 2px'); } root.style.setProperty('--prgamec', T ? 'flex' : 'none'); root.style.setProperty('--prgamet', T ? 'none' : 'flex'); root.style.setProperty('--ovnav1', T ? 'none' : 'flex'); root.style.setProperty('--ovnav2', T ? 'flex' : 'none'); root.style.setProperty('--ovtxtw', T ? 'calc((100% - 100px) / 3 + 20px)' : 'none'); Object.keys(v).forEach((k) => root.style.setProperty(k, v[k])); }
@@ -3288,7 +3294,21 @@ class Component extends DCLogic {
     this._armRaf = requestAnimationFrame(armLoop);
     this._onHdrScroll = () => this._syncSecNav();
     window.addEventListener('scroll', this._onHdrScroll, { passive: true });
-    this._onResize = () => { this.applyAccent(); this.measure(); };
+    // Heights follow the visible area (dvh), so they change when a phone's browser bars slide away, on F11 and in an installed app.
+    // The section that was lined up under the header before the change stays lined up after it.
+    this._lined = null; this._winH = window.innerHeight;
+    this._onLine = () => {
+      if (window.innerHeight !== this._winH) return;
+      this._lineAt = Date.now(); const off = this.headOffset();
+      this._lined = this.sectionEls.find((el) => Math.abs(el.getBoundingClientRect().top - off) < 6) || null;
+    };
+    window.addEventListener('scroll', this._onLine, { passive: true });
+    this._onResize = () => {
+      const el = this._lined, moved = window.innerHeight !== this._winH, still = Date.now() - (this._lineAt || 0) > 150;
+      this._winH = window.innerHeight;
+      this.applyAccent(); this.measure();
+      if (moved && el && still && el.isConnected && !this._gliding) requestAnimationFrame(() => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - this.headOffset(), behavior: 'instant' }));
+    };
     window.addEventListener('resize', this._onResize);
     this._heroSteps = 0;
     this._reelGuard = () => {
@@ -3846,7 +3866,7 @@ class Component extends DCLogic {
         } else line.style.left = 'var(--pfll,80px)';
       }
       if (this.device === 'Mobile') {
-        // mobile: video is the back layer, 50vh minus header tall, pinned to the bottom of the content area
+        // mobile: video is the back layer, 50dvh minus header tall, pinned to the bottom of the content area
         const rs = getComputedStyle(r11);
         const vhRaw = rs.getPropertyValue('--vh').trim();
         const vhPx = vhRaw.endsWith('px') ? parseFloat(vhRaw) : window.innerHeight;
@@ -8163,7 +8183,7 @@ class Component extends DCLogic {
     root.style.setProperty('--rtebfs', d === 'Desktop' ? 'var(--ebfs,14.4px)' : d === 'Tablet' ? '10px' : '8px');
     const sh = root.querySelector('[data-scrollhint]');
     if (sh) sh.style.display = d === 'Desktop' ? 'flex' : 'none';
-    root.style.setProperty('--reelh', d === 'Desktop' ? 'calc(var(--vh,100dvh) - var(--headh,76px))' : d === 'Mobile' ? 'none' : d === 'Tablet' ? '511px' : 'clamp(288px,41vh,624px)');
+    root.style.setProperty('--reelh', d === 'Desktop' ? 'calc(var(--vh,100dvh) - var(--headh,76px))' : d === 'Mobile' ? 'none' : d === 'Tablet' ? '511px' : 'clamp(288px,41dvh,624px)');
     root.style.setProperty('--capdir', narrow ? 'column' : 'row');
     root.style.setProperty('--capalign', narrow ? 'flex-start' : 'flex-end');
     root.style.setProperty('--capgap', narrow ? '6px' : '16px');

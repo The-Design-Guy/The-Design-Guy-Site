@@ -289,8 +289,8 @@ p { margin: 0; }
 .iv-dockBar {
   position: absolute;
   inset-inline: 0;
-  bottom: 0;
-  height: env(safe-area-inset-bottom);
+  bottom: -4px; /* past the screen's edge, so nothing shows in a hairline below the strip on scaled screens */
+  height: calc(env(safe-area-inset-bottom) + 5px);
   background: var(--dk-surface, var(--iv-surface, #111c2c));
   pointer-events: auto;
 }

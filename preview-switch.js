@@ -36,7 +36,7 @@
 .pvstage{position:fixed;inset:0;z-index:100000;background:#2a2a2a;display:none}
 .pvstage.on{display:block}
 .pvdev{position:absolute;left:50%;top:50%;overflow:hidden;background:#000;box-shadow:0 0 0 10px #050505,0 0 0 11px #555,0 24px 80px rgba(0,0,0,.6)}
-.pvframe{position:absolute;border:none;background:#101010}
+.pvframe{clip-path:inset(2px 0);position:absolute;border:none;background:#101010}
 .pvui{position:absolute;left:0;right:0;box-sizing:border-box;font:500 13px/1 'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#e8e8e8;user-select:none;overflow:hidden}
 .pvui svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .pvrow{display:flex;align-items:center;box-sizing:border-box}

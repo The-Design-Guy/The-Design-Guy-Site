@@ -600,8 +600,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Mobile"] [data-exmedia="right"]{--exl:20%;top:14% !important;opacity:.72}
 :is([data-dev="Tablet"],[data-dev="Mobile"]) [data-exmedia="right"]{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 50%),linear-gradient(180deg,transparent 0%,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 50%),linear-gradient(180deg,transparent 0%,#000 18%);mask-composite:intersect}
 :is([data-dev="Tablet"],[data-dev="Mobile"]) [data-imph]{position:absolute;top:40px;right:40px;margin:0;height:calc(44% - 50px)}
-[data-dev="Mobile"] [data-imph]{top:66px;right:20px;height:274px;padding:4px;border-radius:20px}
-[data-dev="Mobile"] [data-imph] > div{border-radius:16px}
+[data-dev="Mobile"] [data-imph]{top:66px;right:20px;height:274px;padding:4px}
 [data-dev="Mobile"] [data-imcard]{padding:12px 14px !important;justify-content:flex-end !important}
 [data-dev="Mobile"] [data-imnum]{position:absolute !important;top:9px;right:12px;font-size:20px !important}
 [data-dev="Mobile"] [data-imtxt] > :first-child{font-size:16px !important;line-height:1.15}
@@ -643,8 +642,8 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Tablet"] [data-screen-label="P8 Client"]:has([data-clslides="1"]) [data-pfit]{text-shadow:0 1px 10px rgba(11,11,11,.85)}
 [data-dev="Tablet"] [data-screen-label="P8 Client"]:has([data-clslides="1"]) [data-pfit] > div:first-child{color:rgba(255,255,255,.82) !important}
 [data-dev="Desktop"] [data-imphone="1"] > div > :is([data-pfit],[data-imph],[data-imgrid]){grid-row:1}
-[data-imph]{grid-column:4 / 7;align-self:end;justify-self:center;box-sizing:border-box;height:min(calc(100% - 232px),39vw,calc(70vw - 480px),720px);margin-bottom:80px;aspect-ratio:375 / 820;padding:7px;border-radius:34px;background:#000;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 30px 70px rgba(0,0,0,.6);position:relative;z-index:2}
-[data-imph] > div{position:relative;width:100%;height:100%;border-radius:27px;overflow:hidden;background:#000}
+[data-imph]{grid-column:4 / 7;align-self:end;justify-self:center;box-sizing:border-box;height:min(calc(100% - 232px),39vw,calc(70vw - 480px),720px);margin-bottom:80px;aspect-ratio:375 / 820;padding:7px;border-radius:14% / 6.4%;background:#000;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 30px 70px rgba(0,0,0,.6);position:relative;z-index:2}
+[data-imph] > div{position:relative;width:100%;height:100%;border-radius:11.8% / 5.2%;overflow:hidden;background:#000}
 [data-imph] img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:opacity .5s ease}
 [data-dev="Desktop"] [data-imphone="1"] [data-pfit] > div:last-child{max-width:45%}
 [data-impic]{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;pointer-events:none}
@@ -686,6 +685,19 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjtags]{max-width:max(340px,calc(100vw - 120px - (100vw - 424px) / 12 - (var(--vh,100dvh) - var(--headh,76px))))}
 html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjtags]{max-width:max(340px,min(50vw - 300px,100vw - 120px - (100vw - 424px) / 12 - (var(--vh,100dvh) - var(--headh,76px))))}
 [data-dev="Desktop"] :is([data-ocmedia],[data-ctmedia]){height:auto !important;top:auto !important;bottom:0 !important;width:min(calc(var(--vh,100dvh) - var(--headh,76px)),calc(100vw - 104px - (100vw - 424px) / 12 - 424px)) !important;aspect-ratio:1 / 1 !important}
+/* tablet held sideways: the menu opens from the button, like on the upright tablet */
+[data-tabwide] [data-navwrap]{display:none !important}
+/* the header's colour runs past the screen's edge, so no page text shows in a hairline above it on scaled screens */
+[data-view] > header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:4px;background:#0b0b0b}
+[data-tabwide] > header nav{margin-left:auto}
+@media (max-height:900px){[data-tabwide] [data-mscroll]{gap:24px !important;padding-top:28px !important;--menufs:36px;--menukidpad:6px}}
+[data-tabwide] #services{--sectop2:20px !important}
+/* ... the flat pictures of the 2D/3D section stand clear of its two buttons */
+[data-dev="Desktop"][data-tabwide] [data-imphone="1"] [data-imph]{align-self:center;margin-bottom:0;height:min(522px,calc(100% - 88px),calc(((100vw - 312px) / 4 + 48px) * 2.187));translate:6px 0}
+@media (max-width:1080px){[data-dev="Desktop"][data-tabwide] [data-imphone="1"] [data-imph]{height:min(450px,calc(100% - 88px))}}
+[data-tabwide] [data-imphone="1"] [data-pfit] > div:first-child{max-width:176px;line-height:1.5}
+[data-tabwide] #proof [data-parallax]{margin-left:-24px}
+[data-dev="Desktop"][data-tabwide] [data-scbox]{--scpad:60px 64px 20px 20px}
 /* tablet held sideways: the closing video is as tall as the section (100dvh less the header and OMNI's strip), the text takes what is left beside it */
 [data-tabwide]{--tnw:min(calc(var(--vh,100dvh) - var(--headh,76px)),calc(100vw - 470px));--tntext:calc(100vw - var(--tnw) - 72px - (100vw - 312px) / 12)}
 [data-dev="Desktop"][data-tabwide] :is([data-ocmedia],[data-ctmedia]){width:var(--tnw) !important}
@@ -2998,12 +3010,13 @@ class Component extends DCLogic {
     });
     root.style.setProperty('--menufootdrop', d === 'Mobile' ? '12px' : '-20px');
     root.style.setProperty('--menufootfs', d === 'Mobile' ? '9px' : '11px');
-    root.style.setProperty('--menuw', d === 'Mobile' ? (this.phoneWide || !cfg.w ? '72%' : (cfg.m + 4 * col + 3 * cfg.g).toFixed(0) + 'px') : d === 'Tablet' ? (cfg.m + 3 * col + 2 * cfg.g).toFixed(0) + 'px' : '300px');
+    root.style.setProperty('--menuw', d === 'Mobile' ? (this.phoneWide || !cfg.w ? '72%' : (cfg.m + 4 * col + 3 * cfg.g).toFixed(0) + 'px') : d === 'Tablet' ? (cfg.m + 3 * col + 2 * cfg.g).toFixed(0) + 'px' 
+      : (() => { const c = (window.innerWidth - 312) / 12, up = 407, n = [3, 4, 5].sort((a, b) => Math.abs(24 + a * c + (a - 1) * 24 - up) - Math.abs(24 + b * c + (b - 1) * 24 - up))[0]; return Math.round(24 + n * c + (n - 1) * 24) + 'px'; })()); // sideways: about as wide as on the upright tablet, up to a column's edge
     root.style.setProperty('--menukidfs', d === 'Mobile' ? Math.max(11.5, Math.min(17, (4 * col + 2 * cfg.g - 26) / 11.9)).toFixed(1) + 'px' : '21px'); root.style.setProperty('--menupr', d === 'Mobile' && !this.phoneWide ? cfg.g + 'px' : 'var(--hpad,24px)'); root.style.setProperty('--menukidpad', d === 'Mobile' ? '6px' : '8px');
     root.style.setProperty('--menufs', d === 'Mobile' ? '34px' : '40px');
     root.style.setProperty('--menuctafs', d === 'Mobile' ? '16px' : '19px');
-    root.style.setProperty('--navdisplay', d === 'Desktop' ? 'flex' : 'none');
-    root.style.setProperty('--burger', d === 'Desktop' ? 'none' : 'flex');
+    root.style.setProperty('--navdisplay', d === 'Desktop' ? 'flex' : 'none'); // a tablet held sideways keeps only LET'S TALK in the header, beside the menu button
+    root.style.setProperty('--burger', d === 'Desktop' && !this.tabWide ? 'none' : 'flex');
     root.style.setProperty('--headh', head.h + 'px');
     root.style.setProperty('--hpad', head.pad + 'px');
     root.style.setProperty('--logofs', head.logo + 'px');
@@ -3020,7 +3033,7 @@ class Component extends DCLogic {
     root.style.setProperty('--h1gapn', '0px');
     root.style.setProperty('--m2align', d === 'Desktop' ? 'center' : 'flex-start');
     root.style.setProperty('--m2justify', d === 'Desktop' ? 'center' : 'space-between');
-    root.style.setProperty('--eyebrowtop', d === 'Desktop' ? '56px' : '0px');
+    root.style.setProperty('--eyebrowtop', d === 'Desktop' && !this.tabWide ? '56px' : '0px');
     root.style.setProperty('--m2bottom', d === 'Desktop' ? '80px' : '0px');
     root.style.setProperty('--m2align', d === 'Desktop' ? 'flex-end' : 'flex-start');
     root.style.setProperty('--m2wrap', d === 'Desktop' ? 'nowrap' : 'wrap');
@@ -3030,7 +3043,7 @@ class Component extends DCLogic {
     root.style.setProperty('--h1just', d === 'Desktop' ? 'center' : 'flex-start');
     root.style.setProperty('--h1shift', d === 'Desktop' ? 'calc(-0.3em + 40px)' : '0px');
     root.style.setProperty('--ebpos', d === 'Desktop' ? 'absolute' : 'static');
-    root.style.setProperty('--m2top2', d === 'Desktop' ? '20px' : '0px');
+    root.style.setProperty('--m2top2', d === 'Desktop' && !this.tabWide ? '20px' : '0px');
     requestAnimationFrame(() => {
       const h1 = root.querySelector('h1');
       const body = root.querySelector('[data-bodyrise]');
@@ -4048,11 +4061,11 @@ class Component extends DCLogic {
         tk.querySelectorAll('[data-ctq]').forEach((p) => { ['position', 'width', 'left', 'top', 'textAlign', 'margin'].forEach((k) => { p.style[k] = ''; }); p.removeAttribute('data-ctq'); });
         if (tk.querySelector('[data-talkbtns]') && tk.querySelector('[data-talkbtns]').style.position) undoTab();
         V('--talkh', 'calc(var(--vh,100dvh) - var(--headh,76px))'); V('--talkov', 'hidden'); V('--talkpad', '0'); V('--talkgh', '100%');
-        V('--talkai', 'center'); V('--talkcolpad', '80px 0 80px calc(var(--col1,110px) + var(--gutter,24px))'); V('--talkhmb', '0px'); V('--talkpm', '40px 0 auto'); V('--talkws', 'nowrap'); V('--talklws', 'pre');
+        V('--talkai', 'center'); V('--talkcolpad', (this.ebTop ?? 80) + 'px 0 80px calc(var(--col1,110px) + var(--gutter,24px))'); V('--talkhmb', '0px'); V('--talkpm', '40px 0 auto'); V('--talkws', 'nowrap'); V('--talklws', 'pre');
         const col = tk.querySelector('[data-talkcol]'), body = tk.querySelector('[data-talkbody]'), btn = col && col.querySelector('a');
         if (col && body && btn) {
           const hmt = parseFloat(tk.style.getPropertyValue('--talkhmt')) || 24;
-          const avail = col.clientHeight - 160 - eb.offsetHeight - hmt - body.offsetHeight - 40 - btn.offsetHeight - 40;
+          const avail = col.clientHeight - (this.ebTop ?? 80) - 80 - eb.offsetHeight - hmt - body.offsetHeight - 40 - btn.offsetHeight - 40;
           const wMax = col.clientWidth - (parseFloat(getComputedStyle(col).paddingLeft) || 0);
           let lo = 40, hi = 400;
           for (let k = 0; k < 16; k++) {
@@ -4272,7 +4285,7 @@ class Component extends DCLogic {
     };
     this._fitMoreT = setInterval(() => {
       this._fitTick();
-      if (this._devTurned) { this._devTurned = false; this._styleReset(); this.applySecOrder(); this.applyAccent(); this.applyTheme(); this._fitTick(); }
+      if (this._devTurned) { this._devTurned = false; this.setState({ turned: (this.state.turned || 0) + 1 }); setTimeout(() => { if (!this.rootRef.current) return; this._styleReset(); this.applySecOrder(); this.applyAccent(); this.applyTheme(); this._fitTick(); }, 0); } // drawn afresh first, some of the template depends on the device
     }, 500);
     window.addEventListener('resize', this._fitSvVid);
     window.addEventListener('resize', this._fitMore);
@@ -5209,7 +5222,7 @@ class Component extends DCLogic {
   // DG OMNI's strip at the bottom of the screen (omni/omni-look.js): sections are laid out above it. On phones the strip is the contact bar, which sections already allow for.
   // the owner's rule: the eyebrow's letters sit as far below the header as the text sits from the screen's sides.
   // Returns the top padding that does it (the line box starts a little above the letters), or null where the rule is not on yet.
-  get ebTop() { return this.device !== 'Desktop' && !this.isProjectView ? this.gridM.m - 4 : null; }
+  get ebTop() { return this.isProjectView ? null : this.tabWide ? 20 : this.device !== 'Desktop' ? this.gridM.m - 4 : null; }
   get dockH() { return this.phoneWide ? 0 : this.device === 'Mobile' ? 26 : 40; } // on phones only the hill around the microphone: the bar itself is --stickyh
   get stageH() { return window.innerHeight - this.dockH; }
   get phoneWide() { return typeof window !== 'undefined' && window.innerWidth > 560 && window.innerWidth <= 1024 && window.innerHeight <= 480 && this.sideways; }
@@ -9266,11 +9279,11 @@ class Component extends DCLogic {
               navTop: items.map((it) => ({ ...it, kids: it.kids.map((k) => ({ ...k, fg: isCur(k) ? 'var(--accent)' : 'rgba(255,255,255,.72)' })), dropDisp: it.kids.length ? 'flex' : 'none' })),
               menuN: String(items.length),
               navMenu: items.map((it, i) => {
-                const open = this.state.menuSub === it.href;
+                const open = this.state.menuSub === i; // one list open at a time, whatever items the menu gets
                 return {
                   label: it.label, href: it.href, i: String(i), fg: it.href === curH ? 'var(--accent)' : 'var(--text)',
                   open: open ? 'true' : 'false', expDisp: it.kids.length ? 'flex' : 'none', expLabel: (open ? 'Close ' : 'Open ') + it.label + ' list',
-                  toggle: () => this.setState({ menuSub: open ? null : it.href }),
+                  toggle: () => this.setState({ menuSub: open ? null : i }),
                   kids: it.kids.map((k) => {
                     const on = isCur(k), vis = k.tab == null && (this.state.navVisited || []).includes(k.href);
                     return { label: cap(k.label), href: k.href, go: () => { k.go(); this.closeMenuAnimated(); }, fg: on ? 'var(--accent)' : 'rgba(255,255,255,.72)',

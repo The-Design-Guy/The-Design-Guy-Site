@@ -348,6 +348,7 @@ html[data-vwbar="hide"]::-webkit-scrollbar,html[data-vwbar="hide"] body::-webkit
 [data-view] > #intro{--vh:100dvh}
 /* DG OMNI: on phones its dock carries the contact buttons (omni/omni.js); the bar itself stays in the page for its height */
 html[data-omni-on] [data-stickybar]{visibility:hidden}
+html[data-omni-on] [data-view]:not([data-dev="Mobile"]) [data-footbase]{display:none !important}
 #services[data-svtight]{--svebmb:28px;--svtabmb:26px;--svchipsbottom:56px;--svrmb:56px;--svrows:minmax(0,1fr)}
 #services:is([data-svtight="2"],[data-svtight="3"],[data-svtight="4"]){--sectop2:48px;--svebmb:24px;--svtabmb:22px;--svh3m:0 0 12px;--svpm:0 0 16px;--svtabpad:10px 7px}
 #services:is([data-svtight="3"],[data-svtight="4"]){--sectop2:28px;--svchipsbottom:48px;--svrmb:48px;--svebmb:22px;--svpmax:none;--svtabgap:0px;--svtabwrap:nowrap;--svtabpad:10px 5px}
@@ -355,7 +356,7 @@ html[data-omni-on] [data-stickybar]{visibility:hidden}
 #services[data-svtight="4"]{--svpm:0 0 4px}
 #services[data-svtight="4"][data-svclip]{--svmoredisp:block}
 #services[data-svtight] [data-svbox]{aspect-ratio:auto !important;flex:0 1 453px !important}
-[data-view]:not([data-dev="Mobile"]) > [data-footer]{padding-bottom:40px !important}
+[data-view]:not([data-dev="Mobile"]) > [data-footer]{padding-bottom:100px !important}
 [data-intro="wave"] [data-stickybar],[data-view]:has(> header[data-hdrintro="1"]) [data-stickybar]{display:none !important}
 /* "this screen opens" sign: rings that run inward to a dot, on every screen whose 3D was not opened yet (the hand or arrow taps on the next one) */
 @keyframes scInward{0%{transform:scale(1);opacity:0}25%{opacity:1}100%{transform:scale(.24);opacity:0}}
@@ -2039,7 +2040,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
           </div>
         </sc-for>
       </div>
-      <div style="grid-column:var(--pstack,2 / 13);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:24px;padding-bottom:var(--ftpb,0px);border-top:1px solid var(--line)">
+      <div data-footbase="1" style="grid-column:var(--pstack,2 / 13);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:24px;padding-bottom:var(--ftpb,0px);border-top:1px solid var(--line)">
         <span style="font-family:JetBrains Mono;font-size:var(--font-meta,11px);letter-spacing:.16em;color:rgba(255,255,255,.45)">© 2026 ROYI BERKOVITZ · BALA CYNWYD, PA</span>
         <div style="display:flex;align-items:center;gap:10px">
           <a href="https://www.linkedin.com/in/royi-berkovitz/" target="_blank" rel="noopener" aria-label="LinkedIn" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;transition:border-color .3s,background .3s" style-hover="border-color:var(--accent);background:#161616"><img src="./icons/linkedin.svg" alt="" style="width:15px;height:15px;filter:invert(1)" /></a>

@@ -796,10 +796,13 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 /* computer, tall cards: the button is never narrower than its words */
 [data-dev="Desktop"]:not([data-tabwide]) #testimonials [data-tsrow] [data-tsmore]{letter-spacing:.05em;min-width:min-content;z-index:8}
 [data-dev="Desktop"]:not([data-tabwide]) #testimonials [data-tsrow] [data-tsmore][data-vid="1"]{min-width:max-content}
+@media (max-height:880px){[data-dev="Desktop"]:not([data-tabwide]) #testimonials [data-tsrow] [data-wa]{letter-spacing:.02em !important;gap:5px !important}}
 @media (max-height:740px){[data-dev="Desktop"]:not([data-tabwide]) #testimonials [data-tsrow] > [data-reveal]{--bodyfs:13px}
 [data-dev="Desktop"]:not([data-tabwide]) #testimonials [data-tsrow] [data-title]{font-size:15px !important;line-height:1.2}
 [data-dev="Desktop"]:not([data-tabwide]) #testimonials [data-tsrow] [data-title] ~ :is(span,a){letter-spacing:.02em !important;gap:4px !important}
-[data-dev="Desktop"]:not([data-tabwide]) #testimonials [data-tsrow] [data-title] ~ span[aria-hidden]{display:none !important}}
+[data-dev="Desktop"]:not([data-tabwide]) #testimonials [data-tsrow] [data-title] ~ span[aria-hidden]{display:none !important}
+[data-dev="Desktop"]:not([data-tabwide]) #testimonials [data-tsrow] [data-title] ~ a[data-wa]{letter-spacing:-.04em !important;gap:3px !important}
+[data-dev="Desktop"]:not([data-tabwide]) #testimonials [data-tsrow] [data-wa] img{width:17px !important;height:17px !important}}
 /* a low tablet held sideways or a low desktop window: the testimonial cards give their spare room to the quote */
 @media (max-height:740px){[data-dev="Desktop"] #testimonials [data-tsrow] > [data-reveal]{--tscardpad:18px 20px 22px;gap:10px !important}
 [data-dev="Desktop"] #testimonials [data-tsrow] > [data-reveal] > div:has(> [data-tsq]){gap:10px !important;overflow:visible !important}

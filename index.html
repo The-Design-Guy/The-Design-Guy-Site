@@ -707,6 +707,9 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 [data-tabwide][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-pfit]{grid-column:8 / 12 !important}
 [data-tabwide][data-pjid="the-15-project"] :is([data-screen-label="P4 System"],[data-screen-label="P6 Experience"],[data-screen-label="P7 Impact"]) [data-pfit]{grid-column:2 / 7 !important}
 [data-tabwide][data-pjid="the-15-project"] [data-screen-label="P8 Client"] [data-pfit]{grid-column:9 / 12 !important}
+/* the text stands 40px under the title (33 + the air above its letters), the buttons stay at the bottom */
+[data-tabwide][data-pjid="the-15-project"] [data-screen-label="P9 Outcome"] [data-pfit] > h2 + div{flex:1 1 auto;margin-top:33px !important;padding-top:0 !important}
+[data-tabwide][data-pjid="the-15-project"] [data-screen-label="P9 Outcome"] [data-ocbtns]{margin-top:auto !important}
 [data-tabwide][data-pjid="the-15-project"] [data-screen-label="P9 Outcome"] [data-pfit]{grid-column:2 / 6 !important;max-width:calc(100vw - var(--tnw) - var(--col1,67px) - 68px) !important}
 [data-tabwide][data-pjid="the-15-project"] [data-imphone="1"] [data-imph]{justify-self:end;translate:none;height:min(600px,calc(100% - 88px),calc((3 * var(--col1,67px) + var(--imtrim,13px)) * 2.187)) !important}
 @media (min-height:790px){[data-tabwide][data-pjid="the-15-project"]{--imtrim:0px}}

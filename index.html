@@ -686,6 +686,10 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 [data-view] > header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:4px;background:#0b0b0b}
 [data-tabwide] > header nav{margin-left:auto}
 @media (max-height:900px){[data-tabwide] [data-mscroll]{gap:24px !important;padding-top:28px !important;--menufs:36px;--menukidpad:6px}}
+/* "Not your typical designer." fills its section: almost twice the normal headline, smaller only where the screen is too low for four lines */
+[data-dev="Desktop"] #about{--abtop:155px}
+[data-tabwide] #about{--abtop:56px}
+[data-dev="Desktop"] #about h1{font-size:min(calc(1.9 * var(--h1)),calc((var(--vh,100dvh) - var(--headh,76px) - var(--abtop) - 28px) / 3.7)) !important;line-height:.92 !important}
 [data-tabwide] #services{--sectop2:20px !important}
 [data-tabwide] #services{--svtabwrap:nowrap;--svtabpad:12px 6px}
 [data-tabwide] #services [data-tab]{letter-spacing:.08em !important}
@@ -3041,7 +3045,7 @@ class Component extends DCLogic {
     root.style.setProperty('--maxw', '100%');
     root.style.setProperty('--h1max', d === 'Desktop' ? '8ch' : '20ch');
     root.style.setProperty('--h1lh', d === 'Desktop' ? '0.9' : '1.02');
-    root.style.setProperty('--h1gap1', this.tabWide ? '0px' : d === 'Desktop' ? '-18px' : d === 'Tablet' ? '-16px' : '-4px');
+    root.style.setProperty('--h1gap1', d === 'Desktop' ? '0px' : d === 'Tablet' ? '-16px' : '-4px');
     root.style.setProperty('--h1gapn', '0px');
     root.style.setProperty('--m2align', d === 'Desktop' ? 'center' : 'flex-start');
     root.style.setProperty('--m2justify', this.tabWide ? 'flex-start' : d === 'Desktop' ? 'center' : 'space-between');
@@ -3052,9 +3056,9 @@ class Component extends DCLogic {
     root.style.setProperty('--h1basis', d === 'Mobile' ? '100%' : 'auto');
     root.style.setProperty('--h1indent', d === 'Desktop' && !this.tabWide ? 'calc((100% - 11 * var(--gutter)) / 12 + var(--gutter))' : '0px');
     root.style.setProperty('--h1my', '0');
-    root.style.setProperty('--h1just', d === 'Desktop' && !this.tabWide ? 'center' : 'flex-start');
-    root.style.setProperty('--h1shift', d === 'Desktop' && !this.tabWide ? 'calc(-0.3em + 40px)' : '0px');
-    root.style.setProperty('--ebpos', d === 'Desktop' && !this.tabWide ? 'absolute' : 'static');
+    root.style.setProperty('--h1just', 'flex-start');
+    root.style.setProperty('--h1shift', '0px');
+    root.style.setProperty('--ebpos', 'static');
     root.style.setProperty('--m2top2', d === 'Desktop' && !this.tabWide ? '20px' : '0px');
     requestAnimationFrame(() => {
       const h1 = root.querySelector('h1');
@@ -4288,6 +4292,12 @@ class Component extends DCLogic {
           const secA = bd.closest('section');
           const scA = secA ? (secA.getBoundingClientRect().width / (secA.offsetWidth || 1) || 1) : 1;
           if (ps.length) {
+            const h1D = !this.tabWide && lmA.offsetParent && secA && secA.querySelector('h1');
+            if (h1D) {
+              // desktop: LEARN MORE stands on the last line of the title, whatever the screen's height (60 = how far it rises in its opening movement)
+              const want = (secA.getBoundingClientRect().bottom - h1D.getBoundingClientRect().bottom) / scA + 0.14 * parseFloat(getComputedStyle(h1D).fontSize) - 60;
+              if (Math.abs((parseFloat(getComputedStyle(lmA).bottom) || 0) - want) > 0.5) lmA.style.bottom = want.toFixed(1) + 'px';
+            }
             const offY = (el) => { const t = getComputedStyle(el).transform; return t && t !== 'none' ? new DOMMatrix(t).m42 * scA : 0; };
             const gapA = ((lmA.getBoundingClientRect().top - offY(lmA)) - (ps[ps.length - 1].getBoundingClientRect().bottom - offY(bd))) / scA;
             const h1A = this.tabWide && lmA.offsetParent && secA.querySelector('h1');
@@ -8468,7 +8478,7 @@ class Component extends DCLogic {
       m: (() => {
         const sc = (this.pages[0].sections || []).find((x) => x.id === 'manifesto') || {};
         const paras = Array.isArray(sc.paras) ? sc.paras : String(sc.body || '').split(/\n{2,}/).filter((t) => t.trim().length);
-        const src = String(sc.headline || '').replace(this.tabWide ? /\u200B/g : '', '').trim().split(/\s+/); // tablet held sideways: no blank first line, the title sits right under the eyebrow
+        const src = String(sc.headline || '').replace(this.device === 'Desktop' ? /\u200B/g : '', '').trim().split(/\s+/); // desktop and tablet held sideways: no blank first line, the title sits right under the eyebrow
         const lines = src.map((ln, i) => {
           const t = this.splitTitle(ln, sc.accent);
           // trailing punctuation joins the accent run

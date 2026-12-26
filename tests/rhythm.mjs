@@ -1,6 +1,7 @@
 // The owner's standing rule, on every page and in every section, in a real browser (Playwright):
 // 1. the eyebrow's letters start at one distance below the header (sideways tablet 60, computer 84 or 44 in a low window, upright tablet 40, phone 20)
 // 2. the title's letters start at one distance below the eyebrow everywhere (31)
+// 2b. running text above a button row stands 40 below its title (computer and tablet; less only in a very low window)
 // 3. LET'S TALK ends at one distance above the bottom of its section everywhere (100; 72 on a computer or a sideways tablet no taller than 740), and no text runs into it
 // The one exception is the client section on a phone or an upright tablet: its picture comes first, so only rule 2 applies.
 // Run: node tests/rhythm.mjs [WxH ...]   (REACT_DIR=<node_modules> serves React from disk, CHROME=<path> picks the browser)
@@ -35,6 +36,7 @@ const run = async ([w, h], hash) => {
     const seen = await page.evaluate((k) => { const s = document.querySelectorAll('[data-homesec],[data-projsec]')[k]; if (!s.offsetHeight || s.id === 'intro') return false; scrollTo({ top: s.getBoundingClientRect().top + scrollY - document.querySelector('[data-view] > header').offsetHeight, behavior: 'instant' }); return true; }, k);
     if (!seen) continue;
     await page.waitForTimeout(1700);
+    await page.waitForFunction(() => !document.querySelector('[data-view] [data-entering="1"]'), null, { timeout: 6000 }).catch(() => {}); // the entrance is over
     const m = await page.evaluate((k) => {
       const s = document.querySelectorAll('[data-homesec],[data-projsec]')[k], T = s.getBoundingClientRect();
       const cv = document.createElement('canvas').getContext('2d');
@@ -50,6 +52,8 @@ const run = async ([w, h], hash) => {
       const out = { name: s.id || s.dataset.screenLabel || s.dataset.seckey };
       const eb = [...s.querySelectorAll('[data-eb]')].find((e) => e.offsetHeight);
       if (eb) { const e = ink(eb); out.top = e[0] - T.top; const h = [...s.querySelectorAll('h1,h2')].find((x) => x.offsetHeight && (eb.compareDocumentPosition(x) & 4)); if (h) { out.title = ink(h)[0] - e[1]; out.lines = Math.round((e[1] - e[0]) / 8); out.wrap = eb.offsetHeight > 2 * parseFloat(getComputedStyle(eb).fontSize); } }
+      const run = [...s.querySelectorAll('[data-btmtext]')].find((e) => e.offsetHeight), hd = [...s.querySelectorAll('h1,h2')].filter((x) => x.offsetHeight).pop();
+      if (run && hd) out.under = ink(run.querySelector('p') || run)[0] - ink(hd)[1];
       const row = [...s.querySelectorAll('[data-btmrow]')].find((e) => e.offsetHeight), a = row && row.querySelector('a');
       if (a) {
         const r = a.getBoundingClientRect(); out.btn = T.bottom - r.bottom; out.textGap = 1e9;
@@ -64,6 +68,7 @@ const run = async ([w, h], hash) => {
     if (m.title != null && Math.abs(m.title - TITLE) > 2) bad.push(`${at}: title ${m.title.toFixed(1)} below the eyebrow, not ${TITLE}`);
     if (m.wrap) bad.push(`${at}: the eyebrow takes two lines, so the title starts lower than in the other sections`);
     if (m.btn != null && Math.abs(m.btn - BUTTON) > 2) bad.push(`${at}: LET'S TALK ${m.btn.toFixed(1)} above the bottom, not ${BUTTON}`);
+    if (m.under != null && w > 560 && (m.under > 42 || m.under < (h <= 660 ? 22 : 38))) bad.push(`${at}: text ${m.under.toFixed(1)} under its title, not 40`);
     if (m.textGap < 12) bad.push(`${at}: text ${m.textGap.toFixed(1)} above LET'S TALK`);
   }
   await page.context().close();

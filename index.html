@@ -1543,7 +1543,7 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
       <div data-reveal="1" data-talkcol="1" style="margin-left:var(--talkml,0px);width:var(--talkw,auto);max-width:var(--talkw,none);display:flex;flex-direction:column;align-items:flex-start;min-height:0;height:var(--talkgh,auto);box-sizing:border-box;padding:var(--talkcolpad,0)">
         <div data-eb="1" data-talkeb="1" style="font-family:JetBrains Mono;font-size:12px;letter-spacing:.24em;color:var(--blue);margin:0;white-space:pre-line">{{ ct.eyebrow }}</div>
         <h2 data-talkh="1" style="font-family:Karantina;font-weight:700;font-size:var(--talkfs,var(--font-h2));line-height:var(--h1lh,1.02);letter-spacing:1px;margin:var(--ttlgap,20px) 0 var(--talkhmb,30px);text-wrap:balance;white-space:var(--talkws,normal)"><sc-for list="{{ ct.lines }}" as="ln" hint-placeholder-count="1"><span style="display:block;white-space:var(--talklws,pre-wrap)">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
-        <div data-talkbody="1" style="display:flex;flex-direction:column;gap:14px;margin:var(--talkpm,0 0 36px);max-width:44ch"><sc-for list="{{ ct.paras }}" as="para" hint-placeholder-count="1"><p style="margin:0;white-space:pre-wrap;font-size:var(--bodyfs,clamp(14px,1.05vw,18px));color:rgba(255,255,255,.66)"><sc-for list="{{ para.parts }}" as="pt" hint-placeholder-count="1"><span style="color:{{ pt.color }};font-weight:{{ pt.weight }}">{{ pt.text }}</span></sc-for></p></sc-for></div>
+        <div data-talkbody="1" data-btmtext="1" style="display:flex;flex-direction:column;gap:14px;margin:var(--talkpm,0 0 36px);max-width:44ch"><sc-for list="{{ ct.paras }}" as="para" hint-placeholder-count="1"><p style="margin:0;white-space:pre-wrap;font-size:var(--bodyfs,clamp(14px,1.05vw,18px));color:rgba(255,255,255,.66)"><sc-for list="{{ para.parts }}" as="pt" hint-placeholder-count="1"><span style="color:{{ pt.color }};font-weight:{{ pt.weight }}">{{ pt.text }}</span></sc-for></p></sc-for></div>
         <div data-btmrow="1" data-talkbtns="1" style="display:flex;align-items:center;flex-wrap:wrap;gap:24px"><a href="mailto:the.guy@the-design-guy.com" style="display:inline-block;background:var(--blue);color:#000;border:1.5px solid var(--blue);font-family:Outfit;font-weight:800;font-size:var(--pfbfs,13px);letter-spacing:var(--pfbls,.12em);padding:var(--pfbpad,15px 26px);border-radius:5px;text-decoration:none;transition:background .3s,color .3s,border-color .3s" style-hover="background:transparent;color:var(--accent);border-color:var(--accent)">LET'S TALK</a><button data-sharebtn="1" onClick="{{ shareSite }}" style="display:var(--shdisp,inline-flex);text-align:left;line-height:1.35;align-items:center;gap:var(--shgap,10px);background:transparent;color:#fff;border:1.5px solid transparent;font-family:Outfit;font-weight:800;font-size:var(--shfs,var(--pfbfs,13px));letter-spacing:var(--shls,var(--pfbls,.12em));padding:var(--shpad,var(--pfbpad,15px 26px));border-radius:5px;cursor:pointer;transition:color .3s" style-hover="color:var(--accent)">{{ shareL1 }}<br style="display:var(--shbr,none)" /> {{ shareL2 }}<span data-wtsarr="1" aria-hidden="true" style="display:var(--sharrd,block);vertical-align:middle;margin-left:var(--sharrml,0px);width:12px;height:12px;background:currentColor;-webkit-mask:url(./icons/right-chevron.svg) no-repeat center / contain;mask:url(./icons/right-chevron.svg) no-repeat center / contain;transition:transform .3s ease"></span></button></div>
       </div>
       <div aria-hidden="true" data-talkgrad="1" data-keepgrad="1" style="display:none;position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,16,16,.96) 0%,rgba(16,16,16,.75) calc(var(--tgstop,48.8%) * .55),rgba(16,16,16,0) var(--tgstop,48.8%))"></div>
@@ -5294,7 +5294,7 @@ class Component extends DCLogic {
   }
   rhythm() {
     const root = this.rootRef.current; if (!root) return;
-    const TITLE_GAP = 31, TEXT_GAP = 80;
+    const TITLE_GAP = 31, TEXT_GAP = 40, BTN_AIR = 24;
     const top = (el) => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop + (e === el ? 0 : e.clientTop); return y; }; // layout position: entrance movements don't count
     const px = (v) => Math.round(v * 2) / 2;
     root.querySelectorAll('[data-homesec],[data-projsec]').forEach((sec) => {
@@ -5317,14 +5317,14 @@ class Component extends DCLogic {
       if (btn) {
         const shift = (el, d) => { if (Math.abs(d) < .75) return; el.style.setProperty('top', px((parseFloat(el.style.top) || 0) + d) + 'px', 'important'); };
         shift(row, top(sec) + sec.offsetHeight - this.btnGap - (top(btn) + btn.offsetHeight));
-        // the text above the button goes down with it, but never over its title
-        const tx = sec.querySelector('[data-btmtext]');
-        // upright tablet (owner's rule): the text stands 40px under its title instead, the buttons stay where they are
-        const under = tx && this.device === 'Tablet' && !this.tabWide && [...sec.querySelectorAll('h1,h2')].filter((h) => h.offsetHeight).pop();
-        if (under) {
+        // the running text stands one distance under its title (owner's rule: 40px), the buttons stay where they are; on a low screen it gives way so the button keeps its air
+        const tx = sec.querySelector('[data-btmtext]'), hd = tx && [...sec.querySelectorAll('h1,h2')].filter((h) => h.offsetHeight).pop();
+        if (tx && this.device === 'Mobile') shift(tx, -(parseFloat(tx.style.top) || 0));
+        else if (hd) {
           const p1 = tx.querySelector('p') || tx, ink = (el) => this._inkOf(el, getComputedStyle(el));
-          shift(tx, top(under) + under.offsetHeight - ink(under).bottom + 40 - (top(p1) + ink(p1).top));
-        } else if (tx) shift(tx, this.device === 'Mobile' ? -(parseFloat(tx.style.top) || 0) : Math.max(-(parseFloat(tx.style.top) || 0), top(btn) - TEXT_GAP - (top(tx) + tx.offsetHeight)));
+          const under = top(hd) + hd.offsetHeight - ink(hd).bottom + TEXT_GAP - (top(p1) + ink(p1).top);
+          shift(tx, Math.min(under, Math.max(under - 16, top(btn) - BTN_AIR - (top(tx) + tx.offsetHeight))));
+        }
       }
     });
   }

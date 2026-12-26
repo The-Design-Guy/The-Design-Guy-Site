@@ -79,15 +79,16 @@
   var TV = 420, TVLEN = 780; // ms between two cards, and how long one takes
   var tv = function (card, delay) {
     var line = 'inset(calc(50% - 1.5px) ', opt = { duration: TVLEN, delay: delay, fill: 'backwards' };
+    // the white never reaches the card's own top and bottom edge, and is gone before the card is fully open: on a scaled screen it can leave a thin line there
     var glow = document.createElement('i'); glow.setAttribute('aria-hidden', 'true');
-    glow.style.cssText = 'position:absolute;inset:0;z-index:20;background:#fff;opacity:0;pointer-events:none;border-radius:inherit';
+    glow.style.cssText = 'position:absolute;inset:4px 0;z-index:20;background:#fff;opacity:0;pointer-events:none;border-radius:inherit';
     card.appendChild(glow);
     mark(card, card.animate([
       { offset: 0, clipPath: line + '50%)', easing: 'cubic-bezier(.3,0,.2,1)' },
       { offset: .4, clipPath: line + '0%)' },
       { offset: .48, clipPath: line + '0%)', easing: 'cubic-bezier(.2,.75,.2,1)' },
-      { offset: 1, clipPath: 'inset(calc(0% - 0px) 0%)' }], opt), true);
-    var g = glow.animate([{ offset: 0, opacity: 1 }, { offset: .48, opacity: 1, easing: 'ease-out' }, { offset: .9, opacity: 0 }, { offset: 1, opacity: 0 }], opt);
+      { offset: 1, clipPath: 'inset(calc(0% - 2px) 0%)' }], opt), true);
+    var g = glow.animate([{ offset: 0, opacity: 1 }, { offset: .48, opacity: 1, easing: 'ease-out' }, { offset: .72, opacity: 0 }, { offset: 1, opacity: 0 }], opt);
     g.onfinish = g.oncancel = function () { glow.remove(); };
     card.querySelectorAll('[data-face="front"] [data-title],[data-face="front"] [data-cardkind],[data-face="front"] [data-cardq]').forEach(function (w, i) { come(w, { opacity: 0, translate: '0 14px' }, { duration: 420, delay: delay + TVLEN * .72 + i * 90 }); });
   };

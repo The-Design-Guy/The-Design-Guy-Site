@@ -26,9 +26,11 @@ const fake = () => {
   };
   const Real = window.WebSocket;
   window.WebSocket = function (u) { if (!/fake/.test(u)) return new Real(u); this.readyState = 0; F.sockets.push(this); setTimeout(() => { this.readyState = 1; }, 60); this.sent = 0; this.send = () => { this.sent++; }; this.close = () => { this.readyState = 3; }; };
+  
+  F.part = (t) => { const w = F.sockets.at(-1); w.onmessage({ data: JSON.stringify({ message_type: 'partial_transcript', text: t }) }); }; F.commit = (t) => { const w = F.sockets.at(-1); w.onmessage({ data: JSON.stringify({ message_type: 'committed_transcript', text: t }) }); };
   F.say = (t) => { const w = F.sockets.at(-1); w.onmessage({ data: JSON.stringify({ message_type: 'partial_transcript', text: t }) }); setTimeout(() => w.onmessage && w.onmessage({ data: JSON.stringify({ message_type: 'committed_transcript', text: t }) }), 150); };
-  window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { F.recs.push(this); } stop() { setTimeout(() => this.onend && this.onend()); } abort() {} };
-  F.type = (t) => { const r = F.recs.at(-1); r.onresult({ results: [Object.assign([{ transcript: t }], { isFinal: true })] }); r.onend(); };
+  window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { F.recs.push(this); setTimeout(() => this.onstart && this.onstart()); } stop() { setTimeout(() => this.onend && this.onend()); } abort() {} };
+  F.type = (t) => { const r = F.recs.at(-1); r.onresult({ results: [Object.assign([{ transcript: t }], { isFinal: true })] }); };
 };
 const run = async (name, { voice, viewport = { width: 1440, height: 900 }, touch = false }, steps) => {
   const c = await browser.newContext({ viewport, hasTouch: touch, isMobile: touch }), p = await c.newPage(); p.setDefaultTimeout(15000);
@@ -71,16 +73,25 @@ await run('voice', { voice: true }, async ({ p, phase, pill, open, F, asked }) =
   ok(await F(() => F.live) === 0 && !(await pill()) && !(await open()), 'one press on End closes the microphone');
   ok(asked().every((m, i, a) => !i || m.role !== a[i - 1].role), 'the turns of the conversation alternate');
 });
+await run('pauses', { voice: true }, async ({ p, phase, pill, F, asked }) => {
+  await p.clock.install(); await mic(p); await phase('listening'); await p.waitForFunction(() => F.sockets.length === 1); await p.clock.runFor(200);
+  const say = async (t, wait) => { await F((t) => F.part(t), t); await p.clock.runFor(1000); await F((t) => F.commit(t), t); await p.clock.runFor(wait - 1000); };
+  await say('I run a clinic.', 1400); await say('A small one', 2600); await say('I need a site', 4800);
+  ok(await p.locator('.iv-root').getAttribute('data-phase') === 'listening', 'before 5 seconds of silence it is still the same turn');
+  await p.clock.runFor(300); await phase('thinking'); await p.clock.runFor(1500); await p.waitForTimeout(100);
+  ok(asked().at(-1).text === 'I run a clinic, A small one. I need a site', `after 5 seconds it answers, 1 second is a comma and 2 a full stop: "${asked().at(-1).text}"`);
+});
 await run('quiet', { voice: true }, async ({ p, phase, pill, F }) => {
-  await p.clock.install(); await mic(p); await phase('listening'); await p.clock.runFor(9000); await p.waitForTimeout(100);
-  ok(await F(() => F.live) === 1 && await F(() => F.sockets.every((s) => s.readyState === 3 || !s.onmessage)), 'in silence the connection closes and the microphone stays on');
-  await p.clock.runFor(22000); await p.waitForTimeout(200); ok(await F(() => F.live) === 0 && !(await pill()), 'after 30 quiet seconds the microphone closes');
+  await p.clock.install(); await mic(p); await phase('listening'); await p.waitForFunction(() => F.sockets.length === 1); await p.clock.runFor(9000); await p.waitForTimeout(100);
+  ok(await F(() => F.live) === 1, 'after 9 quiet seconds the microphone is still on');
+  await p.clock.runFor(1500); await p.waitForTimeout(200); ok(await F(() => F.live) === 0 && !(await pill()), 'after 10 it turns itself off');
 });
 for (const touch of [false, true]) await run('browser', { voice: false, touch, ...(touch ? { viewport: { width: 390, height: 844 } } : {}) }, async ({ p, phase, pill, F }) => {
   const at = touch ? 'phone, no voice yet: ' : 'computer, no voice yet: ';
   await mic(p); await phase('listening'); await p.waitForFunction(() => F.recs.length === 1); await F(() => F.type('Hello')); await phase('thinking'); await phase('listening');
   await p.waitForFunction(() => F.recs.length === 2); ok(await pill(), at + 'listens again after an answer without a press');
-  await p.waitForTimeout(1600); await F(() => F.recs[1].onend()); await p.waitForFunction(() => F.recs.length === 3); ok(true, at + 'a pause does not end it');
+  await p.waitForTimeout(1600); await F(() => { const r = F.recs[1]; r.onresult({ results: [Object.assign([{ transcript: 'I need' }], { isFinal: true })] }); r.onend(); }); await p.waitForFunction(() => F.recs.length === 3); await F(() => F.recs[2].onresult({ results: [Object.assign([{ transcript: 'a site' }], { isFinal: false })] }));
+  ok(await p.locator('.iv-captions').innerText().then((t) => /^I need.? a site$/.test(t.replace(/\s+/g, ' ').trim())), at + 'when the browser stops after a pause, the same turn goes on');
   if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/omni-b${+touch}.png` });
   await p.keyboard.press('Escape'); await p.waitForTimeout(500); ok(await F(() => F.live) === 0 && !(await pill()), at + 'Esc ends it');
 });

@@ -10,6 +10,13 @@
   const GREETING = "Hi, how are you? What's your name?"; // same text as in api/_lib/omni.mjs
   const ENTER_AFTER = 3000; // after the intro was watched or skipped
   const GREET_AFTER = 1700; // after the microphone landed
+  /* How long a visitor is silent, in ms, and what that means (owner, for every system). All the timing of a conversation is here. */
+  const PAUSE = {
+    comma: 1000,    // then goes on: probably a comma
+    sentence: 2000, // the sentence is finished
+    answer: 5000,   // OMNI answers; talking before that goes on with the same turn
+    off: 10000,     // the microphone turns itself off; counted only while OMNI listens, not while it thinks or speaks
+  };
   const BLUE = '#00A6F4', VIOLET = '#B79CFF';
   const touch = matchMedia('(hover: none)').matches || window.name === 'dg-preview-touch';
   const store = { get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} } };
@@ -142,7 +149,7 @@
   // ElevenLabs, as in Work Hub: the microphone goes straight there, with a single-use address. Nothing is recorded.
   // It is connected only while someone talks; in longer silences the open microphone is just measured here.
   class CloudListener {
-    constructor(h, mic, over) { this.h = h; this.mic = mic; this.final = ''; this.partial = ''; this.done = false; this.queue = over ? [...mic.last] : []; }
+    constructor(h, mic, over) { this.h = h; this.mic = mic; this.done = false; this.queue = over ? [...mic.last] : []; }
     async start() {
       this.mic.sink = (c) => this.queue.push(c); // nothing said while connecting is lost
       const r = await fetch('/api/omni-listen', { method: 'POST' }).catch(() => null);
@@ -150,36 +157,42 @@
       if (this.done) return true;
       if (!url) { this.mic.sink = null; return false; }
       this.h.analyser(this.mic.analyser);
-      const ws = (this.ws = new WebSocket(url));
+      const at = new URL(url); at.searchParams.set('vad_silence_threshold_secs', PAUSE.comma / 1000); // a new piece of text after every pause
+      const ws = (this.ws = new WebSocket(at.href));
       const send = (c) => ws.send(JSON.stringify({ message_type: 'input_audio_chunk', audio_base_64: b64(c), commit: false, sample_rate: 16000 }));
       this.mic.sink = (c) => { if (ws.readyState !== 1) return this.queue.push(c); this.queue.splice(0).forEach(send); send(c); };
       ws.onmessage = (e) => {
         let m; try { m = JSON.parse(e.data); } catch { return; }
-        if (m.message_type === 'partial_transcript') { this.partial = m.text || ''; if (this.partial) this.wait(); this.h.heard(`${this.final} ${this.partial}`.trim(), this.final); }
-        else if (m.message_type === 'committed_transcript') { this.final = `${this.final} ${m.text || ''}`.trim(); this.partial = ''; this.h.heard(this.final, this.final); if (this.final) this.finish(); }
+        if (m.message_type === 'partial_transcript') this.h.words(m.text || '');
+        else if (m.message_type === 'committed_transcript') this.h.words(m.text || '', true);
         else if (m.error || /error$|exceeded$|^rate_limited$/.test(m.message_type || '')) this.finish();
       };
       ws.onclose = ws.onerror = () => this.finish();
-      this.wait();
+      this.h.on();
       return true;
     }
-    wait() { clearTimeout(this.idle); this.idle = setTimeout(() => this.finish(), 8000); }
     finish(deliver = true) {
       if (this.done) return;
-      this.done = true; clearTimeout(this.idle); this.mic.sink = null;
+      this.done = true; this.mic.sink = null;
       if (this.ws) { this.ws.onclose = this.ws.onerror = this.ws.onmessage = null; this.ws.close(); }
-      if (deliver) this.h.done(`${this.final} ${this.partial}`.trim());
+      if (deliver) this.h.done();
     }
   }
   // Without the ElevenLabs voice: the browser's own speech recognition, where it has one.
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   class BrowserListener {
-    constructor(h, mic) { this.h = h; this.mic = mic; this.text = ''; this.done = false; }
+    constructor(h, mic) { this.h = h; this.mic = mic; this.taken = 0; this.done = false; }
     async start() {
       if (!Recognition) return false;
       const rec = (this.rec = new Recognition());
-      rec.lang = messages.length && hebrew(messages[messages.length - 1].text) ? 'he-IL' : 'en-US'; rec.interimResults = true;
-      rec.onresult = (e) => { const all = [...e.results]; this.text = all.map((x) => x[0].transcript).join(''); this.h.heard(this.text, all.filter((x) => x.isFinal).map((x) => x[0].transcript).join('')); };
+      rec.lang = messages.length && hebrew(messages[messages.length - 1].text) ? 'he-IL' : 'en-US'; rec.interimResults = true; rec.continuous = true;
+      rec.onstart = () => this.h.on();
+      rec.onresult = (e) => {
+        const all = [...e.results];
+        for (; this.taken < all.length && all[this.taken].isFinal; this.taken++) this.h.words(all[this.taken][0].transcript, true);
+        const rest = all.slice(this.taken).map((x) => x[0].transcript).join('');
+        if (rest) this.h.words(rest);
+      };
       rec.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') this.h.blocked(); else if (e.error !== 'no-speech' && e.error !== 'aborted') this.h.failed(); };
       rec.onend = () => this.finish();
       rec.start();
@@ -189,8 +202,8 @@
     finish(deliver = true) {
       if (this.done) return;
       this.done = true;
-      try { deliver ? this.rec.stop() : this.rec.abort(); } catch {}
-      if (deliver) this.h.done(this.text.trim());
+      try { this.rec.abort(); } catch {}
+      if (deliver) this.h.done();
     }
   }
 
@@ -206,15 +219,14 @@
   const open = (patch) => { quiet(true); document.documentElement.dataset.omni = 'open'; look.set({ open: true, say: null, note: '', ...patch }); };
   /*
    * talking: a spoken conversation is on. Its microphone stays open through every answer until the visitor ends it (the pill above the
-   * microphone, X, Esc), writes instead, leaves the tab, plays something with sound, or says nothing for QUIET.
+   * microphone, X, Esc), writes instead, leaves the tab, plays something with sound, or is silent for PAUSE.off.
    */
-  const QUIET = 30000;
   let talking = false, mic = null, quietTimer = 0, asked = 0;
-  const silence = (count) => { clearTimeout(quietTimer); if (count) quietTimer = setTimeout(() => { if (look.get().open) { micOff(); look.set({ phase: 'idle', analyser: null, note: 'It was quiet, so I turned the microphone off. Press it to talk again.' }); } else close(); }, QUIET); };
-  const micOff = () => { turn++; talking = false; silence(false); deaf(); if (mic) { mic.close(); mic = null; } look.set({ live: false }); };
+  const silence = (count) => { clearTimeout(quietTimer); if (count) quietTimer = setTimeout(() => { if (look.get().open) { micOff(); look.set({ phase: 'idle', analyser: null, note: 'It was quiet, so I turned the microphone off. Press it to talk again.' }); } else close(); }, PAUSE.off); };
+  const micOff = () => { turn++; talking = false; silence(false); clearTimeout(answerTimer); deaf(); if (mic) { mic.close(); mic = null; } look.set({ live: false }); };
   const useMic = async (chunks) => { if (!mic) mic = new Mic(); const m = mic; await m.open(chunks); return m; };
   const close = () => {
-    asked++; hush(); micOff(); quiet(false);
+    asked++; hush(); micOff(); said.clear(); quiet(false);
     delete document.documentElement.dataset.omni;
     look.set({ open: false, phase: 'idle', analyser: null, typing: false, heard: '', heardFinal: '' });
   };
@@ -226,30 +238,61 @@
   };
   const lastReply = () => { const m = messages[messages.length - 1]; return m && m.role === 'assistant' ? m.text : ''; };
 
+  // What the visitor says in one turn, over all its pauses. A new piece after a pause gets the comma or the full stop the pause stands for.
+  const said = {
+    settled: '', open: '', at: 0,
+    clear() { this.settled = this.open = ''; this.at = 0; },
+    get text() { return `${this.settled} ${this.open}`.trim(); },
+    add(text, final) { // true when there are new words, not just the same ones written better
+      const plain = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); text = text.trim();
+      const fresh = !!plain(text) && plain(text) !== plain(this.open), now = Date.now();
+      if (fresh) {
+        const gap = now - this.at;
+        if (this.settled && !this.open && !/[?!]$/.test(this.settled)) {
+          if (gap >= PAUSE.sentence) this.settled = this.settled.replace(/[,.;:]*$/, '.');
+          else if (gap >= PAUSE.comma) this.settled = this.settled.replace(/[,.;:]*$/, ',');
+        }
+        this.at = now;
+      }
+      if (final) { this.settled = `${this.settled} ${text || this.open}`.trim(); this.open = ''; } else if (text) this.open = text;
+      return fresh;
+    },
+  };
+  let answerTimer = 0;
+  const sendNow = () => { const text = said.text; if (listener) deaf(); answer(text); };
   let duds = 0; // recognisers that ended at once, one after another
   async function listen({ again = false, over = false } = {}) { // again: the visitor was quiet, keep listening; over: they are already talking
     const mine = ++turn, began = Date.now();
     hush(); deaf(); if (mic) mic.unwatch();
-    if (!again) duds = 0;
-    if (!again || !talking) silence(true);
+    if (!again) { duds = 0; said.clear(); silence(false); }
+    clearTimeout(answerTimer);
+    if (said.text) wait();
     talking = true;
-    const patch = { phase: 'listening', heard: '', heardFinal: '', reply: lastReply(), typing: false, live: true };
+    const patch = { phase: 'listening', heard: said.text, heardFinal: said.settled, reply: lastReply(), typing: false, live: true };
     if (again && !look.get().open) look.set(patch); else open({ ...patch, ...(again || over ? {} : { analyser: null }) });
+    function wait() { clearTimeout(answerTimer); answerTimer = setTimeout(() => { if (talking && look.get().phase === 'listening') sendNow(); }, Math.max(0, said.at + PAUSE.answer - Date.now())); }
     const type = (note) => { micOff(); open({ phase: 'idle', analyser: null, typing: true, note }); };
     const h = {
       analyser: (a) => mine === turn && look.set({ analyser: a }),
-      heard: (heard, heardFinal) => { if (mine !== turn || !heard) return; duds = 0; silence(true); if (!look.get().open) open({}); look.set({ heard, heardFinal }); },
+      on: () => { if (mine === turn && !again) silence(true); }, // from here on it can be heard: a question about permission does not count as silence
+      words: (text, final) => {
+        if (mine !== turn) return;
+        const fresh = said.add(text, final);
+        if (!said.text) return;
+        if (fresh) { duds = 0; silence(true); wait(); }
+        if (!look.get().open) open({});
+        look.set({ heard: said.text, heardFinal: said.settled });
+      },
       blocked: () => mine === turn && type('Microphone access was blocked. You can keep typing.'),
       failed: () => { duds++; },
-      done: (text) => {
+      done: () => { // the recogniser stopped by itself; the turn goes on
         if (mine !== turn) return;
         listener = null;
-        if (text) return answer(text);
         if (Date.now() - began < 1500) duds++;
         if (duds > 3) return type("I can't hear you in this browser, so type to me here.");
         // nothing was said: stay open. With the cloud voice the microphone is only measured until someone talks.
-        if (cloud) mic.watch(null, () => { if (mine === turn) listen({ again: true, over: true }); });
-        else setTimeout(() => { if (mine === turn) listen({ again: true }); }, 250);
+        if (cloud && !said.text) mic.watch(null, () => { if (mine === turn) listen({ again: true, over: true }); });
+        else setTimeout(() => { if (mine === turn) listen({ again: true }); }, cloud ? 0 : 250);
       },
     };
     let cloud = on.voice;
@@ -272,7 +315,7 @@
 
   async function answer(text) {
     const mine = ++turn, typing = look.get().typing, began = Date.now();
-    hush(); deaf(); heardAny = true; silence(false);
+    hush(); deaf(); heardAny = true; silence(false); clearTimeout(answerTimer); said.clear();
     if (typing && talking) micOff(), turn = mine;
     const ask = ++asked, before = messages[messages.length - 1];
     if (before && before.role === 'user') before.text = `${before.text} ${text}`.slice(0, 600); // went on talking before the answer came
@@ -311,7 +354,7 @@
   }
   function typeInstead() {
     const heard = look.get().phase === 'listening' ? look.get().heard : '';
-    asked++; hush(); micOff();
+    asked++; hush(); micOff(); said.clear();
     open({ phase: 'idle', analyser: null, typing: true, reply: lastReply(), heard: '', heardFinal: '' });
     if (heard) look.type(heard);
   }
@@ -366,7 +409,7 @@
       buttons: { start: [{ icon: 'keyboard', label: 'Switch to text', onClick: typeInstead }] },
       footStart: foot([span('© ' + new Date().getFullYear() + ' The Design Guy LLC')], [notice()]), contacts, notice,
       footEnd: foot(social, [mute]),
-      onMic: ({ open: isOpen, phase }) => (!isOpen || phase !== 'listening' ? listen() : look.get().heard && listener ? listener.finish() : close()),
+      onMic: ({ open: isOpen, phase }) => (!isOpen || phase !== 'listening' ? listen() : said.text ? sendNow() : close()),
       onClose: close, onEnd: close, onText: answer,
     });
     paintMute();

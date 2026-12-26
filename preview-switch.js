@@ -66,22 +66,37 @@
   const iconButton = (icon, label) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', label); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[icon] + '</svg>'; return b; };
   // kept for this browser tab only
   const KEY = 'dg-preview';
-  const keep = () => { try { const at = place(frame && frame.contentDocument && frame.contentDocument.body ? frame.contentWindow : window); sessionStorage.setItem(KEY, JSON.stringify({ size: current, turned, modes, grid: gridOn, hash: at.hash, label: at.label })); } catch (e) {} };
+  const keep = () => { try { const at = place(frame && frame.contentDocument && frame.contentDocument.body ? frame.contentWindow : window); sessionStorage.setItem(KEY, JSON.stringify({ size: current, turned, modes, grid: gridOn, hash: at.hash, label: at.label, before: at.before })); } catch (e) {} };
 
   const sections = (doc) => [...doc.querySelectorAll('[data-view] > section')].filter((s) => s.offsetHeight > 50);
   const headHeight = (doc) => { const h = doc.querySelector('[data-view] > header'); return h ? h.getBoundingClientRect().height : 0; };
-  // the section in view, so every size opens at the same place
+  let stood = null;
+  // the section in view, so every size opens at the same place. Home sections are known by their id, project sections by their label
+  const nameOf = (s) => s.getAttribute('data-screen-label') || s.id || (s.hasAttribute('data-reelsection') ? 'reel' : s.getAttribute('data-seckey')) || '';
+  const inIntro = (win) => { const v = win.document.querySelector('[data-view]'); return !!v && v.dataset.intro === 'wave'; };
   const place = (win) => {
     const mid = win.innerHeight / 2;
     const sec = sections(win.document).find((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
-    return { hash: win.location.hash, label: sec && sec.getAttribute('data-screen-label') };
+    // the address keeps saying #intro long after the intro is over: only someone still standing in it opens the next size with it
+    const past = win.location.hash === '#intro' && !inIntro(win);
+    const hash = past ? '#work' : win.location.hash, label = sec && nameOf(sec);
+    // a section that another size shows as part of the one before it is remembered, so going back to the first size finds it again
+    if (stood && stood.shown === label && stood.hash === hash) return { hash, label: stood.label, before: stood.before };
+    const all = sections(win.document).map(nameOf);
+    return { hash, label, before: sec ? all.slice(0, all.indexOf(label)).reverse() : [] };
   };
-  const goTo = (win, label, tries = 40, settle = false) => {
-    if (!label) return;
-    const sec = sections(win.document).find((s) => s.getAttribute('data-screen-label') === label);
-    if (!sec) { if (tries) setTimeout(() => goTo(win, label, tries - 1, settle), 150); return; }
-    const jump = () => win.scrollTo({ top: sec.getBoundingClientRect().top + win.scrollY - headHeight(win.document), behavior: 'instant' });
-    jump(); setTimeout(jump, 700); if (settle) setTimeout(jump, 1800);
+  let trip = 0; // a newer move, or the owner scrolling by hand, calls the older one off
+  const goTo = (win, at, tries = 150, settle = false, ready = () => {}, id = ++trip, missed = 0) => {
+    if (!at || !at.label || id !== trip) return ready();
+    const all = win.document ? sections(win.document) : [], find = (name) => all.find((s) => nameOf(s) === name);
+    let sec = find(at.label);
+    if (!sec && missed > 5) { const n = (at.before || []).find(find); sec = n && find(n); }
+    stood = sec && nameOf(sec) !== at.label ? { ...at, shown: nameOf(sec) } : null;
+    if (!sec) { if (tries) setTimeout(() => goTo(win, at, tries - 1, settle, ready, id, all.length ? missed + 1 : 0), 80); else ready(); return; }
+    const stop = () => { if (id === trip) trip++; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => win.addEventListener(e, stop, { once: true, passive: true, capture: true }));
+    const jump = () => { if (id !== trip || !sec.isConnected) return; const to = sec.getBoundingClientRect().top - headHeight(win.document); if (Math.abs(to) > 1) win.scrollTo({ top: to + win.scrollY, behavior: 'instant' }); };
+    jump(); setTimeout(jump, 150); setTimeout(() => { jump(); ready(); }, 350); setTimeout(jump, 700); if (settle) { setTimeout(jump, 1300); setTimeout(jump, 2000); }
   };
   // the columns the site itself uses at this size, read from the page's own settings
   let gridOn = false;
@@ -144,7 +159,7 @@
   };
   const LABEL = { Computer: { Chrome: 'Chrome + Windows', Full: 'Full screen (F11)' }, Tablet: { Safari: 'Safari', Chrome: 'Chrome', App: 'Saved as app' }, Mobile: { Safari: 'Safari', Chrome: 'Chrome', App: 'Saved as app' } };
   // same section after the page around it changed size
-  const refit = (change) => { const at = place(frame.contentWindow); change(); fit(); tools(); setTimeout(() => { goTo(frame.contentWindow, at.label, 40, true); redrawGrid(); }, 350); };
+  const refit = (change) => { const at = place(frame.contentWindow); change(); fit(); tools(); setTimeout(() => { goTo(frame.contentWindow, at, 150, true); redrawGrid(); }, 350); };
   const tools = () => {
     turnBox.hidden = current === 'Page'; turnBox.replaceChildren();
     if (current === 'Page') return;
@@ -159,8 +174,10 @@
     [...bar.querySelectorAll('[data-size]')].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.size === name)));
     stage.classList.toggle('on', name !== 'Page'); tools();
     if (name === 'Page') {
-      if (at.hash !== location.hash) location.hash = at.hash;
-      goTo(window, at.label); redrawGrid();
+      // the page underneath may still be waiting in the intro
+      if (inIntro(window) && at.hash !== '#intro' && !/^#project/.test(at.hash)) { const a = document.querySelector('[data-view] > header a[href="#work"]'); if (a) a.click(); }
+      else if (at.hash !== location.hash && !(location.hash === '#intro' && at.hash === '#work')) location.hash = at.hash;
+      goTo(window, at, 150, true); redrawGrid();
       return;
     }
     document.querySelectorAll('video,audio').forEach((m) => { m.muted = true; });
@@ -169,8 +186,10 @@
     const touch = name !== 'Computer';
     frame.className = 'pvframe'; frame.name = touch ? 'dg-preview-touch' : 'dg-preview'; frame.title = name + ' preview'; frame.allow = 'autoplay; fullscreen';
     frame.src = location.pathname + location.search + (at.hash || '#work');
-    frame.addEventListener('load', () => { if (touch) { const st = frame.contentDocument.createElement('style'); st.textContent = '*{scrollbar-width:none !important}::-webkit-scrollbar{display:none !important}'; frame.contentDocument.head.appendChild(st); } goTo(frame.contentWindow, at.label, 40, true); gridWhenReady(frame.contentDocument); frame.contentWindow.focus(); }, { once: true });
+    frame.addEventListener('load', () => { if (touch) { const st = frame.contentDocument.createElement('style'); st.textContent = '*{scrollbar-width:none !important}::-webkit-scrollbar{display:none !important}'; frame.contentDocument.head.appendChild(st); } gridWhenReady(frame.contentDocument); frame.contentWindow.focus(); }, { once: true });
+    if (at.label) frame.style.opacity = '0'; // shown once it stands at the right section
     dev.appendChild(frame); stage.appendChild(dev); fit();
+    const f = frame; goTo(f.contentWindow, at, 150, true, () => { f.style.opacity = ''; }); // not after its load event: that waits for every picture
   };
   const gridBtn = iconButton('Grid', 'Grid');
   gridBtn.className = 'pvgridbtn';
@@ -193,7 +212,7 @@
   if (was && innerWidth > 1024) {
     turned = !!was.turned; Object.keys(modes).forEach((k) => { if (was.modes && MODES[k].includes(was.modes[k])) modes[k] = was.modes[k]; });
     if (was.grid) { setGrid(true); gridWhenReady(document); }
-    if (SIZES[was.size]) show(was.size, was); else goTo(window, was.label, 40, true);
+    if (SIZES[was.size]) show(was.size, was); else goTo(window, was, 150, true);
   }
   addEventListener('pagehide', keep); addEventListener('beforeunload', keep);
 })();

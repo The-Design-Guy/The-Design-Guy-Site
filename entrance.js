@@ -92,6 +92,19 @@
     card.querySelectorAll('[data-face="front"] [data-title],[data-face="front"] [data-cardkind],[data-face="front"] [data-cardq]').forEach(function (w, i) { come(w, { opacity: 0, translate: '0 14px' }, { duration: 420, delay: delay + TVLEN * .72 + i * 90 }); });
   };
 
+  // a giant title is the picture of its section: its lines push up one after another, each out of the floor it stands on, big and quick.
+  // Used for "Not your typical designer" on a computer.
+  var BIG = 260, BIGLEN = 1000; // ms between two lines, and how long one takes
+  var rise = function (h, delay) {
+    [].forEach.call(h.children, function (line, i) {
+      var a = line.animate([
+        { offset: 0, clipPath: 'inset(-12% -100vw 112% -10%)', translate: '0 112%', easing: 'cubic-bezier(.16,.9,.24,1)' },
+        { offset: 1, clipPath: 'inset(-12% -100vw -12% -10%)', translate: '0 0%' }], { duration: BIGLEN, delay: delay + i * BIG, fill: 'backwards' });
+      mark(line, a);
+    });
+    return h.children.length * BIG;
+  };
+
   // the dark cover that lies over a freshly opened page for its first seconds would hide the first entrance: it goes as soon as that starts
   var uncover = function () {
     var c = root.querySelector(':scope > [data-intro="1"]');
@@ -107,6 +120,10 @@
       var cards = all.filter(function (u) { return u.el.matches('[data-card]'); }).sort(function (a, b) { return a.x - b.x; });
       cards.forEach(function (u, i) { tv(u.el, 80 + i * TV); });
       all = all.filter(function (u) { return cards.indexOf(u) < 0; }); after = cards.length * TV; // the arrows come last
+    }
+    if (sec.id === 'about' && root.dataset.dev === 'Desktop' && !root.hasAttribute('data-tabwide')) {
+      var big = all.find(function (u) { return u.el.tagName === 'H1' && u.el.children.length > 1; });
+      if (big) { rise(big.el, 260); all.splice(all.indexOf(big), 1); }
     }
     var media = all.filter(function (u) { return u.kind === 'media'; }), text = all.filter(function (u) { return u.kind !== 'media'; });
     media.forEach(function (u, i) {

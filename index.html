@@ -3654,7 +3654,7 @@ class Component extends DCLogic {
             body.style.transform = 'none';
             this.driftBody(body, 0);
           }
-        }, 1100);
+        }, this.tsTall && el.closest('#about h1 > :first-child') ? 1900 : 1100); // computer: the yellow comes when the giant title is all there
       });
     }, { threshold: 0.01 });
     this._inkT = setTimeout(() => this.observeInk(), 100);
@@ -4449,7 +4449,7 @@ class Component extends DCLogic {
         (this._aboutAnims || []).forEach((a) => a.cancel());
         this._aboutAnims = [];
         if (this.device !== 'Desktop') return;
-        this._aboutAnims = [bd.animate(kf, opt(450)), lmA.animate(kf, opt(900))];
+        this._aboutAnims = this.tsTall ? [bd.animate(kf, opt(1000)), lmA.animate(kf, opt(1400))] : [bd.animate(kf, opt(450)), lmA.animate(kf, opt(900))];
         this._aboutAnims.forEach((a) => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? a.finish() : a.pause()));
       };
       build();

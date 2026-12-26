@@ -1,12 +1,13 @@
 /* The site's one "click here" sign, used by every page: <click-hint hand="1">.
    A white hand (tablet, mobile) or a mouse arrow (desktop) comes in and taps on the point to click. No target or rings around it (owner's rule).
    play="1" = there is a video here: a play triangle under the hand; without hand="1" only the triangle shows.
+   Always the top layer of what it stands on, and the disc behind the triangle is flat, no blur and no soft edge (owner's rules).
    It never takes clicks itself. The place comes from its style: left/top = the point to click. */
 (function () {
   if (customElements.get('click-hint')) return;
   var css = `
-click-hint{display:block;position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
-[data-chgo]{display:none;position:absolute;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.6) 0%,rgba(0,0,0,.4) 55%,transparent 72%);z-index:1}
+click-hint{display:block;position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:60}
+[data-chgo]{display:none;position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(0,0,0,.6);z-index:1}
 [data-chgo] > i{position:absolute;left:50%;top:50%;width:16px;height:18px;margin:-9px 0 0 -6px;background:var(--accent);clip-path:polygon(0 0,100% 50%,0 100%)}
 click-hint[play="1"] [data-chgo]{display:block}
 [data-chticks]{position:absolute;left:0;top:0;width:0;height:0;z-index:2}
@@ -16,7 +17,7 @@ click-hint[play="1"] [data-chgo]{display:block}
 [data-chmouse]{position:absolute;left:0;top:0;width:clamp(26px,4.4cqh,40px);height:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.7));animation:scCursor 2.4s cubic-bezier(.22,.8,.25,1) infinite}
 click-hint:not([hand="1"]) :is([data-chticks],[data-chhand],[data-chmouse]){display:none}
 [data-dev="Desktop"]:not([data-touch="1"]) [data-chhand],[data-view]:not([data-dev="Desktop"]) [data-chmouse],[data-touch="1"] [data-chmouse]{display:none}
-@keyframes scTap{0%{transform:translate(46px,54px);opacity:0}15%{opacity:1}55%{transform:translate(0,0);opacity:1}62%{transform:translate(0,0) scale(.85)}70%{transform:translate(0,0);opacity:1}90%,100%{transform:translate(0,0);opacity:0}}
+@keyframes scTap{0%{transform:translate(var(--chx,46px),var(--chy,54px));opacity:0}15%{opacity:1}55%{transform:translate(0,0);opacity:1}62%{transform:translate(0,0) scale(.85)}70%{transform:translate(0,0);opacity:1}90%,100%{transform:translate(0,0);opacity:0}}
 @keyframes scCursor{0%{transform:translate(70px,60px);opacity:0}15%{opacity:1}55%{transform:translate(0,0);opacity:1}62%{transform:translate(0,0) scale(.85)}70%{transform:translate(0,0) scale(1);opacity:1}90%,100%{transform:translate(0,0);opacity:0}}
 @keyframes scClick{0%,60%{opacity:0;transform:scaleY(.3) translateY(4px)}66%{opacity:1;transform:scaleY(1) translateY(0)}80%{opacity:0;transform:scaleY(1) translateY(-4px)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){:is([data-chhand],[data-chmouse]){animation:none !important}[data-chticks]{display:none}}

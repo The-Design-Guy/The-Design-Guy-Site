@@ -699,13 +699,19 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 /* tablet held sideways: the outer columns are wide, so the content uses all twelve, from column 1 to column 12 */
 [data-tabwide] [data-footer] > div > [data-ftintro]{grid-column:1 / 6 !important}
 [data-tabwide] [data-footer] > div > [data-footbase]{grid-column:1 / 13 !important}
-[data-tabwide][data-pjid="the-15-project"] [data-screen-label="P1 Hero"] [data-pfit]{grid-column:1 / 7 !important}
-[data-tabwide][data-pjid="the-15-project"] [data-ovsec] [style*="--pstack, 2 / 5"],[data-tabwide][data-pjid="the-15-project"] [data-ovsec] [style*="--pstack,2 / 5"]{grid-column:1 / 5 !important}
-[data-tabwide][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-pfit]{grid-column:8 / 13 !important}
-[data-tabwide][data-pjid="the-15-project"] :is([data-screen-label="P4 System"],[data-screen-label="P6 Experience"],[data-screen-label="P7 Impact"],[data-screen-label="P9 Outcome"]) [data-pfit]{grid-column:1 / 6 !important}
-[data-tabwide][data-pjid="the-15-project"] [data-screen-label="P8 Client"] [data-pfit]{grid-column:9 / 13 !important}
-[data-tabwide][data-pjid="the-15-project"] [data-screen-label="P10 Next project"] > div > div{grid-column:1 / 13 !important}
 [data-tabwide] [data-imphone="1"] [data-pfit] > :is(h2,div:last-child){max-width:calc(3 * var(--col1,67px) + 48px) !important}
+/* THE 15 (owner): texts start on column 2, the pictures keep their place */
+[data-tabwide][data-pjid="the-15-project"] [data-screen-label="P1 Hero"] [data-pfit]{grid-column:2 / 7 !important}
+[data-tabwide][data-pjid="the-15-project"] [data-herofam]{left:calc(24px + 5 * (var(--col1,67px) + 24px)) !important;translate:50% 0}
+[data-tabwide][data-pjid="the-15-project"] [data-ovsec] [style*="--pstack, 2 / 5"],[data-tabwide][data-pjid="the-15-project"] [data-ovsec] [style*="--pstack,2 / 5"]{grid-column:2 / 6 !important}
+[data-tabwide][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-pfit]{grid-column:8 / 12 !important}
+[data-tabwide][data-pjid="the-15-project"] :is([data-screen-label="P4 System"],[data-screen-label="P6 Experience"],[data-screen-label="P7 Impact"]) [data-pfit]{grid-column:2 / 7 !important}
+[data-tabwide][data-pjid="the-15-project"] [data-screen-label="P8 Client"] [data-pfit]{grid-column:9 / 12 !important}
+[data-tabwide][data-pjid="the-15-project"] [data-screen-label="P9 Outcome"] [data-pfit]{grid-column:2 / 6 !important;max-width:calc(100vw - var(--tnw) - var(--col1,67px) - 68px) !important}
+[data-tabwide][data-pjid="the-15-project"] [data-imphone="1"] [data-imph]{justify-self:end;translate:none;height:min(600px,calc(100% - 88px),calc((3 * var(--col1,67px) + var(--imtrim,13px)) * 2.187)) !important}
+@media (min-height:790px){[data-tabwide][data-pjid="the-15-project"]{--imtrim:0px}}
+[data-tabwide][data-pjid="the-15-project"] [data-imphone="1"] [data-pfit] > div:last-child{max-width:calc(2 * var(--col1,67px) + 24px) !important}
+[data-tabwide][data-pjid="the-15-project"] [data-screen-label="P10 Next project"] > div > div{grid-column:2 / 13 !important}
 [data-dev="Desktop"][data-tabwide] [data-scbox]{--scpad:60px 64px 20px 20px}
 /* tablet held sideways: the closing video is as tall as the section (100dvh less the header and OMNI's strip), the text takes what is left beside it */
 [data-tabwide]{--tnw:min(calc(var(--vh,100dvh) - var(--headh,76px)),calc(100vw - 470px));--tntext:min(calc(100vw - var(--tnw) - 48px),480px)}

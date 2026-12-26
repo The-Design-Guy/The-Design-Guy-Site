@@ -328,6 +328,19 @@ p { margin: 0; }
   pointer-events: auto;
 }
 .iv-dockMic { position: relative; }
+.iv-root[data-live="true"][data-phone] { --iv-gap: 54px; } /* room for the pill below */
+.iv-live {
+  position: absolute; left: 50%; bottom: calc(100% + 20px); transform: translateX(-50%); height: 30px; padding: 0 10px 0 12px; border-radius: 99px; white-space: nowrap;
+  display: flex; align-items: center; gap: 7px; border: 1px solid var(--dk-line); background: var(--dk-surface); color: var(--iv-ink); font-size: 12px; animation: iv-fade-in 300ms ease;
+}
+.iv-live[hidden] { display: none; }
+.iv-live i { width: 8px; height: 8px; border-radius: 50%; background: #FF5B5B; animation: iv-live 1.6s ease-in-out infinite; }
+.iv-live b { font-weight: 700; padding-left: 7px; border-left: 1px solid var(--dk-line); }
+.iv-live svg { width: 12px; height: 12px; }
+.iv-live:hover { border-color: color-mix(in srgb, var(--iv-ink) 45%, transparent); }
+.iv-live:focus-visible { outline: 2px solid var(--iv-focus); outline-offset: 2px; }
+@keyframes iv-live { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .iv-live i { animation: none; } }
 .iv-dockFoot {
   position: absolute;
   inset-inline: 0;
@@ -719,6 +732,7 @@ p { margin: 0; }
       phone: null,        // true / false: the phone design; null: by the window's width
       hidden: false,      // the whole thing is out of sight
       hint: "",           // a quiet line shown when idle with no captions
+      live: false,        // the microphone stays on for the whole conversation: a pill above it says so and ends it
       note: "",           // a small message above the waveform (e.g. "microphone blocked")
       theme: o.theme || "dark",
     };
@@ -762,6 +776,12 @@ p { margin: 0; }
     const mic = el("button", "iv-mic", { type: "button" });
     mic.addEventListener("click", () => o.onMic && o.onMic({ open: state.open, phase: state.phase }));
     $(".iv-dockMic").appendChild(mic);
+    const live = el("button", "iv-live", { type: "button", hidden: "" });
+    live.innerHTML = '<i aria-hidden="true"></i><span></span><b></b>' + ICONS.close;
+    live.children[1].textContent = text.live || "";
+    live.children[2].textContent = text.end || "";
+    live.addEventListener("click", () => (o.onEnd ? o.onEnd() : close()));
+    $(".iv-dockMic").appendChild(live);
 
     const extra = o.buttons || {};
     for (const b of extra.start || []) sides[0].appendChild(roundButton(b));
@@ -939,7 +959,7 @@ p { margin: 0; }
       const speaking = phase === "speaking";
       const busy = phase === "thinking" || phase === "executing";
       // Only a real signal moves anything: the microphone while listening, the reply's sound while speaking.
-      const signal = (open || state.say) && (listening || speaking) ? state.analyser : null;
+      const signal = (open || state.say || state.live) && (listening || speaking) ? state.analyser : null;
       renderSay();
 
       if (open && !view) mountOverlay();
@@ -955,6 +975,7 @@ p { margin: 0; }
       }
       runGlow(signal, speaking || busy ? c.assistant : c.user, open && phase === "thinking" ? THINKING_GLOW : 0);
 
+      live.hidden = !state.live;
       const icon = open && listening ? "stop" : "mic";
       if (shown.icon !== icon) mic.innerHTML = ICONS[(shown.icon = icon)];
       const label = !open ? text.open : listening ? text.stop : speaking ? text.interrupt : text.talk;
@@ -968,6 +989,7 @@ p { margin: 0; }
       s.dataset.open = String(open);
       s.dataset.phase = phase;
       s.dataset.phone = String(isPhone());
+      s.dataset.live = String(!!state.live);
       s.dataset.typing = String(!!state.typing);
       s.style.setProperty("--iv-kb", (state.typing ? state.keyboard : 0) + "px");
       if (view.form.hidden === !!state.typing) {

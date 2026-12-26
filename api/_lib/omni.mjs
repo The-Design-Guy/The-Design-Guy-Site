@@ -13,7 +13,7 @@ export const CHAT = ON && !!process.env.ANTHROPIC_API_KEY;
 export const VOICE = ON && !!process.env.ELEVENLABS_API_KEY;
 export const GREETING = "Hi, how are you? What's your name?";
 
-const LIMITS = { chat: [40, 3600e3], listen: [40, 3600e3], speak: [60, 3600e3] }; // [times, per ms]
+const LIMITS = { chat: [40, 3600e3], listen: [60, 3600e3], speak: [60, 3600e3] }; // [times, per ms]
 const seen = new Map();
 export function tooMany(req, what) {
   const [max, span] = LIMITS[what];

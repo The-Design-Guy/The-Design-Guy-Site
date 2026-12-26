@@ -62,7 +62,7 @@
         if (ctx.state !== 'running') return this.end(false); // the browser blocks sound until the visitor clicked something
         const res = await request(this.abort.signal);
         if (!res.ok || !res.body) return this.end(false);
-        const an = ctx.createAnalyser(); an.fftSize = 1024; an.connect(ctx.destination);
+        const an = (this.an = ctx.createAnalyser()); an.fftSize = 1024; an.connect(ctx.destination);
         look.set({ phase: 'speaking', analyser: an });
         const reader = res.body.getReader();
         let at = ctx.currentTime + 0.05, left = new Uint8Array(0), last = null;
@@ -95,23 +95,64 @@
 
   /* ------------------------------------------------ listening */
   const b64 = (buf) => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
+  /*
+   * The microphone, open from the first word of a conversation to its end (owner: in every system), also while OMNI thinks and speaks.
+   * It only measures, on this device, how loud it is, and keeps the last second and a half in memory, so that someone who
+   * talks over OMNI loses no words. Sound leaves the browser only while a listener below takes it.
+   */
+  class Mic {
+    constructor() { this.last = []; this.sink = null; this.timer = 0; this.floor = 0.01; }
+    async open(chunks) {
+      if (!this.stream) {
+        this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false, channelCount: 1 } });
+        if (this.closed) return this.close();
+        const ctx = (this.ctx = new AudioContext({ sampleRate: 16000 })); this.src = ctx.createMediaStreamSource(this.stream);
+        this.analyser = ctx.createAnalyser(); this.analyser.fftSize = 1024; this.src.connect(this.analyser);
+      }
+      if (chunks && !this.node) {
+        await this.ctx.audioWorklet.addModule('./omni/pcm-worklet.js');
+        if (this.closed) return;
+        this.node = new AudioWorkletNode(this.ctx, 'omni-pcm-capture'); this.src.connect(this.node);
+        this.node.port.onmessage = (e) => { this.last.push(e.data); if (this.last.length > 15) this.last.shift(); if (this.sink) this.sink(e.data); };
+      }
+    }
+    // Calls back once when someone clearly talks. `sound` gives OMNI's own voice while it plays: the microphone has to be louder than its echo.
+    watch(sound, heard) {
+      this.unwatch();
+      const a = new Float32Array(1024), rms = (an) => { an.getFloatTimeDomainData(a); let t = 0; for (const x of a) t += x * x; return Math.sqrt(t / a.length); };
+      const began = performance.now(); let since = 0;
+      this.timer = setInterval(() => {
+        if (!this.analyser) return;
+        const now = performance.now(), m = rms(this.analyser), an = sound && sound(), out = an ? rms(an) : 0;
+        if (out < 0.01 || now - began < 300) this.floor += (Math.min(m, 0.05) - this.floor) * 0.1; // the room's own noise
+        const loud = now - began > 400 && m > Math.max(sound ? 0.04 : 0.02, this.floor * 4, out * 0.9);
+        since = loud ? since || now : 0;
+        if (since && now - since > 250) { this.unwatch(); heard(); }
+      }, 40);
+    }
+    unwatch() { clearInterval(this.timer); this.timer = 0; }
+    close() {
+      this.closed = true; this.unwatch(); this.sink = null; this.last = [];
+      if (this.node) { this.node.port.onmessage = null; this.node.disconnect(); }
+      if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
+      if (this.ctx) this.ctx.close().catch(() => {});
+      this.stream = this.ctx = this.node = this.analyser = null;
+    }
+  }
   // ElevenLabs, as in Work Hub: the microphone goes straight there, with a single-use address. Nothing is recorded.
+  // It is connected only while someone talks; in longer silences the open microphone is just measured here.
   class CloudListener {
-    constructor(h) { this.h = h; this.final = ''; this.partial = ''; this.done = false; }
+    constructor(h, mic, over) { this.h = h; this.mic = mic; this.final = ''; this.partial = ''; this.done = false; this.queue = over ? [...mic.last] : []; }
     async start() {
+      this.mic.sink = (c) => this.queue.push(c); // nothing said while connecting is lost
       const r = await fetch('/api/omni-listen', { method: 'POST' }).catch(() => null);
       const url = r && r.ok ? (await r.json()).url : null;
       if (this.done) return true;
-      if (!url) return false;
-      this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
-      if (this.done) { this.release(); return true; }
-      const ctx = (this.ctx = new AudioContext({ sampleRate: 16000 })), src = ctx.createMediaStreamSource(this.stream), an = ctx.createAnalyser();
-      an.fftSize = 1024; src.connect(an); this.h.analyser(an);
-      await ctx.audioWorklet.addModule('./omni/pcm-worklet.js');
-      if (this.done) { this.release(); return true; }
-      const node = (this.node = new AudioWorkletNode(ctx, 'omni-pcm-capture')); src.connect(node);
+      if (!url) { this.mic.sink = null; return false; }
+      this.h.analyser(this.mic.analyser);
       const ws = (this.ws = new WebSocket(url));
-      node.port.onmessage = (e) => { if (ws.readyState === 1) ws.send(JSON.stringify({ message_type: 'input_audio_chunk', audio_base_64: b64(e.data), commit: false, sample_rate: 16000 })); };
+      const send = (c) => ws.send(JSON.stringify({ message_type: 'input_audio_chunk', audio_base_64: b64(c), commit: false, sample_rate: 16000 }));
+      this.mic.sink = (c) => { if (ws.readyState !== 1) return this.queue.push(c); this.queue.splice(0).forEach(send); send(c); };
       ws.onmessage = (e) => {
         let m; try { m = JSON.parse(e.data); } catch { return; }
         if (m.message_type === 'partial_transcript') { this.partial = m.text || ''; if (this.partial) this.wait(); this.h.heard(`${this.final} ${this.partial}`.trim(), this.final); }
@@ -122,11 +163,10 @@
       this.wait();
       return true;
     }
-    wait() { clearTimeout(this.idle); this.idle = setTimeout(() => this.finish(), 10000); }
-    release() { if (this.node) this.node.disconnect(); if (this.stream) this.stream.getTracks().forEach((t) => t.stop()); if (this.ctx) this.ctx.close().catch(() => {}); this.node = this.stream = this.ctx = null; }
+    wait() { clearTimeout(this.idle); this.idle = setTimeout(() => this.finish(), 8000); }
     finish(deliver = true) {
       if (this.done) return;
-      this.done = true; clearTimeout(this.idle); this.release();
+      this.done = true; clearTimeout(this.idle); this.mic.sink = null;
       if (this.ws) { this.ws.onclose = this.ws.onerror = this.ws.onmessage = null; this.ws.close(); }
       if (deliver) this.h.done(`${this.final} ${this.partial}`.trim());
     }
@@ -134,22 +174,21 @@
   // Without the ElevenLabs voice: the browser's own speech recognition, where it has one.
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   class BrowserListener {
-    constructor(h) { this.h = h; this.text = ''; this.done = false; }
+    constructor(h, mic) { this.h = h; this.mic = mic; this.text = ''; this.done = false; }
     async start() {
       if (!Recognition) return false;
       const rec = (this.rec = new Recognition());
       rec.lang = messages.length && hebrew(messages[messages.length - 1].text) ? 'he-IL' : 'en-US'; rec.interimResults = true;
       rec.onresult = (e) => { const all = [...e.results]; this.text = all.map((x) => x[0].transcript).join(''); this.h.heard(this.text, all.filter((x) => x.isFinal).map((x) => x[0].transcript).join('')); };
-      rec.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') this.h.blocked(); };
+      rec.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') this.h.blocked(); else if (e.error !== 'no-speech' && e.error !== 'aborted') this.h.failed(); };
       rec.onend = () => this.finish();
       rec.start();
-      if (!touch) { const m = await OmniLook.measureMic(); if (this.done) { if (m) m.stop(); } else if (m) { this.meter = m; this.h.analyser(m.analyser); } } // phones allow one user of the microphone at a time
+      if (this.mic) this.h.analyser(this.mic.analyser);
       return true;
     }
     finish(deliver = true) {
       if (this.done) return;
       this.done = true;
-      if (this.meter) this.meter.stop();
       try { deliver ? this.rec.stop() : this.rec.abort(); } catch {}
       if (deliver) this.h.done(this.text.trim());
     }
@@ -165,37 +204,81 @@
     else { quieted.forEach((m) => { m.muted = false; }); quieted = []; }
   };
   const open = (patch) => { quiet(true); document.documentElement.dataset.omni = 'open'; look.set({ open: true, say: null, note: '', ...patch }); };
+  /*
+   * talking: a spoken conversation is on. Its microphone stays open through every answer until the visitor ends it (the pill above the
+   * microphone, X, Esc), writes instead, leaves the tab, plays something with sound, or says nothing for QUIET.
+   */
+  const QUIET = 30000;
+  let talking = false, mic = null, quietTimer = 0, asked = 0;
+  const silence = (count) => { clearTimeout(quietTimer); if (count) quietTimer = setTimeout(() => { if (look.get().open) { micOff(); look.set({ phase: 'idle', analyser: null, note: 'It was quiet, so I turned the microphone off. Press it to talk again.' }); } else close(); }, QUIET); };
+  const micOff = () => { turn++; talking = false; silence(false); deaf(); if (mic) { mic.close(); mic = null; } look.set({ live: false }); };
+  const useMic = async (chunks) => { if (!mic) mic = new Mic(); const m = mic; await m.open(chunks); return m; };
   const close = () => {
-    turn++; hush(); deaf(); quiet(false);
+    asked++; hush(); micOff(); quiet(false);
     delete document.documentElement.dataset.omni;
     look.set({ open: false, phase: 'idle', analyser: null, typing: false, heard: '', heardFinal: '' });
   };
+  // talking while OMNI thinks or speaks stops it at once, and what was said so far is heard too
+  const guard = async (sound) => {
+    if (!talking) return;
+    const mine = turn;
+    try { const m = await useMic(false); if (mine === turn && talking) m.watch(sound, () => { if (mine === turn) listen({ over: true }); }); } catch {}
+  };
   const lastReply = () => { const m = messages[messages.length - 1]; return m && m.role === 'assistant' ? m.text : ''; };
 
-  async function listen() {
-    const mine = ++turn;
-    hush(); deaf();
-    open({ phase: 'listening', heard: '', heardFinal: '', reply: lastReply(), typing: false, analyser: null });
-    const type = (note) => { deaf(); look.set({ phase: 'idle', analyser: null, typing: true, note }); };
+  let duds = 0; // recognisers that ended at once, one after another
+  async function listen({ again = false, over = false } = {}) { // again: the visitor was quiet, keep listening; over: they are already talking
+    const mine = ++turn, began = Date.now();
+    hush(); deaf(); if (mic) mic.unwatch();
+    if (!again) duds = 0;
+    if (!again || !talking) silence(true);
+    talking = true;
+    const patch = { phase: 'listening', heard: '', heardFinal: '', reply: lastReply(), typing: false, live: true };
+    if (again && !look.get().open) look.set(patch); else open({ ...patch, ...(again || over ? {} : { analyser: null }) });
+    const type = (note) => { micOff(); open({ phase: 'idle', analyser: null, typing: true, note }); };
     const h = {
       analyser: (a) => mine === turn && look.set({ analyser: a }),
-      heard: (heard, heardFinal) => mine === turn && look.set({ heard, heardFinal }),
-      blocked: () => mine === turn && (turn++, type('Microphone access was blocked. You can keep typing.')),
-      done: (text) => { if (mine !== turn) return; listener = null; look.set({ analyser: null }); if (text) answer(text); else look.set({ phase: 'idle' }); },
+      heard: (heard, heardFinal) => { if (mine !== turn || !heard) return; duds = 0; silence(true); if (!look.get().open) open({}); look.set({ heard, heardFinal }); },
+      blocked: () => mine === turn && type('Microphone access was blocked. You can keep typing.'),
+      failed: () => { duds++; },
+      done: (text) => {
+        if (mine !== turn) return;
+        listener = null;
+        if (text) return answer(text);
+        if (Date.now() - began < 1500) duds++;
+        if (duds > 3) return type("I can't hear you in this browser, so type to me here.");
+        // nothing was said: stay open. With the cloud voice the microphone is only measured until someone talks.
+        if (cloud) mic.watch(null, () => { if (mine === turn) listen({ again: true, over: true }); });
+        else setTimeout(() => { if (mine === turn) listen({ again: true }); }, 250);
+      },
     };
-    for (const Kind of on.voice ? [CloudListener, BrowserListener] : [BrowserListener]) {
-      listener = new Kind(h);
-      try { if (await listener.start()) return; } catch (e) { if (mine === turn) h.blocked(); return; }
+    let cloud = on.voice;
+    try {
+      if (cloud) {
+        const m = await useMic(true); if (mine !== turn) return;
+        listener = new CloudListener(h, m, over);
+        if (await listener.start()) return;
+        if (mine !== turn) return;
+        cloud = false;
+      }
+      // phones allow one user of the microphone at a time
+      if (touch) { if (mic) { mic.close(); mic = null; } } else if (Recognition) await useMic(false);
       if (mine !== turn) return;
-    }
-    type("This browser can't recognise speech, so type to me here.");
+      listener = new BrowserListener(h, touch ? null : mic);
+      if (await listener.start()) return;
+    } catch { h.blocked(); return; }
+    if (mine === turn) type("This browser can't recognise speech, so type to me here.");
   }
 
   async function answer(text) {
     const mine = ++turn, typing = look.get().typing, began = Date.now();
-    hush(); deaf(); heardAny = true;
-    messages.push({ role: 'user', text: text.slice(0, 600) });
-    open({ phase: 'thinking', reply: '' });
+    hush(); deaf(); heardAny = true; silence(false);
+    if (typing && talking) micOff(), turn = mine;
+    const ask = ++asked, before = messages[messages.length - 1];
+    if (before && before.role === 'user') before.text = `${before.text} ${text}`.slice(0, 600); // went on talking before the answer came
+    else messages.push({ role: 'user', text: text.slice(0, 600) });
+    open({ phase: 'thinking', reply: '', analyser: null });
+    if (!touch || on.voice) guard(null);
     let a = null;
     if (on.chat) {
       const r = await fetch('/api/omni', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: messages.slice(-16) }) }).catch(() => null);
@@ -211,22 +294,24 @@
       if (mine !== turn) return;
       speaker = null;
       look.set({ phase: 'idle' });
-      if (a.go) setTimeout(() => { if (mine === turn) go(a.go); }, spoken ? 500 : 1500 + a.say.length * 45);
-      else if (spoken && !typing) listen(); // hands free, as in Work Hub
+      if (talking) listen(); // the microphone stays on, as in Work Hub
+      if (a.go) setTimeout(() => { if (ask === asked && !(talking && look.get().heard)) go(a.go); }, spoken ? 500 : 1500 + a.say.length * 45);
     };
     if (aloud && on.voice && a.sig) {
       speaker = new Speaker(after);
       speaker.play((signal) => fetch('/api/omni-speak', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: a.say, lang: a.lang, sig: a.sig }), signal }));
+      const sp = speaker; guard(() => sp.an);
     } else after(false);
   }
 
   function go(hash) {
-    close();
+    // in a spoken conversation the page shows itself and the microphone stays on, with its pill
+    if (talking) { delete document.documentElement.dataset.omni; look.set({ open: false }); } else close();
     if (location.hash === hash) { const t = document.getElementById(hash.slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth' }); } else location.hash = hash;
   }
   function typeInstead() {
     const heard = look.get().phase === 'listening' ? look.get().heard : '';
-    turn++; hush(); deaf();
+    asked++; hush(); micOff();
     open({ phase: 'idle', analyser: null, typing: true, reply: lastReply(), heard: '', heardFinal: '' });
     if (heard) look.type(heard);
   }
@@ -237,7 +322,7 @@
     store.set('dg-omni-greeted', '1');
     messages = [{ role: 'assistant', text: GREETING }];
     look.set({ say: { text: GREETING, buttons: [
-      { icon: 'mic', label: 'Answer', onClick: listen },
+      { icon: 'mic', label: 'Answer', onClick: () => listen() },
       { icon: 'keyboard', label: 'Type', onClick: typeInstead },
       { icon: 'close', title: 'Not now', onClick: () => { hush(); look.set({ say: null, phase: 'idle' }); } },
     ] } });
@@ -250,7 +335,7 @@
     const mute = document.createElement('button');
     const paintMute = () => { mute.innerHTML = OmniLook.ICONS[aloud ? 'speaker' : 'muted']; mute.setAttribute('aria-pressed', String(aloud)); };
     mute.type = 'button'; mute.className = 'iv-foot'; mute.title = 'Voice replies'; mute.setAttribute('aria-label', 'Voice replies');
-    mute.addEventListener('click', () => { aloud = !aloud; store.set('dg-omni-mute', aloud ? '0' : '1'); paintMute(); if (!aloud) hush(), look.set({ phase: look.get().phase === 'speaking' ? 'idle' : look.get().phase }); });
+    mute.addEventListener('click', () => { aloud = !aloud; store.set('dg-omni-mute', aloud ? '0' : '1'); paintMute(); if (!aloud) { const cut = look.get().phase === 'speaking'; hush(); if (cut) look.set({ phase: 'idle' }); if (cut && talking) listen(); } });
     // the strip: at rest the copyright line and the footer's own social links; while talking a notice and the sound switch
     const foot = (idle, openPart) => {
       const box = document.createElement('div');
@@ -276,13 +361,13 @@
 
     look = OmniLook.create({
       lang: 'en', theme: 'dark', font: 'Manrope,Helvetica,sans-serif', entrance: true, colors: colors(accent()),
-      labels: { overlay: 'DG OMNI', dock: 'DG OMNI', open: 'Talk to DG OMNI', stop: 'Stop and send', talk: 'Talk to DG OMNI', interrupt: 'Interrupt and talk', close: 'Cancel and close (Esc)', placeholder: 'Type to DG OMNI', send: 'Send' },
+      labels: { overlay: 'DG OMNI', dock: 'DG OMNI', open: 'Talk to DG OMNI', stop: 'Send, or end if nothing was said', live: 'Microphone on', end: 'End', talk: 'Talk to DG OMNI', interrupt: 'Interrupt and talk', close: 'Cancel and close (Esc)', placeholder: 'Type to DG OMNI', send: 'Send' },
       zIndex: { dock: 94, overlay: 200, activeDock: 210 },
       buttons: { start: [{ icon: 'keyboard', label: 'Switch to text', onClick: typeInstead }] },
       footStart: foot([span('© ' + new Date().getFullYear() + ' The Design Guy LLC')], [notice()]), contacts, notice,
       footEnd: foot(social, [mute]),
-      onMic: ({ open: isOpen, phase }) => (isOpen && phase === 'listening' && listener ? listener.finish() : listen()),
-      onClose: close, onText: answer,
+      onMic: ({ open: isOpen, phase }) => (!isOpen || phase !== 'listening' ? listen() : look.get().heard && listener ? listener.finish() : close()),
+      onClose: close, onEnd: close, onText: answer,
     });
     paintMute();
     document.documentElement.dataset.omniOn = '1';
@@ -304,6 +389,9 @@
       if (intro && !entered) { clearTimeout(timer); timer = 0; }
     };
     sync(); setInterval(sync, 300);
+    document.addEventListener('visibilitychange', () => { if (document.hidden && talking) close(); });
+    // a video with sound, started on the page while the microphone is on, would be heard as the visitor
+    for (const t of ['play', 'volumechange']) document.addEventListener(t, (e) => { if (talking && !look.get().open && e.target.muted === false && !e.target.paused) close(); }, true);
     // keep the text field above a phone's keyboard
     if (window.visualViewport) visualViewport.addEventListener('resize', () => look.set({ keyboard: Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop) }));
   }

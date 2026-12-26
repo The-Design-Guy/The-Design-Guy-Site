@@ -691,6 +691,10 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 [data-tabwide] #about{--abtop:56px}
 [data-dev="Desktop"] #about h1{font-size:min(calc(1.9 * var(--h1)),calc((var(--vh,100dvh) - var(--headh,76px) - var(--abtop) - 28px) / 3.7)) !important;line-height:.92 !important}
 [data-tabwide] #services{--sectop2:20px !important}
+/* home, tablet held sideways: titles start on column 2; the last section's running text takes columns 2-4 */
+[data-tabwide] #testimonials [data-reveal]:has(> h2){padding-left:calc(var(--col1,67px) + 24px)}
+@media (max-height:740px){[data-dev="Desktop"][data-tabwide] #talk [data-talkcol]{padding-top:20px !important}}
+[data-tabwide] #talk [data-talkbody]{max-width:calc(3 * var(--col1,67px) + 48px) !important}
 [data-tabwide] #services{--svtabwrap:nowrap;--svtabpad:12px 6px}
 [data-tabwide] #services [data-tab]{letter-spacing:.08em !important}
 [data-tabwide] #services [data-tab]:first-child{padding-left:0 !important}
@@ -1392,7 +1396,7 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
       <div data-pfcol="1" style="position:relative;z-index:1;display:var(--pfcoldisp,block);order:var(--pfo-col,0)">
         <div style="position:relative;z-index:1;grid-column:var(--pffull,auto);order:1;font-family:JetBrains Mono;font-size:var(--pfebfs,12px);letter-spacing:.24em;color:var(--mid);margin-bottom:var(--pfebmb,22px);white-space:pre-line">{{ pf.eyebrow }}</div>
         <h2 style="position:relative;z-index:1;grid-column:var(--pffull,auto);order:2;font-family:Karantina;font-weight:700;font-size:var(--pfh2fs,var(--h2));line-height:.92;letter-spacing:1px;margin:0 0 var(--pfh2mb,26px)"><sc-for list="{{ pf.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
-        <div style="position:relative;z-index:1;grid-column:var(--pftcol,auto);grid-row:var(--pftrow,auto);align-self:var(--pftalign,auto);order:4;display:flex;flex-direction:column;gap:16px;margin:var(--pftm,0 0 30px);max-width:var(--pftmax,52ch)"><sc-for list="{{ pf.paras }}" as="pp" hint-placeholder-count="2"><p style="margin:0;font-size:var(--bodyfs,clamp(14px,1.05vw,18px));white-space:pre-line;color:{{ pp.color }};max-width:{{ pp.maxw }}"><sc-for list="{{ pp.parts }}" as="bp" hint-placeholder-count="1"><span style="color:{{ bp.color }};font-weight:{{ bp.weight }}">{{ bp.text }}</span></sc-for></p></sc-for></div>
+        <div style="position:relative;z-index:1;grid-column:var(--pftcol,auto);grid-row:var(--pftrow,auto);align-self:var(--pftalign,auto);order:4;display:flex;flex-direction:column;gap:16px;margin:var(--pftm,0 0 clamp(30px,calc(var(--vh,100dvh) - 541px),80px));max-width:var(--pftmax,52ch)"><sc-for list="{{ pf.paras }}" as="pp" hint-placeholder-count="2"><p style="margin:0;font-size:var(--bodyfs,clamp(14px,1.05vw,18px));white-space:pre-line;color:{{ pp.color }};max-width:{{ pp.maxw }}"><sc-for list="{{ pp.parts }}" as="bp" hint-placeholder-count="1"><span style="color:{{ bp.color }};font-weight:{{ bp.weight }}">{{ bp.text }}</span></sc-for></p></sc-for></div>
         <div style="position:relative;z-index:1;grid-column:var(--pfbcol,var(--pftcol,auto));grid-row:var(--pfbrow,auto);align-self:var(--pfbalign,auto);order:5;display:flex;flex-direction:var(--pfbdir,row);align-items:var(--pfbai,normal);gap:var(--pfbgap2,var(--pfbgap,12px));flex-wrap:wrap">
           <a href="#talk" style="background:var(--blue);color:#000;border:1.5px solid var(--blue);font-family:Outfit;font-weight:800;font-size:var(--pfbfs,13px);letter-spacing:var(--pfbls,.12em);padding:var(--pfbpad,15px 26px);border-radius:5px;transition:background .3s,color .3s,border-color .3s" style-hover="background:transparent;color:var(--accent);border-color:var(--accent)">LET'S TALK</a>
           <button data-wtsbtn="1" onClick="{{ learnMore }}" style="display:var(--wtsdisp,inline-flex);text-align:left;line-height:1.35;align-items:center;gap:10px;background:transparent;color:var(--pfwc,var(--accent));border:1.5px solid transparent;font-family:Outfit;font-weight:800;font-size:var(--pfbfs,13px);letter-spacing:var(--pfbls,.12em);padding:var(--pfbpad,15px 26px);border-radius:5px;cursor:pointer;transition:var(--pfwtr,background .3s,border-color .3s)" style-hover="border-color:var(--pfwhb,var(--accent));color:var(--accent)">WHAT THEY<br style="display:var(--wtsbr,none)" /> SAY<span data-wtsarr="1" aria-hidden="true" style="display:var(--wtsarrd,block);vertical-align:middle;margin-left:var(--wtsarrml,0px);width:12px;height:12px;background:currentColor;-webkit-mask:url(./icons/right-chevron.svg) no-repeat center / contain;mask:url(./icons/right-chevron.svg) no-repeat center / contain;transition:transform .3s ease"></span></button>
@@ -3054,7 +3058,7 @@ class Component extends DCLogic {
     root.style.setProperty('--m2align', d === 'Desktop' && !this.tabWide ? 'flex-end' : 'flex-start');
     root.style.setProperty('--m2wrap', d === 'Desktop' ? 'nowrap' : 'wrap');
     root.style.setProperty('--h1basis', d === 'Mobile' ? '100%' : 'auto');
-    root.style.setProperty('--h1indent', d === 'Desktop' && !this.tabWide ? 'calc((100% - 11 * var(--gutter)) / 12 + var(--gutter))' : '0px');
+    root.style.setProperty('--h1indent', d === 'Desktop' ? 'calc((100% - 11 * var(--gutter)) / 12 + var(--gutter))' : '0px');
     root.style.setProperty('--h1my', '0');
     root.style.setProperty('--h1just', 'flex-start');
     root.style.setProperty('--h1shift', '0px');
@@ -3073,7 +3077,7 @@ class Component extends DCLogic {
     const colW = 'calc((100% - 11 * var(--gutter)) / 12)';
     root.style.setProperty('--bodycols', d === 'Desktop' ? this.tabWide ? 'calc(' + colW + ' * 4 + var(--gutter) * 3)' : 'calc(' + colW + ' * 3 + var(--gutter) * 2)' : d === 'Mobile' ? 'calc((100% - 5 * var(--gutter)) / 6 * 5 + var(--gutter) * 4)' : 'calc(50% - var(--gutter) / 2)');
     root.style.setProperty('--bodyalign', this.tabWide ? 'flex-start' : d === 'Desktop' ? 'flex-end' : 'auto');
-    root.style.setProperty('--bodyshift', d === 'Desktop' && !this.tabWide ? 'calc((' + colW + ' + var(--gutter)) * 2)' : '0px');
+    root.style.setProperty('--bodyshift', d === 'Desktop' ? 'calc((' + colW + ' + var(--gutter)) * ' + (this.tabWide ? 1 : 2) + ')' : '0px');
     root.style.setProperty('--gutter', cfg.g + 'px');
     root.style.setProperty('--split', cfg.split);
     if (fit) {
@@ -3895,14 +3899,14 @@ class Component extends DCLogic {
       if (!sec || !txt || !strip) return;
       if (this.device !== 'Mobile') { const h3c = sec.querySelector('h3'); if (h3c && h3c._svM) { h3c.style.removeProperty('margin-top'); h3c._svM = false; } }
       if (this.tabWide) {
-        // tablet held sideways: the same cards, five columns wide from column 7, so the next one always starts on column 12
+        // tablet held sideways: the same cards, from column 8 to the middle of column 12, so the next one shows after them
         strip.style.marginTop = '';
         if (this._stripTab !== this.state.tab) { this._stripTab = this.state.tab; strip.scrollLeft = 0; }
         const g0 = 24, c0 = (sec.offsetWidth - 48 - 11 * g0) / 12, chips = sec.querySelector('[data-chiprow]');
         const eb0 = sec.querySelector('h2').parentElement;
         const s0 = sec.getBoundingClientRect(), k0 = s0.width / (sec.offsetWidth || 1) || 1;
         const room = (chips.getBoundingClientRect().bottom - eb0.getBoundingClientRect().top) / k0;
-        r9.style.setProperty('--svcard', Math.max(200, Math.min(5 * c0 + 4 * g0, room)).toFixed(1) + 'px');
+        r9.style.setProperty('--svcard', Math.max(200, Math.min(4.5 * c0 + 4 * g0, room)).toFixed(1) + 'px');
         const act1 = this.state.mediaIdx || 0;
         Array.from(strip.children).forEach((c, k) => { const v = c.querySelector('video'); if (!v) return; if (k === act1) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); });
         return;
@@ -4021,7 +4025,7 @@ class Component extends DCLogic {
       }
       if (v._pfMob) { v.style.removeProperty('--pfvh'); v.style.removeProperty('--pfvmt'); v.style.translate = ''; v._pfMob = false; }
       if (this.device !== 'Tablet') { const w0 = btnPf && btnPf.querySelector('button'); if (w0) w0.style.translate = ''; if (btnPf) { btnPf.style.flexDirection = ''; btnPf.style.alignItems = ''; btnPf.style.gap = ''; } if (v._pfFit) { v.style.marginTop = ''; v._pfFit = false; if (btnPf) btnPf.style.marginTop = ''; } return; }
-      if (txtPf && btnPf) btnPf.style.marginTop = (txtPf.offsetHeight + 40) + 'px';
+      if (txtPf && btnPf) btnPf.style.marginTop = (txtPf.offsetHeight + 80) + 'px';
       // tablet: WHAT THEY SAY sits 24px above the section bottom
       const wts = btnPf && btnPf.querySelector('button');
       if (wts) {
@@ -4198,7 +4202,7 @@ class Component extends DCLogic {
       if (this.device !== 'Desktop') { root.style.removeProperty('--talkml'); root.style.removeProperty('--talkw'); if (colEl) colEl.style.removeProperty('padding-left'); return; }
       if (colEl && colEl.style.getPropertyPriority('padding-left') !== 'important') colEl.style.setProperty('padding-left', '0px', 'important');
       const W = sec.offsetWidth, m = this.tabWide ? 24 : 80, g = 24, c = (W - 2 * m - 11 * g) / 12;
-      const col = root.querySelector('#talk [data-talkcol]'); const cur = parseFloat(root.style.getPropertyValue('--talkml')) || 0; const left = col ? col.getBoundingClientRect().left - sec.getBoundingClientRect().left - cur : m; const ml = Math.max(0, Math.round((this.tabWide ? m : m + c + g) - left)) + 'px', w = this.tabWide ? 'var(--tntext)' : Math.round(5 * c + 4 * g) + 'px';
+      const col = root.querySelector('#talk [data-talkcol]'); const cur = parseFloat(root.style.getPropertyValue('--talkml')) || 0; const left = col ? col.getBoundingClientRect().left - sec.getBoundingClientRect().left - cur : m; const ml = Math.max(0, Math.round((m + c + g) - left)) + 'px', w = this.tabWide ? 'min(calc(100vw - var(--tnw) - var(--col1,67px) - 72px),480px)' : Math.round(5 * c + 4 * g) + 'px';
       if (root.style.getPropertyValue('--talkml') !== ml) root.style.setProperty('--talkml', ml);
       if (root.style.getPropertyValue('--talkw') !== w) root.style.setProperty('--talkw', w);
     };
@@ -4292,22 +4296,15 @@ class Component extends DCLogic {
           const secA = bd.closest('section');
           const scA = secA ? (secA.getBoundingClientRect().width / (secA.offsetWidth || 1) || 1) : 1;
           if (ps.length) {
-            const h1D = !this.tabWide && lmA.offsetParent && secA && secA.querySelector('h1');
+            const h1D = lmA.offsetParent && secA && secA.querySelector('h1');
             if (h1D) {
-              // desktop: LEARN MORE stands on the last line of the title, whatever the screen's height (60 = how far it rises in its opening movement)
+              // desktop and tablet held sideways: LEARN MORE stands on the last line of the title, whatever the screen's height (60 = how far it rises in its opening movement)
               const want = (secA.getBoundingClientRect().bottom - h1D.getBoundingClientRect().bottom) / scA + 0.14 * parseFloat(getComputedStyle(h1D).fontSize) - 60;
               if (Math.abs((parseFloat(getComputedStyle(lmA).bottom) || 0) - want) > 0.5) lmA.style.bottom = want.toFixed(1) + 'px';
             }
             const offY = (el) => { const t = getComputedStyle(el).transform; return t && t !== 'none' ? new DOMMatrix(t).m42 * scA : 0; };
             const gapA = ((lmA.getBoundingClientRect().top - offY(lmA)) - (ps[ps.length - 1].getBoundingClientRect().bottom - offY(bd))) / scA;
-            const h1A = this.tabWide && lmA.offsetParent && secA.querySelector('h1');
-            if (h1A) {
-              // tablet held sideways: the text starts level with the title, LEARN MORE 40px under it
-              const dy = (h1A.getBoundingClientRect().top - (ps[0].getBoundingClientRect().top - offY(bd))) / scA + 66; // 60 = how far the text rises in its own opening movement
-              if (Math.abs(dy) > 0.5) { bd.style.transition = 'none'; bd.style.translate = '0 ' + ((parseFloat((bd.style.translate || '0 0').split(' ')[1]) || 0) + dy).toFixed(1) + 'px'; }
-              const cb = parseFloat(getComputedStyle(lmA).bottom) || 0;
-              if (Math.abs(gapA - dy - 40) > 0.5) lmA.style.bottom = (cb + gapA - 40 - dy).toFixed(1) + 'px';
-            } else if (lmA.offsetParent && Math.abs(gapA - 40) > 0.5) {
+            if (lmA.offsetParent && Math.abs(gapA - 40) > 0.5) {
               const cur = parseFloat((bd.style.translate || '0 0').split(' ')[1]) || 0;
               bd.style.transition = 'none';
               bd.style.translate = '0 ' + (cur + gapA - 40).toFixed(1) + 'px';
@@ -8265,8 +8262,8 @@ class Component extends DCLogic {
       col.style.marginBottom = (-Math.round(delta)) + 'px';
     });
     root.style.setProperty('--svgrid', d === 'Desktop' ? 'repeat(12,1fr)' : d === 'Tablet' ? 'repeat(6,minmax(0,1fr))' : '1fr');
-    root.style.setProperty('--svleft', this.tabWide ? '1 / span 6' : d === 'Desktop' ? '2 / span 5' : 'auto');
-    root.style.setProperty('--svright', this.tabWide ? '7 / span 6' : d === 'Desktop' ? '7 / span 5' : d === 'Tablet' ? '1 / -1' : 'auto');
+    root.style.setProperty('--svleft', this.tabWide ? '2 / span 6' : d === 'Desktop' ? '2 / span 5' : 'auto');
+    root.style.setProperty('--svright', this.tabWide ? '8 / span 5' : d === 'Desktop' ? '7 / span 5' : d === 'Tablet' ? '1 / -1' : 'auto');
     this.applyTypeTokens();
     {
       const T = d !== 'Desktop';
@@ -8347,7 +8344,7 @@ class Component extends DCLogic {
     root.style.setProperty('--reelradius', d === 'Desktop' ? '0px' : '10px');
     root.style.setProperty('--reelhintdisp', d === 'Desktop' ? 'flex' : 'none');
     root.style.setProperty('--reeltitledisp', 'block');
-    root.style.setProperty('--rtleft', d === 'Desktop' && !this.tabWide ? 'calc((100% - 11 * var(--gutter,24px)) / 12 + var(--gutter,24px))' : d === 'Tablet' || this.tabWide ? '24px' : '14px');
+    root.style.setProperty('--rtleft', d === 'Desktop' && !this.tabWide ? 'calc((100% - 11 * var(--gutter,24px)) / 12 + var(--gutter,24px))' : this.tabWide ? 'calc((100% - 312px) / 12 + 48px)' : d === 'Tablet' ? '24px' : '14px');
     root.style.setProperty('--rtbottom', d === 'Desktop' ? '80px' : d === 'Tablet' ? '22px' : '14px');
     root.style.setProperty('--rtgap', d === 'Desktop' ? '18px' : d === 'Tablet' ? '8px' : '5px');
     root.style.setProperty('--rtfs', d === 'Desktop' ? 'clamp(40px,3.4vw,64px)' : d === 'Tablet' ? '34px' : '24px');

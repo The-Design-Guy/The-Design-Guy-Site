@@ -67,7 +67,8 @@ for (const [w, h] of [[834, 1042], [834, 1170], [1024, 1342], [1112, 764], [1180
     c.forEach((x, i) => { if (!x[2] || Math.abs(x[2] - x[3]) > 1) bad.push(`${at}: card ${i + 1} is ${x[2]}x${x[3]}, not 1:1`); });
     if (c.length < 2) continue;
     many++;
-    if (w - c[1][0] < 60) bad.push(`${at}: only ${Math.round(w - c[1][0])}px of the next card show`);
+    if (w - c[1][0] < (w > h ? 24 : 60)) // sideways the card ends in the middle of column 12 (owner), so half a column is left
+       bad.push(`${at}: only ${Math.round(w - c[1][0])}px of the next card show`);
     await page.evaluate(() => { const s = document.querySelector('#services [data-svstrip]'); s.scrollTo({ left: 1e5, behavior: 'instant' }); });
     await page.waitForTimeout(700);
     const e = (await cards()).pop();

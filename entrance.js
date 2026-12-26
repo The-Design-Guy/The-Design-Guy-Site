@@ -74,11 +74,40 @@
     try { var c = getComputedStyle(el), own = c.translate !== 'none' || c.scale !== 'none', a = el.animate([Object.assign({ offset: 0, easing: EASE }, from)], Object.assign({ fill: 'backwards' }, opt)); if (!from.borderColor) mark(el, a, own); return a; } catch (e) { return null; } // no end frame: it ends wherever the page wants it
   };
 
+  // a card switches on like an old television: a thin bright line opens from the middle to both sides, stays for a blink, then opens up and down into
+  // the whole card. The words inside follow at once. Used for the project cards on a computer, each one well after the one to its left.
+  var TV = 420, TVLEN = 780; // ms between two cards, and how long one takes
+  var tv = function (card, delay) {
+    var line = 'inset(calc(50% - 1.5px) ', opt = { duration: TVLEN, delay: delay, fill: 'backwards' };
+    var glow = document.createElement('i'); glow.setAttribute('aria-hidden', 'true');
+    glow.style.cssText = 'position:absolute;inset:0;z-index:20;background:#fff;opacity:0;pointer-events:none;border-radius:inherit';
+    card.appendChild(glow);
+    mark(card, card.animate([
+      { offset: 0, clipPath: line + '50%)', easing: 'cubic-bezier(.3,0,.2,1)' },
+      { offset: .4, clipPath: line + '0%)' },
+      { offset: .48, clipPath: line + '0%)', easing: 'cubic-bezier(.2,.75,.2,1)' },
+      { offset: 1, clipPath: 'inset(calc(0% - 0px) 0%)' }], opt), true);
+    var g = glow.animate([{ offset: 0, opacity: 1 }, { offset: .48, opacity: 1, easing: 'ease-out' }, { offset: .9, opacity: 0 }, { offset: 1, opacity: 0 }], opt);
+    g.onfinish = g.oncancel = function () { glow.remove(); };
+    card.querySelectorAll('[data-face="front"] [data-title],[data-face="front"] [data-cardkind],[data-face="front"] [data-cardq]').forEach(function (w, i) { come(w, { opacity: 0, translate: '0 14px' }, { duration: 420, delay: delay + TVLEN * .72 + i * 90 }); });
+  };
+
+  // the dark cover that lies over a freshly opened page for its first seconds would hide the first entrance: it goes as soon as that starts
+  var uncover = function () {
+    var c = root.querySelector(':scope > [data-intro="1"]');
+    if (c) c.getAnimations().forEach(function (a) { if (a.animationName === 'introOut' && a.playState !== 'finished') a.finish(); });
+  };
+
   var play = function (sec) {
-    clear(sec);
+    uncover(); clear(sec);
     // the project cards wait three seconds and switch on by themselves, timed for the intro: whoever is already here does not wait for that
     if (sec.id === 'work') sec.querySelectorAll('[data-card],[data-nav]').forEach(function (c) { c.getAnimations().forEach(function (a) { if (a.animationName) a.finish(); }); });
-    var all = collect(sec), foot = sec.hasAttribute('data-footer');
+    var all = collect(sec), foot = sec.hasAttribute('data-footer'), after = 0;
+    if (sec.id === 'work' && root.dataset.dev === 'Desktop' && !root.hasAttribute('data-tabwide')) {
+      var cards = all.filter(function (u) { return u.el.matches('[data-card]'); }).sort(function (a, b) { return a.x - b.x; });
+      cards.forEach(function (u, i) { tv(u.el, 80 + i * TV); });
+      all = all.filter(function (u) { return cards.indexOf(u) < 0; }); after = cards.length * TV; // the arrows come last
+    }
     var media = all.filter(function (u) { return u.kind === 'media'; }), text = all.filter(function (u) { return u.kind !== 'media'; });
     media.forEach(function (u, i) {
       var small = u.w < 120, wait = 60 + Math.min(i, 4) * 90;
@@ -93,7 +122,7 @@
     text.forEach(function (u) { u.first = u.el.hasAttribute('data-eb') ? 2 : u === title && !foot ? 1 : 0; });
     text.sort(function (a, b) { return b.first - a.first || (Math.abs(a.y - b.y) > 14 ? a.y - b.y : a.x - b.x); });
     var step = Math.min(foot ? TIGHT : STEP, LONG / Math.max(1, text.length - 1));
-    text.forEach(function (u, i) { come(u.el, u.kind === 'line' ? { borderColor: 'transparent' } : { opacity: 0, translate: '0 ' + (foot ? 14 : 26) + 'px' }, { duration: 850, delay: 80 + i * step }); });
+    text.forEach(function (u, i) { come(u.el, u.kind === 'line' ? { borderColor: 'transparent' } : { opacity: 0, translate: '0 ' + (foot ? 14 : 26) + 'px' }, { duration: 850, delay: after + 80 + i * step }); });
     sec.dispatchEvent(new CustomEvent('section-enter', { bubbles: true }));
   };
 

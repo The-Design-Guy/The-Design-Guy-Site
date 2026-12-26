@@ -204,12 +204,24 @@ p { margin: 0; }
 .iv-provisional { opacity: 0.55; transition: opacity 200ms ease; }
 .iv-dock[data-enter="wait"] .iv-dockRow { visibility: hidden; }
 .iv-dock[data-enter="wait"] .iv-bell .iv-dockEdge { opacity: 0; }
+.iv-dock[data-enter="wait"] .iv-dockFoot > * { visibility: hidden; }
 .iv-dock[data-enter="run"] .iv-mic { animation: iv-land 820ms cubic-bezier(0.2, 0.9, 0.25, 1) 260ms backwards; }
 .iv-dock[data-enter="run"] .iv-dockMic::before, .iv-dock[data-enter="run"] .iv-dockMic::after {
   content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--iv-user); opacity: 0; pointer-events: none;
   animation: iv-ring 1400ms ease-out 900ms;
 }
 .iv-dock[data-enter="run"] .iv-dockMic::after { animation-delay: 1250ms; }
+.iv-dock[data-enter="run"] .iv-dockEdge { animation: iv-fade-in 900ms ease backwards; }
+/* the line at the bottom: the left side first, then the icons rise one after another */
+.iv-dock[data-enter="run"] .iv-dockFoot > :first-child, .iv-dock[data-enter="run"] .iv-dockFoot > :last-child a { animation: iv-rise 620ms cubic-bezier(0.22, 0.8, 0.25, 1) 500ms backwards; }
+.iv-dock[data-enter="run"] .iv-dockFoot > :last-child a:nth-child(1) { animation-delay: 710ms; }
+.iv-dock[data-enter="run"] .iv-dockFoot > :last-child a:nth-child(2) { animation-delay: 800ms; }
+.iv-dock[data-enter="run"] .iv-dockFoot > :last-child a:nth-child(3) { animation-delay: 890ms; }
+.iv-dock[data-enter="run"] .iv-dockFoot > :last-child a:nth-child(4) { animation-delay: 980ms; }
+.iv-dock[data-enter="run"] .iv-dockFoot > :last-child a:nth-child(5) { animation-delay: 1070ms; }
+.iv-dock[data-enter="run"] .iv-dockFoot > :last-child a:nth-child(6) { animation-delay: 1160ms; }
+.iv-dock[data-enter="run"] .iv-dockFoot > :last-child a:nth-child(7) { animation-delay: 1250ms; }
+@keyframes iv-rise { from { opacity: 0; transform: translateY(16px); } }
 @keyframes iv-land { 0% { transform: translateY(90px) scale(0.3); opacity: 0; } 55% { transform: translateY(-12px) scale(1.12); opacity: 1; } 78% { transform: translateY(3px) scale(0.97); } 100% { transform: none; } }
 @keyframes iv-ring { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(2.3); opacity: 0; } }
 /* what the assistant says before the overlay was opened: over the page, which stays usable */
@@ -401,6 +413,7 @@ p { margin: 0; }
 @keyframes iv-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .iv-say, .iv-say p span, .iv-dock .iv-mic, .iv-dockMic::before, .iv-dockMic::after { animation: none !important; opacity: 1; }
+  .iv-dockEdge, .iv-dockFoot > *, .iv-dockFoot a { animation: none !important; }
   .iv-dockMic::before, .iv-dockMic::after { display: none; }
   .iv-root, .iv-gradient, .iv-matrix, .iv-wave, .iv-dockSide, .iv-bell, .iv-mic, .iv-round, .iv-status, .iv-caption, .iv-provisional { transition: none; animation: none; }
 }

@@ -35,6 +35,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Karantina:wght@300;400;700&family=Press+Start+2P&amp;family=Heebo:wght@300;400;500;700&amp;family=Barlow+Condensed:ital,wght@1,700&amp;family=Outfit:wght@300;400;600;800;900&amp;family=Manrope:wght@300;400;500;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <script src="./image-slot.js"></script>
 <script src="./click-hint.js"></script>
+<script src="./entrance.js"></script>
 <style>button[aria-label^="Open site admin"],[data-admin]{display:none !important}</style>
 <style>
 :root{
@@ -76,7 +77,8 @@ ol[data-syc="1"] > li:nth-child(6) > span:nth-child(2){grid-row:6}
 ol[data-syc="1"] > li > span:nth-child(3), ol[data-syc="1"] > li > div[data-syexp]{display:none !important}
 ol[data-syc="1"] > li[data-on="1"] > span:nth-child(3), ol[data-syc="1"]:not(:has(> li[data-on="1"])) > li:first-child > span:nth-child(3){display:block !important;grid-column:2;grid-row:1;align-self:start;padding-top:10px;font-weight:700;color:var(--text) !important;animation:syIn .4s ease both}
 ol[data-syc="1"] > li[data-on="1"] > div[data-syexp], ol[data-syc="1"]:not(:has(> li[data-on="1"])) > li:first-child > div[data-syexp]{display:grid !important;grid-column:2;grid-row:2 / span 8;align-self:start;grid-template-rows:1fr !important;animation:syIn .4s ease both}
-ol[data-syc="1"] > li > div[data-syexp] p{opacity:1 !important;padding-top:var(--sycgap,8px) !important}
+ol[data-syc="1"] > li > div[data-syexp] p:not([data-entering]){opacity:1 !important}
+ol[data-syc="1"] > li > div[data-syexp] p{padding-top:var(--sycgap,8px) !important}
 ol[data-syc="1"]:not(:has(> li[data-on="1"])) > li:first-child > span:nth-child(2){color:var(--accent) !important}
 ol[data-sycm="1"]{grid-template-rows:repeat(4,auto) minmax(0,1fr) auto auto !important;border-top:none !important;padding-top:0 !important;z-index:4}
 ol[data-sycm="1"]::before{display:none}
@@ -374,7 +376,8 @@ html[data-omni-on] [data-view]:not([data-dev="Mobile"]) [data-footbase]{display:
 /* THE 15 on tablet, section 2: same head spacing as the hero, text in columns 1-3, the whole wide picture across the bottom */
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] div[style*="display: grid;"]:has(> div[style*="grid-area: 1 / 1"] > p){margin-top:0 !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec] [data-ovnav2] ~ p,[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec] h2{max-width:calc((100% - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px)) !important}
-[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] [data-ovmedia]{left:0 !important;right:0 !important;top:auto !important;bottom:0 !important;height:min(78vw,calc(100% - 330px)) !important;height:round(up,min(78vw,calc(100% - 330px)),1px) !important;z-index:1 !important;opacity:1 !important;filter:none !important;-webkit-mask-image:none !important;mask-image:none !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] [data-ovmedia]{left:0 !important;right:0 !important;top:auto !important;bottom:0 !important;height:min(78vw,calc(100% - 330px)) !important;height:round(up,min(78vw,calc(100% - 330px)),1px) !important;z-index:1 !important;filter:none !important;-webkit-mask-image:none !important;mask-image:none !important}
+[data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] [data-ovmedia]:not([data-entering]){opacity:1 !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec] h2{margin-top:46px !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec] [data-ovmedia] img{left:0 !important;right:0 !important;width:100% !important;object-position:50% 50% !important;transform-origin:50% 50% !important;filter:brightness(.92) !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-ovsec][data-ovtab="1"] > div:not([data-ovbigclip]) > [data-ovbig2]{display:none !important}
@@ -396,6 +399,7 @@ html[data-omni-on] [data-view]:not([data-dev="Mobile"]) [data-footbase]{display:
 @keyframes k3SwipeHand{0%{transform:translateY(32px) rotate(-32deg);opacity:0}18%{opacity:1}70%{transform:translateY(4px) rotate(-32deg);opacity:1}100%{transform:translateY(0) rotate(-32deg);opacity:0}}
 @keyframes k3SwipeLine{0%{height:4px;opacity:0}18%{opacity:.5}70%{height:32px;opacity:.5}100%{height:36px;opacity:0}}
 @media (prefers-reduced-motion:reduce){[data-k3anim]{animation:none !important}}
+@media (prefers-reduced-motion:reduce){[data-view] > header,[data-card],[data-nav]{animation:none !important}}
 @keyframes rollIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 [data-dev="Desktop"] [data-cltip]{max-width:max(200px,20vw) !important}
 [data-clwa]:hover [data-cltip]{opacity:1 !important;translate:0 0 !important}
@@ -425,7 +429,8 @@ p[data-tswrap]{overflow:hidden !important;scrollbar-width:none}
 [data-dev="Tablet"] [data-ftintro]{gap:38px !important;position:relative}
 [data-dev="Tablet"]:not([data-view="project"]) [data-ftintro] > svg{filter:brightness(0) invert(.82)}
 [data-dev="Tablet"] [data-ftintro]::after{content:"";position:absolute;left:0;right:0;bottom:-32px;height:1px;background:var(--line)}
-[data-dev="Tablet"] #about [data-bodyrise],[data-dev="Tablet"] #about [data-bodyrise] > *{transition:none !important;animation:none !important;opacity:1 !important;transform:none !important}
+[data-dev="Tablet"] #about [data-bodyrise],[data-dev="Tablet"] #about [data-bodyrise] > *{transition:none !important;animation:none !important;transform:none !important}
+[data-dev="Tablet"] #about [data-bodyrise]:not([data-entering]),[data-dev="Tablet"] #about [data-bodyrise] > :not([data-entering]){opacity:1 !important}
 [data-dev="Tablet"] #testimonials [data-tsrow] > [data-reveal] p[data-tsq],[data-dev="Tablet"] #testimonials [data-tsrow] > [data-reveal] [data-title],[data-dev="Tablet"] #testimonials [data-tsrow] > [data-reveal] [data-title] ~ *,[data-dev="Tablet"] #testimonials [data-tspopbox] p{transition:opacity .3s ease}
 [data-dev="Tablet"] #testimonials [data-tsrow] > [data-reveal]:not([data-tswrapped]) p[data-tsq],[data-dev="Tablet"] #testimonials [data-tsrow] > [data-reveal]:not([data-tswrapped]) [data-title],[data-dev="Tablet"] #testimonials [data-tsrow] > [data-reveal]:not([data-tswrapped]) [data-title] ~ *,[data-dev="Tablet"] #testimonials [data-tspopbox]:not([data-tswrapped]) p{opacity:0 !important}
 [data-dev="Tablet"] #testimonials [data-tsrow] > [data-reveal]:not([data-tsshow]) p[data-tsq],[data-dev="Tablet"] #testimonials [data-tspopbox]:not([data-tsshow]) p{opacity:0 !important}
@@ -2835,7 +2840,8 @@ class Component extends DCLogic {
     });
     this._svTextSig = this._svTextSize = this._fitSig = this._svLongSig = '';
   }
-  applyAccent() {
+  applyAccent() { return window.__still ? window.__still(() => this._applyAccent()) : this._applyAccent(); }
+  _applyAccent() {
     const root = this.rootRef.current;
     if (!root) return;
     root.style.setProperty('--blue', this.props.accent ?? '#FFB600');
@@ -4201,7 +4207,8 @@ class Component extends DCLogic {
       if (root.style.getPropertyValue('--talkml') !== ml) root.style.setProperty('--talkml', ml);
       if (root.style.getPropertyValue('--talkw') !== w) root.style.setProperty('--talkw', w);
     };
-    this._fitTick = () => {
+    this._fitTick = () => (window.__still ? window.__still(this._fitTick0) : this._fitTick0()); // measured as if nothing were on its way in (entrance.js)
+    this._fitTick0 = () => {
       this._baCopyFit && this._baCopyFit();
       this._ctCols && this._ctCols();
       this.rhythm(); this._fitMore(); this._fitSvVid(); this._fitTsPopImg && this._fitTsPopImg(); this._fitTalk(); this.pjFit(); this.rhythm(); this._introLayout();
@@ -4423,13 +4430,13 @@ class Component extends DCLogic {
       const lmA = ra && ra.querySelector('#about [data-learnmore]');
       if (!bd || !lmA) { this._aboutRiseT = setTimeout(this._aboutRise, 300); return; }
       const kf = [{ opacity: 0, transform: 'translateY(0px)' }, { opacity: 1, transform: 'translateY(-60px)' }];
-      const opt = (delay) => ({ duration: 4000, delay, fill: 'both', easing: 'cubic-bezier(.25,.6,.3,1)' });
+      const opt = (delay) => ({ duration: 1700, delay, fill: 'both', easing: 'cubic-bezier(.25,.6,.3,1)' });
       const build = () => {
         (this._aboutAnims || []).forEach((a) => a.cancel());
         this._aboutAnims = [];
         if (this.device !== 'Desktop') return;
-        this._aboutAnims = [bd.animate(kf, opt(2000)), lmA.animate(kf, opt(2800))];
-        this._aboutAnims.forEach((a) => a.pause());
+        this._aboutAnims = [bd.animate(kf, opt(450)), lmA.animate(kf, opt(900))];
+        this._aboutAnims.forEach((a) => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? a.finish() : a.pause()));
       };
       build();
       this._aboutRiseBuild = build;
@@ -4438,7 +4445,7 @@ class Component extends DCLogic {
         es.forEach((e) => {
           if (e.isIntersecting && this.device === 'Desktop' && !this._aboutPlayed) {
             this._aboutPlayed = true;
-            (this._aboutAnims || []).forEach((a) => { a.currentTime = 0; a.play(); });
+            (this._aboutAnims || []).forEach((a) => { if (a.playState === 'finished') return; a.currentTime = 0; a.play(); });
           }
         });
       }, { threshold: 0.5 });
@@ -4466,7 +4473,9 @@ class Component extends DCLogic {
       });
     }, { threshold: 0.18 });
     const root = this.rootRef.current;
-    if (root && this.props.revealMotion !== false) root.querySelectorAll('[data-reveal]').forEach((el) => {
+    // computers and tablets: entrance.js brings the sections in
+    const calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (root && this.props.revealMotion !== false && this.device === 'Mobile' && !calm) root.querySelectorAll('[data-reveal]').forEach((el) => {
       el.style.opacity = '0.001'; el.style.transform = 'translateY(34px)';
       el.style.transition = 'opacity .8s cubic-bezier(.16,.84,.34,1), transform .8s cubic-bezier(.16,.84,.34,1)';
       this._io.observe(el);

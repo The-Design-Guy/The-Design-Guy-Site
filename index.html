@@ -362,8 +362,8 @@ html[data-vwbar="hide"]::-webkit-scrollbar,html[data-vwbar="hide"] body::-webkit
 html[data-omni-on] [data-stickybar]{visibility:hidden}
 html[data-omni-on] [data-view]:not([data-dev="Mobile"]) [data-footbase]{display:none !important}
 #services[data-svtight]{--svebmb:28px;--svtabmb:26px;--svchipsbottom:56px;--svrmb:56px;--svrows:minmax(0,1fr)}
-#services:is([data-svtight="2"],[data-svtight="3"],[data-svtight="4"]){--sectop2:48px;--svebmb:24px;--svtabmb:22px;--svh3m:0 0 12px;--svpm:0 0 16px;--svtabpad:10px 7px}
-#services:is([data-svtight="3"],[data-svtight="4"]){--sectop2:28px;--svchipsbottom:48px;--svrmb:48px;--svebmb:22px;--svpmax:none;--svtabgap:0px;--svtabwrap:nowrap;--svtabpad:10px 5px}
+#services:is([data-svtight="2"],[data-svtight="3"],[data-svtight="4"]){--svebmb:24px;--svtabmb:22px;--svh3m:0 0 12px;--svpm:0 0 16px;--svtabpad:10px 7px}
+#services:is([data-svtight="3"],[data-svtight="4"]){--svchipsbottom:48px;--svrmb:48px;--svebmb:22px;--svpmax:none;--svtabgap:0px;--svtabwrap:nowrap;--svtabpad:10px 5px}
 #services:is([data-svtight="3"],[data-svtight="4"]) [data-tab]{letter-spacing:.08em !important}
 #services[data-svtight="4"]{--svpm:0 0 4px}
 #services[data-svtight="4"][data-svclip]{--svmoredisp:block}
@@ -493,7 +493,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-mitem][data-open="true"] [data-mchev]{transform:rotate(180deg)}
 [data-pdev="stack"] > [data-projsec]{height:calc(var(--vh,100dvh) - var(--headh,76px)) !important;min-height:0;overflow:hidden !important}
 [data-pdev="stack"] > [data-projsec] > div{height:100% !important}
-[data-pdev="stack"] [data-pfit]{overflow:visible !important;padding:40px 0 !important}
+[data-pdev="stack"] [data-pfit]{overflow:visible !important;padding:var(--ebpad,40px) 0 40px !important}
 [data-pdev="stack"] [data-pmedia]{position:relative !important;aspect-ratio:4 / 3;height:auto !important;margin:0 0 40px !important;border-radius:10px;overflow:hidden}
 [data-pdev="stack"] [data-screen-label="P8 Client"] [data-pmedia]{margin-top:var(--clmt,0px) !important}
 [data-ovsec][data-ovtab="1"] div[style*="display: grid;"]:has(> div[style*="grid-area: 1 / 1"] > p){margin-top:80px !important}
@@ -506,7 +506,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-pdev="stack"] [data-pcards]{grid-template-rows:auto !important;padding:0 0 40px !important}
 [data-pdev="stack"] [data-pcards] > div{min-height:160px}
 [data-pdev="stack"] [data-pba]{aspect-ratio:4 / 3;grid-row:auto !important}
-[data-nuwrap]{height:100%;box-sizing:border-box;padding:clamp(28px,6.5dvh,72px) calc(var(--margin,80px) + (100% - 2 * var(--margin,80px)) / 12);display:flex;flex-direction:column;gap:clamp(20px,4.5dvh,48px)}
+[data-nuwrap]{height:100%;box-sizing:border-box;padding:var(--ebpad,72px) calc(var(--margin,80px) + (100% - 2 * var(--margin,80px)) / 12) clamp(28px,6.5dvh,72px);display:flex;flex-direction:column;gap:clamp(20px,4.5dvh,48px)}
 [data-nuhead]{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
 [data-nunote]{margin:0;max-width:44ch;font-size:var(--bodyfs,14px);line-height:1.6;color:rgba(255,255,255,.76)}
 [data-nutabs]{display:none}
@@ -517,11 +517,11 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-nugroup] dl > div{display:flex;flex-direction:column-reverse;justify-content:center;gap:4px;border-bottom:1px solid var(--line)}
 [data-nugroup] dd{margin:0;font-family:Karantina;font-weight:700;font-size:clamp(34px,6.4dvh,68px);line-height:.95;letter-spacing:1px;color:var(--accent);white-space:nowrap}
 [data-nugroup] dt{font-size:var(--bodyfs,14px);line-height:1.4;color:rgba(255,255,255,.76)}
-[data-dev="Tablet"] [data-nuwrap]{padding:40px var(--margin,40px)}
+[data-dev="Tablet"] [data-nuwrap]{padding:var(--ebpad,40px) var(--margin,40px) 40px}
 [data-dev="Tablet"] [data-nuhead],[data-dev="Mobile"] [data-nuhead]{flex-direction:column;align-items:flex-start;gap:16px}
 [data-dev="Tablet"] [data-nugroup] dd{font-size:clamp(34px,5vw,46px)}
-[data-dev="Mobile"] [data-nuwrap]{padding:28px 20px calc(var(--stickyh,60px) + 16px);gap:16px}
-@media (max-height:720px){[data-dev="Mobile"] [data-nuwrap]{padding-top:20px;gap:8px}
+[data-dev="Mobile"] [data-nuwrap]{padding:var(--ebpad,16px) 20px calc(var(--stickyh,60px) + 16px);gap:16px}
+@media (max-height:720px){[data-dev="Mobile"] [data-nuwrap]{gap:8px}
 [data-dev="Mobile"] [data-nuhead]{gap:10px}
 [data-dev="Mobile"] [data-nunote]{line-height:1.45}
 [data-dev="Mobile"] [data-nugroup] dd{font-size:31px}
@@ -553,13 +553,11 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-pmedia]{overflow:visible !important;clip-path:inset(-200px -40px 0 -40px);border-radius:0 !important;pointer-events:none}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-prtail] > div:last-of-type p,[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-prtail] > div:nth-last-child(3) p{max-width:calc((100% - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px)) !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] h2 + p{max-width:calc((100% - 5 * var(--gutter,20px)) / 3 + var(--gutter,20px)) !important}
-[data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-pfit] > h2{margin-top:46px !important}
 [data-dev="Tablet"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-prtail] > div{padding:clamp(10px,calc((100dvh - 740px) * .06),22px) 0 !important}
 /* tablet, phones stage (design process): one background for the whole section, title in columns 1-3, the current part's text in 4-6 and its number at the bottom right, phones across the full width */
 [data-dev="Tablet"] [data-projsec][data-scwide]{background:radial-gradient(90% 80% at 55% 60%,#151515 0%,#0b0b0b 70%) !important}
 [data-dev="Tablet"] [data-scwide] [data-pmedia]{background:none !important}
 [data-dev="Tablet"] [data-scwide] [data-scbox]{background:none !important;overflow:visible !important;border-radius:0 !important;padding:72px 0 28px !important}
-[data-dev="Tablet"] [data-scwide] [data-pfit] > h2{margin-top:46px !important}
 [data-dev="Tablet"] [data-scwide] h2 + p{max-width:calc((100% - 5 * var(--gutter,20px)) / 2 + 2 * var(--gutter,20px)) !important}
 [data-dev="Tablet"] [data-scwide] [data-syol]{position:absolute !important;left:calc(50% + var(--gutter,20px) / 2) !important;right:var(--margin,40px) !important;top:92px !important;margin:0 !important;border-top:none !important}
 [data-dev="Tablet"] [data-scwide] [data-syol]{grid-template-columns:minmax(0,1fr) !important}
@@ -584,7 +582,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Mobile"][data-pjid="the-15-project"] [data-screen-label="P4 System"] [data-pfit]{pointer-events:none}
 [data-dev="Mobile"][data-pjid="the-15-project"] [data-screen-label="P4 System"] [data-pfit] :is(li,button){pointer-events:auto}
 [data-dev="Mobile"][data-pjid="the-15-project"] [data-screen-label="P4 System"] [data-pmedia]{z-index:2}
-@media (max-height:740px){[data-dev="Desktop"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-pfit],[data-dev="Desktop"][data-pjid="the-15-project"] [data-screen-label="P4 System"] [data-pfit]{padding:40px 0 !important}}
+@media (max-height:740px){[data-dev="Desktop"][data-pjid="the-15-project"] [data-screen-label="P3 Problem"] [data-pfit],[data-dev="Desktop"][data-pjid="the-15-project"] [data-screen-label="P4 System"] [data-pfit]{padding-bottom:40px !important}}
 @media (max-height:740px){[data-dev="Desktop"][data-pjid="the-15-project"] [data-prtail]{padding-top:14px !important}[data-dev="Desktop"][data-pjid="the-15-project"] [data-prtail] > div{padding:9px 0 !important}[data-dev="Desktop"][data-pjid="the-15-project"] [data-syol] > li{padding:9px 0 !important}}
 [data-pjid="the-15-project"] [data-herofade]{background:transparent !important;-webkit-mask-image:none !important;mask-image:none !important}
 [data-pjid="the-15-project"] [data-herofade] [data-keepgrad]{display:none}
@@ -608,7 +606,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 @media (max-height:740px),(max-width:1240px){[data-dev="Desktop"] [data-imnum]{position:absolute !important;top:20px;right:22px;font-size:calc(var(--h2) * .8) !important}[data-dev="Desktop"] [data-imcard]{justify-content:flex-end !important;padding:22px !important}[data-dev="Desktop"] [data-immore]{left:22px !important;bottom:22px !important}}
 @media (max-height:740px){[data-dev="Desktop"] [data-imcard] [data-imtxt]{transform:none !important;gap:6px !important}[data-dev="Desktop"] [data-imtxt] > :first-child{padding-right:40px;line-height:1.2}[data-dev="Desktop"] [data-immore]{display:none !important}}
 @media (max-height:740px){[data-dev="Mobile"] [data-imphone="1"] [data-imtxt] > :last-child{display:none}[data-dev="Mobile"] [data-imphone="1"] [data-pfit] > div:last-child p{font-size:14px !important;line-height:1.45 !important}[data-dev="Mobile"] [data-imph]{height:236px}[data-dev="Mobile"] [data-imphone="1"] [data-imtxt] > :first-child{padding-right:22px}[data-dev="Mobile"] [data-clsl]{align-items:flex-start;justify-content:flex-end}[data-dev="Mobile"] [data-clsl] > div{width:min(64cqw,max(185px,calc(100dvh - 415px)))}}
-@media (max-height:600px){[data-dev="Mobile"] [data-imphone="1"] [data-pfit]{padding-top:16px !important}[data-dev="Mobile"] [data-imph]{height:178px;top:42px}[data-dev="Mobile"] [data-imphone="1"] [data-pfit] > div:last-child{gap:8px !important;padding-top:12px !important;margin-top:0 !important}[data-dev="Mobile"] [data-imphone="1"] [data-pfit] > div:last-child p{font-size:12.5px !important;line-height:1.35 !important}}
+@media (max-height:600px){[data-dev="Mobile"] [data-imph]{height:178px;top:42px}[data-dev="Mobile"] [data-imphone="1"] [data-pfit] > div:last-child{gap:8px !important;padding-top:12px !important;margin-top:0 !important}[data-dev="Mobile"] [data-imphone="1"] [data-pfit] > div:last-child p{font-size:12.5px !important;line-height:1.35 !important}}
 /* the desktop design on a small tablet held sideways: tighter type so nothing is cut */
 @media (max-width:1080px){[data-dev="Desktop"] > header a,[data-dev="Desktop"] > header button{white-space:nowrap}
 [data-dev="Desktop"] [data-imphone="1"] [data-imcard]{padding:16px !important}
@@ -618,7 +616,7 @@ p[data-tswrap]::before{content:"";float:right;width:var(--tsw,0px);height:var(--
 [data-dev="Desktop"] [data-imphone="1"] [data-immore]{left:16px !important;bottom:16px !important}}
 @media (max-width:1080px) and (max-height:740px){[data-dev="Desktop"] [data-screen-label="P4 System"] [data-syol] > li{padding:5px 0 !important}
 [data-dev="Desktop"] [data-screen-label="P4 System"] [data-syol] > li :is(span,div,p){font-size:12.5px !important;line-height:1.35 !important}
-[data-dev="Desktop"] [data-screen-label="P4 System"] [data-pfit]{padding:28px 0 16px !important}}
+[data-dev="Desktop"] [data-screen-label="P4 System"] [data-pfit]{padding-bottom:16px !important}}
 /* tablet, cards + phone (concept to impact): cards stacked on the right 2.5 columns, the open one in the desktop proportions (302 / 320), the phone large on the left */
 [data-dev="Tablet"] [data-imphone="1"]{--imcol:calc((100cqw - 2 * var(--margin,40px) - 5 * var(--gutter,20px)) / 6);--imw:calc(2.5 * var(--imcol) + 2 * var(--gutter,20px));container-type:size}
 [data-dev="Tablet"] [data-imphone="1"] [data-imgrid]{grid-area:auto !important;position:absolute;right:var(--margin,40px);top:40px;bottom:40px;width:var(--imw);padding:0 !important;display:flex !important;flex-direction:column;gap:16px !important}
@@ -690,13 +688,10 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 [data-tabwide] > header nav{margin-left:auto}
 @media (max-height:900px){[data-tabwide] [data-mscroll]{gap:24px !important;padding-top:28px !important;--menufs:36px;--menukidpad:6px}}
 /* "Not your typical designer." fills its section: almost twice the normal headline, smaller only where the screen is too low for four lines */
-[data-dev="Desktop"] #about{--abtop:155px}
-[data-tabwide] #about{--abtop:56px}
+[data-dev="Desktop"] #about{--abtop:calc(var(--ebpad,80px) + 38px)}
 [data-dev="Desktop"] #about h1{font-size:min(calc(1.9 * var(--h1)),calc((var(--vh,100dvh) - var(--headh,76px) - var(--abtop) - 28px) / 3.7)) !important;line-height:.92 !important}
-[data-tabwide] #services{--sectop2:20px !important}
 /* home, tablet held sideways: titles start on column 2; the last section's running text takes columns 2-4 */
 [data-tabwide] #testimonials [data-reveal]:has(> h2){padding-left:calc(var(--col1,67px) + 24px)}
-@media (max-height:740px){[data-dev="Desktop"][data-tabwide] #talk [data-talkcol]{padding-top:20px !important}}
 /* popups, tablet held sideways: columns 2-11, a fifth taller than on desktop as far as the screen allows; the head above the box and OMNI's strip stay clear */
 [data-tabwide]{--popw:calc(10 * var(--col1,67px) + 216px)}
 [data-tabwide] [data-tsov]{--tspoph1:min(calc((7 * var(--col1,67px) + 144px) * .8),calc((var(--vh,100dvh) - var(--headh,76px) - 52px) / 1.2));--tspopr:calc(var(--tspoph1) * -.386);--tspopqmax:calc(5.5 * var(--col1,67px) + 96px);padding-bottom:88px !important}
@@ -709,8 +704,8 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 [data-tabwide] #services [data-tab]:first-child{padding-left:0 !important}
 /* ... the flat pictures of the 2D/3D section stand clear of its two buttons */
 [data-dev="Desktop"][data-tabwide] [data-imphone="1"] [data-imph]{align-self:center;margin-bottom:0;height:min(522px,calc(100% - 88px),calc(((100vw - 312px) / 4 + 48px) * 2.187));translate:6px 0}
-@media (max-width:1080px){[data-dev="Desktop"][data-tabwide] [data-imphone="1"] [data-imph]{height:min(450px,calc(100% - 88px))}}
-[data-tabwide] [data-imphone="1"] [data-pfit] > div:first-child{max-width:176px;line-height:1.5}
+@media (max-width:1080px){[data-dev="Desktop"][data-tabwide] [data-imphone="1"] [data-imph]{height:min(410px,calc(100% - 128px));translate:6px 20px}}
+[data-tabwide] [data-imphone="1"] [data-pfit] > div:first-child{white-space:nowrap}
 [data-tabwide] #proof [data-parallax]{margin-left:0 !important}
 [data-tabwide] [data-screen-label="P4 System"] [data-ldeckwrap]:not([data-scx]){height:79% !important}
 /* tablet held sideways: the outer columns are wide, so the content uses all twelve, from column 1 to column 12 */
@@ -731,6 +726,7 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 [data-tabwide][data-pjid="the-15-project"] [data-screen-label="P9 Outcome"] [data-ocbtns]{margin-top:auto !important}
 [data-tabwide][data-pjid="the-15-project"] [data-screen-label="P9 Outcome"] [data-pfit]{grid-column:2 / 6 !important;max-width:calc(100vw - var(--tnw) - var(--col1,67px) - 68px) !important}
 [data-tabwide][data-pjid="the-15-project"] [data-imphone="1"] [data-imph]{justify-self:end;translate:none;height:min(600px,calc(100% - 88px),calc((3 * var(--col1,67px) + var(--imtrim,13px)) * 2.187)) !important}
+@media (max-width:1080px){[data-tabwide][data-pjid="the-15-project"] [data-imphone="1"] [data-imph]{translate:0 20px;height:min(410px,calc(100% - 128px)) !important}}
 @media (min-height:790px){[data-tabwide][data-pjid="the-15-project"]{--imtrim:0px}}
 [data-tabwide][data-pjid="the-15-project"] [data-imphone="1"] [data-pfit] > div:last-child{max-width:calc(2 * var(--col1,67px) + 24px) !important}
 [data-tabwide][data-pjid="the-15-project"] [data-screen-label="P10 Next project"] > div > div{grid-column:2 / 13 !important}
@@ -738,21 +734,21 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 /* tablet held sideways: the closing video is as tall as the section (100dvh less the header and OMNI's strip), the text takes what is left beside it */
 [data-tabwide]{--tnw:min(calc(var(--vh,100dvh) - var(--headh,76px)),calc(100vw - 470px));--tntext:min(calc(100vw - var(--tnw) - 48px),480px)}
 [data-dev="Desktop"][data-tabwide] :is([data-ocmedia],[data-ctmedia]){width:var(--tnw) !important}
-[data-tabwide] [data-screen-label="P9 Outcome"] [data-pfit]{max-width:var(--tntext) !important}
+[data-tabwide] [data-screen-label="P9 Outcome"] [data-pfit]{max-width:min(calc(100vw - var(--tnw) - var(--col1,67px) - 68px),480px) !important}
 /* upright tablet: the closing video dissolves into the section's colour on its left; solid at the edge, still nearly solid at 10% */
 [data-dev="Tablet"] [data-talkgrad]{background:linear-gradient(90deg,rgb(16,16,16) 0%,rgba(16,16,16,.95) 10%,rgba(16,16,16,.75) calc(var(--tgstop,48.8%) * .62),rgba(16,16,16,0) calc(var(--tgstop,48.8%) + 8%)) !important}
 [data-dev="Tablet"] [data-ocgrad]{background:linear-gradient(90deg,rgb(1,3,2) 0%,rgba(1,3,2,.95) 10%,rgba(1,3,2,.75) calc(var(--ocgstop,48.8%) * .62),rgba(1,3,2,0) calc(var(--ocgstop,48.8%) + 8%)) !important}
 @media (max-height:740px),(max-width:1240px){[data-dev="Desktop"] [data-badrag]{display:none !important}}
 @media (max-aspect-ratio:3/2){[data-dev="Desktop"] [data-scbox]{--scpad:20px 64px 20px 20px}[data-dev="Desktop"] [data-scbox] > div:has(> [data-ldeckwrap]){flex:0 1 auto !important;height:calc((100cqw - 28px) / 2 * 820 / 375 / .86);max-height:100%;margin:auto 0}}
 /* a text column that is taller than its screen gets tighter, step by step (see pjFit) */
-[data-pfit][data-tight]:not([data-bacopy]){padding-top:40px !important;padding-bottom:24px !important}
+[data-pfit][data-tight]:not([data-bacopy]){padding-bottom:24px !important}
 [data-pfit][data-tight] [data-prtail]{padding-top:14px !important}
 [data-pfit][data-tight] [data-prtail] > div{padding:9px 0 !important}
 [data-pfit][data-tight] [data-syol] > li{padding:9px 0 !important}
 [data-screen-label="P8 Client"] [data-pfit][data-tight] > h2 + div{gap:10px !important;margin-top:32px !important}
 [data-screen-label="P8 Client"] [data-pfit]:is([data-tight="2"],[data-tight="3"]) p{font-size:calc(var(--bodyfs,14px) * 1.08) !important;line-height:1.4 !important}
 [data-pfit]:is([data-tight="2"],[data-tight="3"]) :is(p,li,li *,[data-prtail] *){line-height:1.35 !important}
-[data-pfit][data-tight="3"]{zoom:.88}
+[data-screen-label]:not([data-screen-label="P9 Outcome"]) > * > [data-pfit][data-tight="3"] > h2 ~ *{zoom:.88}
 [data-bacopy][data-tight]{gap:8px !important}
 [data-dev="Tablet"] [data-screen-label="P5 Before After"] [data-pba]{margin-top:20px !important}
 [data-dev="Mobile"] [data-screen-label="P8 Client"] button[aria-label="Watch testimonial video"]{justify-content:flex-start !important;padding-top:88px !important}
@@ -783,7 +779,20 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 /* phone held sideways: the mobile design, sized for the short wide screen */
 @media (min-width:561px){[data-view][data-dev="Mobile"] > #intro{--vh:100dvh;height:100dvh !important}[data-dev="Mobile"][data-pjid="the-15-project"] [data-scbox]{inset:0 0 100px 0 !important}[data-dev="Mobile"][data-pjid="the-15-project"] [data-syol][data-sycm]{padding-top:84px !important}[data-dev="Mobile"][data-pjid="the-15-project"] [data-scbox] button[aria-label*="rev"]{left:96px !important}[data-dev="Mobile"] [data-clsl]{align-items:flex-start !important;justify-content:flex-end !important;padding-right:var(--margin,20px)}[data-dev="Mobile"] [data-clsl] > div{width:330px !important}[data-dev="Mobile"] [data-ringviz] > div{width:270px !important}}
 }
-@media (max-height:740px){[data-dev="Desktop"] [data-screen-label="P5 Before After"] h2{font-size:calc(var(--font-h2) * .86) !important}[data-dev="Desktop"] [data-talkbody]{margin-top:24px !important}[data-dev="Desktop"] [data-talkcol]{padding-top:56px !important;padding-bottom:40px !important}}
+@media (max-height:740px){[data-dev="Desktop"] [data-screen-label="P5 Before After"] h2{font-size:calc(var(--font-h2) * .86) !important}[data-dev="Desktop"] [data-talkbody]{margin-top:24px !important}[data-dev="Desktop"] [data-talkcol]{padding-top:var(--ebpad,40px) !important}}
+[data-btmrow],[data-btmtext]{position:relative}
+#about{overflow-anchor:none} /* a redraw inside it must not move the page while the next section is open */
+[data-dev]:not([data-dev="Desktop"]) [data-talkeb],[data-dev="Desktop"] [data-eb]{white-space:nowrap !important}
+[data-dev="Desktop"] [data-screen-label="P9 Outcome"] [data-pfit]{padding-bottom:var(--btngap,100px) !important}
+@media (max-height:740px){[data-dev="Desktop"][data-dev] [data-screen-label="P9 Outcome"] [data-pfit] > h2 + div{margin-top:auto !important;padding-top:12px !important;gap:8px !important}
+[data-dev="Desktop"] [data-screen-label="P9 Outcome"] [data-pfit] > h2 + div p{line-height:1.35 !important}
+[data-dev="Desktop"] #talk [data-talkbody]{gap:9px !important;margin-top:18px !important}
+[data-dev="Desktop"] #talk [data-talkbody] p{line-height:1.38}}
+/* a low tablet held sideways: the testimonial cards give their spare room to the quote */
+@media (max-height:740px){[data-tabwide] #testimonials [data-tsrow] > [data-reveal]{--tscardpad:18px 20px 22px;gap:10px !important}
+[data-tabwide] #testimonials [data-tsrow] > [data-reveal] > div:has(> [data-tsq]){gap:10px !important;overflow:visible !important}
+[data-tabwide] #testimonials [data-tsrow] [data-tsmore]{white-space:nowrap !important;width:max-content;max-width:none !important;padding:7px 8px;letter-spacing:.04em}}
+@media (max-width:1080px) and (max-height:740px){[data-dev="Desktop"] :is([data-screen-label="P9 Outcome"] [data-pfit] > h2 + div p,#talk [data-talkbody] p){font-size:13px !important}}
 [data-svstrip] [data-title]{font-size:var(--svcardfs,clamp(16px,1.25vw,21px)) !important}
 </style>
 </helmet>
@@ -1199,7 +1208,7 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
       
       <div style="flex:1 1 auto;display:flex;align-items:var(--m2align,flex-start);justify-content:space-between;gap:var(--gutter);flex-wrap:wrap;padding-top:var(--m2top2,0px);padding-bottom:var(--m2bottom,0px)">
       <div data-reveal="1" style="flex:1 1 var(--h1basis,0);min-width:0;max-width:var(--h1max,20ch);margin-left:var(--h1indent,0px);display:flex;flex-direction:column;align-self:stretch;position:relative;justify-content:var(--h1just,flex-start)">
-        <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);margin-bottom:18px;margin-top:var(--eyebrowtop,0px);position:var(--ebpos,static);top:0;left:0;white-space:pre">{{ m.eyebrow }}</div>
+        <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);margin-bottom:18px;margin-top:var(--eyebrowtop,0px);position:var(--ebpos,static);top:0;left:0;white-space:pre">{{ m.eyebrow }}</div>
         <h1 style="font-family:Karantina;font-weight:700;font-size:var(--h1);line-height:var(--h1lh,1.02);letter-spacing:1px;margin:var(--h1my,0) 0;transform:translateY(var(--h1shift,0px));text-wrap:balance">
           <sc-for list="{{ m.lines }}" as="ln" hint-placeholder-count="2">
             <span style="display:block;margin-top:{{ ln.gap }}">{{ ln.before }}<span data-ink="1" style="color:inherit">{{ ln.accent }}</span>{{ ln.after }}<span data-ink="1" style="color:inherit">{{ ln.dot }}</span></span>
@@ -1267,7 +1276,7 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
       <div style="grid-column:var(--svleft,auto);display:var(--svleftdisp,flex);flex-direction:column;min-height:0">
         <div data-reveal="1" style="order:1;grid-column:var(--ga-eb,auto);grid-row:var(--gr-eb,auto);border-bottom:var(--svebbb,none);padding-bottom:var(--svebpb,0);display:flex;flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:var(--svebmb,clamp(28px,3vw,48px))">
           <div>
-            <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);margin-bottom:20px;white-space:var(--svebws,pre-line)">{{ sv.eyebrow }}</div>
+            <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);margin-bottom:20px;white-space:var(--svebws,pre-line)">{{ sv.eyebrow }}</div>
             <h2 style="font-family:Karantina;font-weight:700;font-size:var(--svh2,var(--h2));line-height:.92;letter-spacing:1px;margin:0"><sc-for list="{{ sv.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
           </div>
           <p style="display:{{ sv.introDisplay }};max-width:46ch;margin:0;color:rgba(255,255,255,.6);font-size:var(--bodyfs,clamp(14px,1.05vw,18px));white-space:pre-line">{{ sv.intro }}</p>
@@ -1405,10 +1414,10 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
         <div data-pfline="1" style="display:var(--pfld,block);position:absolute;left:var(--pfll,80px);right:var(--pflr,40px);bottom:0;height:var(--pflh,3px);background:var(--accent);z-index:2;pointer-events:none"></div>
       </div>
       <div data-pfcol="1" style="position:relative;z-index:1;display:var(--pfcoldisp,block);order:var(--pfo-col,0)">
-        <div style="position:relative;z-index:1;grid-column:var(--pffull,auto);order:1;font-family:JetBrains Mono;font-size:var(--pfebfs,12px);letter-spacing:.24em;color:var(--mid);margin-bottom:var(--pfebmb,22px);white-space:pre-line">{{ pf.eyebrow }}</div>
+        <div data-eb="1" style="position:relative;z-index:1;grid-column:var(--pffull,auto);order:1;font-family:JetBrains Mono;font-size:var(--pfebfs,12px);letter-spacing:.24em;color:var(--mid);margin-bottom:var(--pfebmb,22px);white-space:pre-line">{{ pf.eyebrow }}</div>
         <h2 style="position:relative;z-index:1;grid-column:var(--pffull,auto);order:2;font-family:Karantina;font-weight:700;font-size:var(--pfh2fs,var(--h2));line-height:.92;letter-spacing:1px;margin:0 0 var(--pfh2mb,26px)"><sc-for list="{{ pf.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
-        <div style="position:relative;z-index:1;grid-column:var(--pftcol,auto);grid-row:var(--pftrow,auto);align-self:var(--pftalign,auto);order:4;display:flex;flex-direction:column;gap:16px;margin:var(--pftm,0 0 clamp(30px,calc(var(--vh,100dvh) - 541px),80px));max-width:var(--pftmax,52ch)"><sc-for list="{{ pf.paras }}" as="pp" hint-placeholder-count="2"><p style="margin:0;font-size:var(--bodyfs,clamp(14px,1.05vw,18px));white-space:pre-line;color:{{ pp.color }};max-width:{{ pp.maxw }}"><sc-for list="{{ pp.parts }}" as="bp" hint-placeholder-count="1"><span style="color:{{ bp.color }};font-weight:{{ bp.weight }}">{{ bp.text }}</span></sc-for></p></sc-for></div>
-        <div style="position:relative;z-index:1;grid-column:var(--pfbcol,var(--pftcol,auto));grid-row:var(--pfbrow,auto);align-self:var(--pfbalign,auto);order:5;display:flex;flex-direction:var(--pfbdir,row);align-items:var(--pfbai,normal);gap:var(--pfbgap2,var(--pfbgap,12px));flex-wrap:wrap">
+        <div data-btmtext="1" style="position:relative;z-index:1;grid-column:var(--pftcol,auto);grid-row:var(--pftrow,auto);align-self:var(--pftalign,auto);order:4;display:flex;flex-direction:column;gap:16px;margin:var(--pftm,0 0 clamp(30px,calc(var(--vh,100dvh) - 541px),80px));max-width:var(--pftmax,52ch)"><sc-for list="{{ pf.paras }}" as="pp" hint-placeholder-count="2"><p style="margin:0;font-size:var(--bodyfs,clamp(14px,1.05vw,18px));white-space:pre-line;color:{{ pp.color }};max-width:{{ pp.maxw }}"><sc-for list="{{ pp.parts }}" as="bp" hint-placeholder-count="1"><span style="color:{{ bp.color }};font-weight:{{ bp.weight }}">{{ bp.text }}</span></sc-for></p></sc-for></div>
+        <div data-btmrow="1" style="position:relative;z-index:1;grid-column:var(--pfbcol,var(--pftcol,auto));grid-row:var(--pfbrow,auto);align-self:var(--pfbalign,auto);order:5;display:flex;flex-direction:var(--pfbdir,row);align-items:var(--pfbai,normal);gap:var(--pfbgap2,var(--pfbgap,12px));flex-wrap:wrap">
           <a href="#talk" style="background:var(--blue);color:#000;border:1.5px solid var(--blue);font-family:Outfit;font-weight:800;font-size:var(--pfbfs,13px);letter-spacing:var(--pfbls,.12em);padding:var(--pfbpad,15px 26px);border-radius:5px;transition:background .3s,color .3s,border-color .3s" style-hover="background:transparent;color:var(--accent);border-color:var(--accent)">LET'S TALK</a>
           <button data-wtsbtn="1" onClick="{{ learnMore }}" style="display:var(--wtsdisp,inline-flex);text-align:left;line-height:1.35;align-items:center;gap:10px;background:transparent;color:var(--pfwc,var(--accent));border:1.5px solid transparent;font-family:Outfit;font-weight:800;font-size:var(--pfbfs,13px);letter-spacing:var(--pfbls,.12em);padding:var(--pfbpad,15px 26px);border-radius:5px;cursor:pointer;transition:var(--pfwtr,background .3s,border-color .3s)" style-hover="border-color:var(--pfwhb,var(--accent));color:var(--accent)">WHAT THEY<br style="display:var(--wtsbr,none)" /> SAY<span data-wtsarr="1" aria-hidden="true" style="display:var(--wtsarrd,block);vertical-align:middle;margin-left:var(--wtsarrml,0px);width:12px;height:12px;background:currentColor;-webkit-mask:url(./icons/right-chevron.svg) no-repeat center / contain;mask:url(./icons/right-chevron.svg) no-repeat center / contain;transition:transform .3s ease"></span></button>
         </div>
@@ -1419,7 +1428,7 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
   <section data-homesec="1" id="testimonials" data-seckey="testimonials" style="position:relative;overflow:hidden;height:var(--tsh,auto);min-height:calc(var(--vh,100dvh) - var(--headh,76px));box-sizing:border-box;padding:var(--tstop,var(--sec)) 0 var(--sec);background:var(--surffill,var(--gray));color:var(--ink)">
     <div style="max-width:var(--maxw);margin:0 auto;padding:0 var(--margin)">
       <div data-reveal="1" style="margin-bottom:var(--svebmb,clamp(28px,3vw,48px))">
-        <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);margin-bottom:20px;white-space:pre-line">{{ ts.eyebrow }}</div>
+        <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);margin-bottom:20px;white-space:pre-line">{{ ts.eyebrow }}</div>
         <h2 style="font-family:Karantina;font-weight:700;font-size:var(--svh2,var(--h2));line-height:.92;letter-spacing:1px;margin:0;color:var(--text)"><sc-for list="{{ ts.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
       </div>
       <div data-tsrow="1" style="display:grid;grid-template-columns:var(--tsgrid,repeat(4,minmax(0,1fr)));grid-auto-flow:var(--tsflow,row);grid-auto-columns:var(--tscard,auto);gap:var(--gutter);overflow-x:var(--tsov,visible);overflow-y:var(--tsovy,visible);scroll-snap-type:var(--tssnap,none);padding-top:var(--tsrowpt,0px);margin-top:var(--tsrowmt,0px);position:relative;z-index:1;scroll-padding-left:0px;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:var(--tsbleed,0px);padding-right:var(--tsbleed2,0px);transform:var(--tstf,none);transition:transform .75s cubic-bezier(.65,.02,.25,1);will-change:transform">
@@ -1527,10 +1536,10 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
   <section data-homesec="1" id="talk" data-seckey="cta" style="position:relative;min-height:calc(var(--vh,100dvh) - var(--headh,76px));height:var(--talkh,auto);overflow:var(--talkov,visible);box-sizing:border-box;background:var(--bgfill,var(--ink));color:var(--text);padding:var(--talkpad,80px 0 clamp(60px,6vw,100px))">
     <div style="max-width:var(--maxw);height:var(--talkgh,auto);box-sizing:border-box;margin:0 auto;padding:0 var(--margin);display:grid;grid-template-columns:var(--split);gap:clamp(32px,4vw,80px);align-items:var(--talkai,start)">
       <div data-reveal="1" data-talkcol="1" style="margin-left:var(--talkml,0px);width:var(--talkw,auto);max-width:var(--talkw,none);display:flex;flex-direction:column;align-items:flex-start;min-height:0;height:var(--talkgh,auto);box-sizing:border-box;padding:var(--talkcolpad,0)">
-        <div data-talkeb="1" style="font-family:JetBrains Mono;font-size:12px;letter-spacing:.24em;color:var(--blue);margin:0;white-space:pre-line">{{ ct.eyebrow }}</div>
-        <h2 data-talkh="1" style="font-family:Karantina;font-weight:700;font-size:var(--talkfs,var(--font-h2));line-height:var(--h1lh,1.02);letter-spacing:1px;margin:var(--talkhmt,24px) 0 var(--talkhmb,30px);text-wrap:balance;white-space:var(--talkws,normal)"><sc-for list="{{ ct.lines }}" as="ln" hint-placeholder-count="1"><span style="display:block;white-space:var(--talklws,pre-wrap)">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
+        <div data-eb="1" data-talkeb="1" style="font-family:JetBrains Mono;font-size:12px;letter-spacing:.24em;color:var(--blue);margin:0;white-space:pre-line">{{ ct.eyebrow }}</div>
+        <h2 data-talkh="1" style="font-family:Karantina;font-weight:700;font-size:var(--talkfs,var(--font-h2));line-height:var(--h1lh,1.02);letter-spacing:1px;margin:var(--ttlgap,20px) 0 var(--talkhmb,30px);text-wrap:balance;white-space:var(--talkws,normal)"><sc-for list="{{ ct.lines }}" as="ln" hint-placeholder-count="1"><span style="display:block;white-space:var(--talklws,pre-wrap)">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
         <div data-talkbody="1" style="display:flex;flex-direction:column;gap:14px;margin:var(--talkpm,0 0 36px);max-width:44ch"><sc-for list="{{ ct.paras }}" as="para" hint-placeholder-count="1"><p style="margin:0;white-space:pre-wrap;font-size:var(--bodyfs,clamp(14px,1.05vw,18px));color:rgba(255,255,255,.66)"><sc-for list="{{ para.parts }}" as="pt" hint-placeholder-count="1"><span style="color:{{ pt.color }};font-weight:{{ pt.weight }}">{{ pt.text }}</span></sc-for></p></sc-for></div>
-        <div data-talkbtns="1" style="display:flex;align-items:center;flex-wrap:wrap;gap:24px"><a href="mailto:the.guy@the-design-guy.com" style="display:inline-block;background:var(--blue);color:#000;border:1.5px solid var(--blue);font-family:Outfit;font-weight:800;font-size:var(--pfbfs,13px);letter-spacing:var(--pfbls,.12em);padding:var(--pfbpad,15px 26px);border-radius:5px;text-decoration:none;transition:background .3s,color .3s,border-color .3s" style-hover="background:transparent;color:var(--accent);border-color:var(--accent)">LET'S TALK</a><button data-sharebtn="1" onClick="{{ shareSite }}" style="display:var(--shdisp,inline-flex);text-align:left;line-height:1.35;align-items:center;gap:var(--shgap,10px);background:transparent;color:#fff;border:1.5px solid transparent;font-family:Outfit;font-weight:800;font-size:var(--shfs,var(--pfbfs,13px));letter-spacing:var(--shls,var(--pfbls,.12em));padding:var(--shpad,var(--pfbpad,15px 26px));border-radius:5px;cursor:pointer;transition:color .3s" style-hover="color:var(--accent)">{{ shareL1 }}<br style="display:var(--shbr,none)" /> {{ shareL2 }}<span data-wtsarr="1" aria-hidden="true" style="display:var(--sharrd,block);vertical-align:middle;margin-left:var(--sharrml,0px);width:12px;height:12px;background:currentColor;-webkit-mask:url(./icons/right-chevron.svg) no-repeat center / contain;mask:url(./icons/right-chevron.svg) no-repeat center / contain;transition:transform .3s ease"></span></button></div>
+        <div data-btmrow="1" data-talkbtns="1" style="display:flex;align-items:center;flex-wrap:wrap;gap:24px"><a href="mailto:the.guy@the-design-guy.com" style="display:inline-block;background:var(--blue);color:#000;border:1.5px solid var(--blue);font-family:Outfit;font-weight:800;font-size:var(--pfbfs,13px);letter-spacing:var(--pfbls,.12em);padding:var(--pfbpad,15px 26px);border-radius:5px;text-decoration:none;transition:background .3s,color .3s,border-color .3s" style-hover="background:transparent;color:var(--accent);border-color:var(--accent)">LET'S TALK</a><button data-sharebtn="1" onClick="{{ shareSite }}" style="display:var(--shdisp,inline-flex);text-align:left;line-height:1.35;align-items:center;gap:var(--shgap,10px);background:transparent;color:#fff;border:1.5px solid transparent;font-family:Outfit;font-weight:800;font-size:var(--shfs,var(--pfbfs,13px));letter-spacing:var(--shls,var(--pfbls,.12em));padding:var(--shpad,var(--pfbpad,15px 26px));border-radius:5px;cursor:pointer;transition:color .3s" style-hover="color:var(--accent)">{{ shareL1 }}<br style="display:var(--shbr,none)" /> {{ shareL2 }}<span data-wtsarr="1" aria-hidden="true" style="display:var(--sharrd,block);vertical-align:middle;margin-left:var(--sharrml,0px);width:12px;height:12px;background:currentColor;-webkit-mask:url(./icons/right-chevron.svg) no-repeat center / contain;mask:url(./icons/right-chevron.svg) no-repeat center / contain;transition:transform .3s ease"></span></button></div>
       </div>
       <div aria-hidden="true" data-talkgrad="1" data-keepgrad="1" style="display:none;position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,16,16,.96) 0%,rgba(16,16,16,.75) calc(var(--tgstop,48.8%) * .55),rgba(16,16,16,0) var(--tgstop,48.8%))"></div>
       <div data-ctmedia="1" style="position:var(--ctpos,relative);top:0;right:0;height:var(--cthh,auto);aspect-ratio:1/1;max-height:var(--ctmaxh,420px);background:#161616;border-radius:var(--ctrad,3px);overflow:hidden;z-index:0">
@@ -1548,9 +1557,9 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
       <span style="display:flex;flex-direction:column;align-items:center;gap:0;line-height:0"><img src="./icons/down-chevron.svg" alt="" style="width:9px;height:9px;margin-top:-3px;filter:invert(1);animation:chev 600ms linear infinite;animation-delay:0ms" /><img src="./icons/down-chevron.svg" alt="" style="width:9px;height:9px;margin-top:-3px;filter:invert(1);animation:chev 600ms linear infinite;animation-delay:200ms" /><img src="./icons/down-chevron.svg" alt="" style="width:9px;height:9px;margin-top:-3px;filter:invert(1);animation:chev 600ms linear infinite;animation-delay:400ms" /></span>
     </div>
     <div style="display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));column-gap:var(--gutter,24px);padding:0 var(--margin,80px);height:100%;box-sizing:border-box">
-      <div data-pfit="1" style="grid-column:var(--pstack,2 / 7);display:flex;flex-direction:column;padding:80px 0;min-height:0;overflow:hidden">
-        <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.hero.eyebrow }}</div>
-        <h1 data-pjh1="1" style="margin:calc(40px * var(--fk,1)) 0 0;font-family:Karantina;font-weight:700;font-size:var(--pjh1fs,var(--font-h1,var(--h1)));line-height:var(--h1lh,1.02);letter-spacing:1px;color:var(--text)"><span data-h1set="a" style="display:var(--pjh1a,contents)"><sc-for list="{{ pj.hero.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></span><span data-h1set="b" style="display:var(--pjh1b,none)"><sc-for list="{{ pj.hero.lines2 }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></span></h1>
+      <div data-pfit="1" style="grid-column:var(--pstack,2 / 7);display:flex;flex-direction:column;padding:var(--ebpad,80px) 0 80px;min-height:0;overflow:hidden">
+        <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.hero.eyebrow }}</div>
+        <h1 data-pjh1="1" style="margin:var(--ttlgap,20px) 0 0;font-family:Karantina;font-weight:700;font-size:var(--pjh1fs,var(--font-h1,var(--h1)));line-height:var(--h1lh,1.02);letter-spacing:1px;color:var(--text)"><span data-h1set="a" style="display:var(--pjh1a,contents)"><sc-for list="{{ pj.hero.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></span><span data-h1set="b" style="display:var(--pjh1b,none)"><sc-for list="{{ pj.hero.lines2 }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></span></h1>
         <p style="margin:calc(20px * var(--fk,1)) 0 0;font-family:Outfit;font-weight:600;font-size:var(--font-body);line-height:1.45;color:var(--text);max-width:var(--pjsubw,46ch)">{{ pj.hero.sub }}</p>
         <div data-pjtags="1" style="margin-top:auto;padding-top:24px;display:flex;flex-direction:var(--pjtagdir,row);flex-wrap:wrap;align-items:var(--pjtagai,center);gap:var(--pjtaggap,8px);width:var(--pjtagw,auto);font-family:JetBrains Mono;font-size:var(--font-meta,9px);line-height:1.5;letter-spacing:.16em;color:var(--mid)">
           <sc-for list="{{ pj.hero.tags }}" as="tg" hint-placeholder-count="4"><span style="display:inline-flex;align-items:center;gap:10px;white-space:var(--pjtagws,nowrap)">{{ tg.text }}<span style="color:var(--accent);display:var(--pjtagsep,{{ tg.sep }})">|</span></span></sc-for>
@@ -1592,20 +1601,20 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
     <div aria-hidden="true" data-ovbigclip="1" style="display:var(--ovbigclip,none);position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:inset(0 0 0 calc(40px + 3 * ((100% - 180px) / 6 + 20px) - 18px))"><span aria-hidden="true" data-ovbig2="1" style="position:absolute;left:var(--ovnumleft,-.16em);bottom:calc(80px - .06em);z-index:1;font-family:Karantina;font-weight:700;font-size:var(--ovnumfs,calc((var(--vh,100dvh) - var(--headh,76px)) * 1.05));line-height:.8;letter-spacing:-.01em;color:color-mix(in srgb, #000 80%, transparent);pointer-events:none;white-space:nowrap;animation:syIn .7s ease both" key="{{ pj.ov.cur.num }}">{{ pj.ov.cur.num }}</span></div>
     <div aria-hidden="true" data-ovfloor="1" style="display:{{ pj.ov.floorDisp }};position:absolute;left:0;right:0;bottom:0;height:calc(80px + (var(--vh,100dvh) - var(--headh,76px)) * .16);z-index:1;pointer-events:none;background:linear-gradient(180deg, rgba(58,58,58,0) 0%, rgba(58,58,58,.55) 38%, rgba(66,66,66,.88) 100%);-webkit-mask-image:linear-gradient(90deg, transparent 0%, transparent 18%, #000 62%, #000 100%);mask-image:linear-gradient(90deg, transparent 0%, transparent 18%, #000 62%, #000 100%)"><span style="position:absolute;left:0;right:0;top:38%;height:1px;background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.08) 30%, rgba(255,255,255,.08) 70%, rgba(255,255,255,0) 100%)"></span></div>
     <sc-if value="{{ pj.ov.hasProp }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="display:var(--ovpropdisp,block);position:absolute;left:calc(var(--margin,80px) + 9 * ((100% - var(--margin,80px) * 2 - var(--gutter,24px) * 11) / 12 + var(--gutter,24px)));width:calc((100% - var(--margin,80px) * 2 - var(--gutter,24px) * 11) / 12 * 2 + var(--gutter,24px));bottom:calc(80px - var(--ovnumfs,calc((var(--vh,100dvh) - var(--headh,76px)) * 1.05)) * .06);height:calc((var(--vh,100dvh) - var(--headh,76px)) * .7);z-index:3;pointer-events:none;perspective:1600px"><span style="position:absolute;left:-55%;right:-55%;bottom:-34px;height:70px;background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0,0,0,.72) 0%, rgba(0,0,0,.45) 38%, rgba(0,0,0,0) 72%);transform:translateY(calc(var(--ovp,0) * -70px));pointer-events:none"></span><span style="position:absolute;left:-90%;right:-90%;bottom:-60px;height:120px;background:linear-gradient(180deg, rgba(16,16,16,0) 0%, rgba(16,16,16,.35) 45%, rgba(16,16,16,.6) 100%);-webkit-mask:radial-gradient(ellipse 50% 60% at 50% 40%, #000 0%, #000 35%, transparent 75%);mask:radial-gradient(ellipse 50% 60% at 50% 40%, #000 0%, #000 35%, transparent 75%);pointer-events:none"></span><img data-isrc="{{ pj.ov.prop }}" alt="" decoding="async" onLoad="{{ pj.ov.propLoad }}" style="position:absolute;max-width:none;width:auto;height:calc(100% * var(--rbS,1));bottom:calc(-100% * var(--rbB,0));left:calc(50% - var(--rbC,.5) * var(--rbS,1) * var(--rbAR,.55) * (var(--vh,100dvh) - var(--headh,76px)) * .7);transform-origin:calc(var(--rbC,.5) * 100%) 100%;transform:translate3d(0, calc(var(--ovp,0) * -70px), 0) rotateY(calc(-14deg + var(--ovp,0) * 10deg)) scale(calc(1 + var(--ovp,0) * .14)) scaleX(-1);filter:drop-shadow(34px 26px 40px rgba(0,0,0,.6));will-change:transform" /></div></sc-if>
-    <div style="position:relative;z-index:2;display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));column-gap:var(--gutter,24px);padding:80px var(--margin,80px);height:100%;box-sizing:border-box;pointer-events:none">
+    <div style="position:relative;z-index:2;display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));column-gap:var(--gutter,24px);padding:var(--ebpad,80px) var(--margin,80px) 80px;height:100%;box-sizing:border-box;pointer-events:none">
       <div style="grid-column:var(--pstack,2 / 5);display:flex;flex-direction:column;pointer-events:auto">
-        <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.ov.eyebrow }}</div>
+        <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.ov.eyebrow }}</div>
         <div style="display:grid">
           <sc-for list="{{ pj.ov.cols }}" as="gh" hint-placeholder-count="0">
             <div aria-hidden="{{ gh.ariaOff }}" style="grid-area:1 / 1;display:flex;flex-direction:column;opacity:{{ gh.op }};transition:opacity .8s ease;pointer-events:none">
-              <h2 style="margin:40px 0 0;max-width:var(--ovtxtw,none);font-family:Karantina;font-weight:700;font-size:var(--h2);line-height:.92;letter-spacing:1px;color:var(--text);text-wrap:balance;text-shadow:0 3px 12px rgba(0,0,0,.5)">{{ gh.title }}</h2>
+              <h2 style="margin:var(--ttlgap,20px) 0 0;max-width:var(--ovtxtw,none);font-family:Karantina;font-weight:700;font-size:var(--h2);line-height:.92;letter-spacing:1px;color:var(--text);text-wrap:balance;text-shadow:0 3px 12px rgba(0,0,0,.5)">{{ gh.title }}</h2>
               <div data-ovnav2="1" style="display:var(--ovnav2,none);gap:6px;margin-top:24px"><sc-for list="{{ pj.ov.cols }}" as="on2" hint-placeholder-count="3"><button onClick="{{ on2.go }}" aria-label="Show {{ on2.num }}" style="background:transparent;border:none;border-bottom:2px solid {{ on2.navBd }};padding:6px 4px;font-family:JetBrains Mono;font-size:12px;letter-spacing:.14em;color:{{ on2.navFg }};cursor:pointer;transition:color .3s,border-color .3s" style-hover="color:var(--accent)">{{ on2.num }}</button></sc-for></div>
               <p style="margin:24px 0 0;max-width:var(--ovtxtw,none);font-size:var(--bodyfs,14px);line-height:1.6;color:rgba(255,255,255,.86);text-shadow:0 2px 8px rgba(0,0,0,.55)">{{ gh.short }}</p>
               <p style="display:{{ gh.moreDisp }};margin:14px 0 0;max-width:var(--ovtxtw,none);font-size:var(--bodyfs,14px);line-height:1.6;color:rgba(255,255,255,.7);text-shadow:0 2px 8px rgba(0,0,0,.55)">{{ gh.more }}</p>
             </div>
           </sc-for>
         <div key="{{ pj.ov.cur.num }}" style="grid-area:1 / 1;display:none;flex-direction:column">
-          <h2 style="margin:40px 0 0;max-width:var(--ovtxtw,none);font-family:Karantina;font-weight:700;font-size:var(--h2);line-height:.92;letter-spacing:1px;color:var(--text);text-wrap:balance;text-shadow:0 3px 12px rgba(0,0,0,.5)">{{ pj.ov.cur.title }}</h2>
+          <h2 style="margin:var(--ttlgap,20px) 0 0;max-width:var(--ovtxtw,none);font-family:Karantina;font-weight:700;font-size:var(--h2);line-height:.92;letter-spacing:1px;color:var(--text);text-wrap:balance;text-shadow:0 3px 12px rgba(0,0,0,.5)">{{ pj.ov.cur.title }}</h2>
           <p style="margin:24px 0 0;font-size:var(--bodyfs,14px);line-height:1.6;color:rgba(255,255,255,.86);text-shadow:0 2px 8px rgba(0,0,0,.55)">{{ pj.ov.cur.short }}</p>
           <p style="display:{{ pj.ov.cur.moreDisp }};margin:14px 0 0;font-size:var(--bodyfs,14px);line-height:1.6;color:rgba(255,255,255,.7);text-shadow:0 2px 8px rgba(0,0,0,.55)">{{ pj.ov.cur.more }}</p>
         </div>
@@ -1653,9 +1662,9 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
         <sc-if value="{{ pj.pr.media.isVideo }}" hint-placeholder-val="{{ false }}"><video data-lazyplay="1" data-vsrc="{{ pj.pr.media.src }}" data-vposter="{{ pj.pr.media.poster }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></sc-if><sc-if value="{{ pj.pr.media.isImg }}" hint-placeholder-val="{{ false }}"><img decoding="async" data-isrc="{{ pj.pr.media.src }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /></sc-if>
         <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,16,16,0) 55%,rgba(16,16,16,.9) 100%)"></div>
       </div>
-      <div data-pfit="1" style="grid-column:var(--pstack,8 / 12);display:flex;flex-direction:column;padding:80px 0;min-height:0;overflow:hidden">
-        <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.pr.eyebrow }}</div>
-        <h2 style="margin:calc(40px * var(--fk,1)) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.pr.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
+      <div data-pfit="1" style="grid-column:var(--pstack,8 / 12);display:flex;flex-direction:column;padding:var(--ebpad,80px) 0 80px;min-height:0;overflow:hidden">
+        <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.pr.eyebrow }}</div>
+        <h2 style="margin:var(--ttlgap,20px) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.pr.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
         <p style="margin:calc(20px * var(--fk,1)) 0 0;font-family:Outfit;font-weight:600;font-size:var(--font-body);line-height:1.45;color:var(--text)"><sc-for list="{{ pj.pr.lead }}" as="pt" hint-placeholder-count="1"><span style="color:{{ pt.color }};font-weight:{{ pt.weight }}">{{ pt.text }}</span></sc-for></p>
         <div data-prtail="1" style="margin-top:auto;padding-top:24px;display:flex;flex-direction:column">
           <sc-for list="{{ pj.pr.pairs }}" as="pr" hint-placeholder-count="2">
@@ -1743,9 +1752,9 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 
   <section data-projsec="1" data-screen-label="P4 System" data-seckey="p-system" style="position:relative;height:calc(var(--vh,100dvh) - var(--headh,76px));overflow:hidden;background:var(--bgfill,var(--ink));color:var(--text)">
     <div style="display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));column-gap:var(--gutter,24px);padding:0 var(--margin,80px);height:100%;box-sizing:border-box">
-      <div data-pfit="1" style="grid-column:var(--pstack,2 / 6);display:flex;flex-direction:column;padding:80px 0;min-height:0;overflow:clip;overflow-clip-margin:44px">
-        <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.sy.eyebrow }}</div>
-        <h2 style="margin:calc(40px * var(--fk,1)) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.sy.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
+      <div data-pfit="1" style="grid-column:var(--pstack,2 / 6);display:flex;flex-direction:column;padding:var(--ebpad,80px) 0 80px;min-height:0;overflow:clip;overflow-clip-margin:44px">
+        <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.sy.eyebrow }}</div>
+        <h2 style="margin:var(--ttlgap,20px) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.sy.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
         <p style="margin:calc(20px * var(--fk,1)) 0 0;font-family:Outfit;font-weight:600;font-size:var(--font-body);line-height:1.45;color:var(--text);white-space:pre-line"><sc-for list="{{ pj.sy.lead }}" as="pt" hint-placeholder-count="1"><span style="color:{{ pt.color }};font-weight:{{ pt.weight }}">{{ pt.text }}</span></sc-for></p>
         <ol data-syol="1" style="list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column">
           <sc-for list="{{ pj.sy.steps }}" as="st" hint-placeholder-count="4">
@@ -1875,10 +1884,10 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
   </section>
 
   <section data-projsec="1" data-pbafull="{{ pj.ba.isFull }}" data-screen-label="P5 Before After" data-seckey="p-compare" style="position:relative;height:calc(var(--vh,100dvh) - var(--headh,76px));overflow:hidden;background:var(--bgfill,var(--ink));color:var(--text)">
-    <div style="display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto;column-gap:var(--gutter,24px);padding:80px var(--margin,80px) 24px;height:100%;box-sizing:border-box">
+    <div style="display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto;column-gap:var(--gutter,24px);padding:var(--ebpad,80px) var(--margin,80px) 24px;height:100%;box-sizing:border-box">
       <div style="grid-column:var(--baTxtCol,var(--pstack,2 / 7));grid-row:var(--baHeadRow,auto);display:flex;flex-direction:column;position:relative;z-index:2">
-        <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.ba.eyebrow }}</div>
-        <h2 style="margin:calc(40px * var(--fk,1)) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.ba.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
+        <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.ba.eyebrow }}</div>
+        <h2 style="margin:var(--ttlgap,20px) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.ba.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
       </div>
       <div data-badrag="1" style="visibility:var(--badragvis,visible);grid-column:var(--baLblCol,var(--pstack,6 / 12));grid-row:var(--baLblRow,auto);align-self:var(--baLblAlign,end);transform:var(--baLblT,none);display:flex;flex-direction:column;gap:8px">
         
@@ -1926,8 +1935,8 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
     <div data-nuwrap="1">
       <div data-nuhead="1">
         <div>
-          <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.nu.eyebrow }}</div>
-          <h2 style="margin:24px 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.nu.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
+          <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.nu.eyebrow }}</div>
+          <h2 style="margin:var(--ttlgap,20px) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.nu.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
         </div>
         <p data-nunote="1">{{ pj.nu.note }}</p>
       </div>
@@ -1947,9 +1956,9 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
     <div data-exmedia="{{ pj.ex.side }}" style="position:absolute;inset:0"><sc-if value="{{ pj.ex.media.isVideo }}" hint-placeholder-val="{{ false }}"><video data-lazyplay="1" data-vsrc="{{ pj.ex.media.src }}" data-vposter="{{ pj.ex.media.poster }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></sc-if><sc-if value="{{ pj.ex.media.isImg }}" hint-placeholder-val="{{ false }}"><img decoding="async" data-isrc="{{ pj.ex.media.src }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /></sc-if></div>
     <div data-exgrad="{{ pj.ex.side }}" style="position:absolute;inset:0;background:var(--exgrad,linear-gradient(90deg,rgba(16,16,16,.96) 0%,rgba(16,16,16,.86) 34%,rgba(16,16,16,.25) 62%,rgba(16,16,16,0) 80%))"></div>
     <div style="position:relative;display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));column-gap:var(--gutter,24px);padding:0 var(--margin,80px);height:100%;box-sizing:border-box">
-      <div data-pfit="1" style="grid-column:var(--pstack,2 / 6);display:flex;flex-direction:column;padding:80px 0;min-height:0;overflow:hidden">
-        <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.ex.eyebrow }}</div>
-        <h2 style="margin:calc(40px * var(--fk,1)) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.ex.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
+      <div data-pfit="1" style="grid-column:var(--pstack,2 / 6);display:flex;flex-direction:column;padding:var(--ebpad,80px) 0 80px;min-height:0;overflow:hidden">
+        <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.ex.eyebrow }}</div>
+        <h2 style="margin:var(--ttlgap,20px) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.ex.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
         <p style="margin:calc(20px * var(--fk,1)) 0 0;font-family:Outfit;font-weight:600;font-size:var(--font-body);line-height:1.45;color:var(--text)"><sc-for list="{{ pj.ex.lead }}" as="pt" hint-placeholder-count="1"><span style="color:{{ pt.color }};font-weight:{{ pt.weight }}">{{ pt.text }}</span></sc-for></p>
         <div style="margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:14px">
           <sc-for list="{{ pj.ex.items }}" as="ex" hint-placeholder-count="4"><p style="margin:0;font-size:var(--bodyfs,14px);line-height:1.6;color:rgba(255,255,255,.76);white-space:pre-line;padding-left:18px;border-left:2px solid var(--accent)"><sc-for list="{{ ex.parts }}" as="pt" hint-placeholder-count="1"><span style="color:{{ pt.color }};font-weight:{{ pt.weight }}">{{ pt.text }}</span></sc-for></p></sc-for>
@@ -1966,9 +1975,9 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));column-gap:var(--gutter,24px);padding:0 var(--margin,80px);height:100%;box-sizing:border-box;position:relative;z-index:1">
-      <div data-pfit="1" style="grid-column:var(--pstack,2 / 6);display:flex;flex-direction:column;padding:80px 0;min-height:0;overflow:hidden">
-        <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.im.eyebrow }}</div>
-        <h2 style="margin:calc(40px * var(--fk,1)) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.im.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
+      <div data-pfit="1" style="grid-column:var(--pstack,2 / 6);display:flex;flex-direction:column;padding:var(--ebpad,80px) 0 80px;min-height:0;overflow:hidden">
+        <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.im.eyebrow }}</div>
+        <h2 style="margin:var(--ttlgap,20px) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.im.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
         <div style="margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:14px">
           <sc-for list="{{ pj.im.body }}" as="ib" hint-placeholder-count="3"><p style="margin:0;font-size:var(--bodyfs,14px);line-height:1.6;color:rgba(255,255,255,.76);white-space:pre-line"><sc-for list="{{ ib.parts }}" as="pt" hint-placeholder-count="1"><span style="color:{{ pt.color }};font-weight:{{ pt.weight }}">{{ pt.text }}</span></sc-for></p></sc-for>
         </div>
@@ -2027,9 +2036,9 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
         </button>
         <sc-if value="{{ pj.cl.hasPhoto }}" hint-placeholder-val="{{ false }}"><img data-isrc="{{ pj.cl.photo }}" alt="{{ pj.cl.name }}" loading="lazy" style="position:absolute;right:{{ pj.cl.pr }};bottom:{{ pj.cl.pb }};height:{{ pj.cl.ph }};width:auto;max-width:none;z-index:2;pointer-events:none;transform-origin:100% 100%;transition:filter .8s ease,opacity .8s ease,scale .8s ease;scale:{{ pj.cl.photoScale }};opacity:{{ pj.cl.photoOp }};filter:{{ pj.cl.photoFilter }}" /></sc-if>
       </div>
-      <div data-pfit="1" style="grid-column:var(--pstack,9 / 12);display:flex;flex-direction:column;padding:80px 0;min-height:0;overflow:hidden">
-        <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.cl.eyebrow }}</div>
-        <h2 style="margin:calc(40px * var(--fk,1)) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.cl.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
+      <div data-pfit="1" style="grid-column:var(--pstack,9 / 12);display:flex;flex-direction:column;padding:var(--ebpad,80px) 0 80px;min-height:0;overflow:hidden">
+        <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.cl.eyebrow }}</div>
+        <h2 style="margin:var(--ttlgap,20px) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.cl.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
         <div style="margin-top:calc(80px * var(--fk,1));display:flex;flex-direction:column;gap:16px">
           <sc-for list="{{ pj.cl.quote }}" as="qp" hint-placeholder-count="3"><p style="margin:0;font-family:Outfit;font-weight:500;font-size:var(--font-h3);line-height:1.5;letter-spacing:-.01em;color:var(--text)"><sc-for list="{{ qp.parts }}" as="pt" hint-placeholder-count="1"><span style="color:{{ pt.color }};font-weight:{{ pt.weight }}">{{ pt.text }}</span></sc-for></p></sc-for>
           <span aria-hidden="true" style="display:{{ pj.cl.sigDisp }};width:var(--col1,110px);height:1px;background:rgba(255,255,255,.28);margin-top:16px"></span>
@@ -2045,12 +2054,12 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 
   <section data-projsec="1" data-screen-label="P9 Outcome" data-seckey="p-outcome" style="position:relative;height:calc(var(--vh,100dvh) - var(--headh,76px));overflow:hidden;background:#010302;color:var(--text)">
     <div style="display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));column-gap:var(--gutter,24px);padding:0 var(--margin,80px);height:100%;box-sizing:border-box">
-      <div data-pfit="1" style="grid-column:var(--pstack,2 / 7);display:flex;flex-direction:column;padding:80px 0;min-height:0;overflow:hidden">
-        <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.oc.eyebrow }}</div>
-        <h2 style="margin:calc(40px * var(--fk,1)) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:var(--h1lh,1.02);letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.oc.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
+      <div data-pfit="1" style="grid-column:var(--pstack,2 / 7);display:flex;flex-direction:column;padding:var(--ebpad,80px) 0 80px;min-height:0;overflow:hidden">
+        <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.oc.eyebrow }}</div>
+        <h2 style="margin:var(--ttlgap,20px) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:var(--h1lh,1.02);letter-spacing:1px;color:var(--text)"><sc-for list="{{ pj.oc.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
         <div style="margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:14px;max-width:46ch">
           <sc-for list="{{ pj.oc.body }}" as="ob" hint-placeholder-count="3"><p style="margin:0;font-size:var(--bodyfs,14px);line-height:1.6;color:rgba(255,255,255,.76);white-space:pre-line"><sc-for list="{{ ob.parts }}" as="pt" hint-placeholder-count="1"><span style="color:{{ pt.color }};font-weight:{{ pt.weight }}">{{ pt.text }}</span></sc-for></p></sc-for>
-          <div data-ocbtns="1" style="align-self:flex-start;width:max-content;margin-top:26px;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px"><a href="#talk" data-cta="1" style="flex:0 0 auto;white-space:nowrap;background:var(--blue);color:#000;border:1.5px solid var(--blue);font-family:Outfit;font-weight:800;font-size:var(--pfbfs,13px);letter-spacing:var(--pfbls,.12em);padding:var(--pfbpad,15px 26px);border-radius:5px;text-decoration:none;transition:background .3s,color .3s,border-color .3s" style-hover="background:transparent;color:var(--accent);border-color:var(--accent)">LET'S TALK</a><button data-sharebtn="1" data-ocshare="1" onClick="{{ shareSite }}" style="flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;background:transparent;color:#fff;border:1.5px solid transparent;font-family:Outfit;font-weight:800;font-size:var(--pfbfs,13px);letter-spacing:var(--pfbls,.12em);padding:var(--pfbpad,15px 26px);border-radius:5px;cursor:pointer;transition:color .3s" style-hover="color:var(--accent)">{{ shareLabel }}<span aria-hidden="true" style="display:block;width:12px;height:12px;background:currentColor;-webkit-mask:url(./icons/right-chevron.svg) no-repeat center / contain;mask:url(./icons/right-chevron.svg) no-repeat center / contain"></span></button></div>
+          <div data-btmrow="1" data-ocbtns="1" style="align-self:flex-start;width:max-content;margin-top:26px;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px"><a href="#talk" data-cta="1" style="flex:0 0 auto;white-space:nowrap;background:var(--blue);color:#000;border:1.5px solid var(--blue);font-family:Outfit;font-weight:800;font-size:var(--pfbfs,13px);letter-spacing:var(--pfbls,.12em);padding:var(--pfbpad,15px 26px);border-radius:5px;text-decoration:none;transition:background .3s,color .3s,border-color .3s" style-hover="background:transparent;color:var(--accent);border-color:var(--accent)">LET'S TALK</a><button data-sharebtn="1" data-ocshare="1" onClick="{{ shareSite }}" style="flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;background:transparent;color:#fff;border:1.5px solid transparent;font-family:Outfit;font-weight:800;font-size:var(--pfbfs,13px);letter-spacing:var(--pfbls,.12em);padding:var(--pfbpad,15px 26px);border-radius:5px;cursor:pointer;transition:color .3s" style-hover="color:var(--accent)">{{ shareLabel }}<span aria-hidden="true" style="display:block;width:12px;height:12px;background:currentColor;-webkit-mask:url(./icons/right-chevron.svg) no-repeat center / contain;mask:url(./icons/right-chevron.svg) no-repeat center / contain"></span></button></div>
         </div>
       </div>
       <div aria-hidden="true" data-ocgrad="1" data-keepgrad="1" style="display:none;position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(1,3,2,.96) 0%,rgba(1,3,2,.75) calc(var(--ocgstop,48.8%) * .55),rgba(1,3,2,0) var(--ocgstop,48.8%))"></div>
@@ -2060,9 +2069,9 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
 
   <section data-projsec="1" data-screen-label="P10 Next project" data-seckey="p-next" style="position:relative;height:calc(var(--vh,100dvh) - var(--headh,76px));overflow:hidden;background:var(--bgfill,var(--ink));color:var(--text);background:#0b0b0b">
     <sc-if value="{{ pj.nx.media.isImg }}" hint-placeholder-val="{{ false }}"><a href="{{ pj.nx.href }}" data-nxcover="1" tabindex="-1" aria-hidden="true"><img data-isrc="{{ pj.nx.media.src }}" alt="" loading="lazy" decoding="async" /></a></sc-if>
-    <div style="position:relative;display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));column-gap:var(--gutter,24px);padding:80px var(--margin,80px);height:100%;box-sizing:border-box;pointer-events:none">
+    <div style="position:relative;display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));column-gap:var(--gutter,24px);padding:var(--ebpad,80px) var(--margin,80px) 80px;height:100%;box-sizing:border-box;pointer-events:none">
       <div style="grid-column:var(--pstack,2 / 12);display:flex;flex-direction:column;min-height:0">
-        <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.nx.eyebrow }}</div>
+        <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ pj.nx.eyebrow }}</div>
         <a href="{{ pj.nx.href }}" style="margin-top:auto;pointer-events:auto;font-family:Karantina;font-weight:700;font-size:var(--h1);line-height:var(--h1lh,1.02);letter-spacing:1px;color:var(--text);text-decoration:none;transition:color .3s" style-hover="color:var(--accent)"><sc-for list="{{ pj.nx.lines }}" as="ln" hint-placeholder-count="2"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></a>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);pointer-events:auto">
           <a href="#work" style="font-family:JetBrains Mono;font-size:var(--font-meta,11px);letter-spacing:.2em;color:rgba(255,255,255,.7)" style-hover="color:var(--accent)">← BACK TO ALL WORK</a>
@@ -2075,9 +2084,9 @@ html[data-omni-on] [data-dev="Desktop"] [data-screen-label="P1 Hero"] [data-pjta
   <sc-for list="{{ customSecs }}" as="cs" hint-placeholder-count="0">
     <section data-cussec="1" data-seckey="{{ cs.id }}" id="{{ cs.anchor }}" data-screen-label="{{ cs.name }}" style="position:relative;height:calc(var(--vh,100dvh) - var(--headh,76px));overflow:hidden;background:var(--bgfill,var(--ink));color:var(--text);border-top:1px solid var(--line)">
       <div style="display:grid;grid-template-columns:repeat(var(--pcols,12),minmax(0,1fr));column-gap:var(--gutter,24px);padding:0 var(--margin,80px);height:100%;box-sizing:border-box">
-        <div data-pfit="1" style="grid-column:var(--pstack,{{ cs.textCols }});display:flex;flex-direction:column;padding:80px 0;min-height:0;overflow:hidden">
-          <div style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ cs.eyebrow }}</div>
-          <h2 style="margin:calc(40px * var(--fk,1)) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text);text-wrap:balance"><sc-for list="{{ cs.lines }}" as="ln" hint-placeholder-count="1"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
+        <div data-pfit="1" style="grid-column:var(--pstack,{{ cs.textCols }});display:flex;flex-direction:column;padding:var(--ebpad,80px) 0 80px;min-height:0;overflow:hidden">
+          <div data-eb="1" style="font-family:JetBrains Mono;font-size:var(--ebfs,14.4px);letter-spacing:.24em;color:var(--mid);white-space:pre-line">{{ cs.eyebrow }}</div>
+          <h2 style="margin:var(--ttlgap,20px) 0 0;font-family:Karantina;font-weight:700;font-size:var(--font-h2);line-height:.92;letter-spacing:1px;color:var(--text);text-wrap:balance"><sc-for list="{{ cs.lines }}" as="ln" hint-placeholder-count="1"><span style="display:block">{{ ln.before }}<span style="color:var(--accent)">{{ ln.accent }}</span>{{ ln.after }}</span></sc-for></h2>
           <div style="margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:14px;max-width:52ch">
             <sc-for list="{{ cs.paras }}" as="cp" hint-placeholder-count="1"><p style="margin:0;font-size:var(--bodyfs,14px);line-height:1.6;color:rgba(255,255,255,.76);white-space:pre-line"><sc-for list="{{ cp.parts }}" as="pt" hint-placeholder-count="1"><span style="color:{{ pt.color }};font-weight:{{ pt.weight }}">{{ pt.text }}</span></sc-for></p></sc-for>
           </div>
@@ -3064,7 +3073,7 @@ class Component extends DCLogic {
     root.style.setProperty('--h1gapn', '0px');
     root.style.setProperty('--m2align', d === 'Desktop' ? 'center' : 'flex-start');
     root.style.setProperty('--m2justify', this.tabWide ? 'flex-start' : d === 'Desktop' ? 'center' : 'space-between');
-    root.style.setProperty('--eyebrowtop', d === 'Desktop' && !this.tabWide ? '56px' : '0px');
+    root.style.setProperty('--eyebrowtop', '0px');
     root.style.setProperty('--m2bottom', d === 'Desktop' && !this.tabWide ? '80px' : '0px');
     root.style.setProperty('--m2align', d === 'Desktop' && !this.tabWide ? 'flex-end' : 'flex-start');
     root.style.setProperty('--m2wrap', d === 'Desktop' ? 'nowrap' : 'wrap');
@@ -3074,7 +3083,7 @@ class Component extends DCLogic {
     root.style.setProperty('--h1just', 'flex-start');
     root.style.setProperty('--h1shift', '0px');
     root.style.setProperty('--ebpos', 'static');
-    root.style.setProperty('--m2top2', d === 'Desktop' && !this.tabWide ? '20px' : '0px');
+    root.style.setProperty('--m2top2', '0px');
     requestAnimationFrame(() => {
       const h1 = root.querySelector('h1');
       const body = root.querySelector('[data-bodyrise]');
@@ -4037,18 +4046,6 @@ class Component extends DCLogic {
       if (v._pfMob) { v.style.removeProperty('--pfvh'); v.style.removeProperty('--pfvmt'); v.style.translate = ''; v._pfMob = false; }
       if (this.device !== 'Tablet') { const w0 = btnPf && btnPf.querySelector('button'); if (w0) w0.style.translate = ''; if (btnPf) { btnPf.style.flexDirection = ''; btnPf.style.alignItems = ''; btnPf.style.gap = ''; } if (v._pfFit) { v.style.marginTop = ''; v._pfFit = false; if (btnPf) btnPf.style.marginTop = ''; } return; }
       if (txtPf && btnPf) btnPf.style.marginTop = (txtPf.offsetHeight + 80) + 'px';
-      // tablet: WHAT THEY SAY sits 24px above the section bottom
-      const wts = btnPf && btnPf.querySelector('button');
-      if (wts) {
-        btnPf.style.flexDirection = ''; btnPf.style.alignItems = ''; btnPf.style.gap = '';
-        const sc3 = sec.getBoundingClientRect().width / (sec.offsetWidth || 1) || 1;
-        const curT = parseFloat((wts.style.translate || '0 0').split(' ')[1]) || 0;
-        const trW = getComputedStyle(btnPf).transform;
-        const offW = trW && trW !== 'none' ? new DOMMatrix(trW).m42 * sc3 : 0;
-        const natural = (wts.getBoundingClientRect().bottom - offW) / sc3 - curT;
-        const want = (sec.getBoundingClientRect().bottom) / sc3 - 24;
-        wts.style.translate = '-27px ' + (want - natural).toFixed(1) + 'px';
-      }
       const sc = sec.getBoundingClientRect().width / (sec.offsetWidth || 1) || 1;
       const tr = getComputedStyle(v).transform;
       const off = tr && tr !== 'none' ? new DOMMatrix(tr).m42 * sc : 0;
@@ -4073,15 +4070,9 @@ class Component extends DCLogic {
           btns.style.setProperty('flex-direction', 'column-reverse', 'important');
           btns.style.setProperty('align-items', 'flex-start', 'important');
           btns.style.setProperty('margin-top', '0px', 'important');
-          const sc = pf.getBoundingClientRect().height / (pf.offsetHeight || 1) || 1;
-          const vb = (vid.getBoundingClientRect().bottom - pf.getBoundingClientRect().top) / sc - 40;
-          const bb = (btns.getBoundingClientRect().bottom - pf.getBoundingClientRect().top) / sc;
-          const cur = parseFloat(btns.style.getPropertyValue('translate').split(' ')[1]) || 0;
-          const dy = Math.round(cur + vb - bb);
-          if (Math.abs(vb - bb) > 0.5) btns.style.setProperty('translate', '0 ' + dy + 'px', 'important');
           btns._pfM = true;
         } else if (btns._pfM) {
-          ['flex-direction', 'align-items', 'margin-top', 'translate'].forEach((k) => btns.style.removeProperty(k));
+          ['flex-direction', 'align-items', 'margin-top'].forEach((k) => btns.style.removeProperty(k));
           btns._pfM = false;
         }
       }
@@ -4107,11 +4098,11 @@ class Component extends DCLogic {
         tk.querySelectorAll('[data-ctq]').forEach((p) => { ['position', 'width', 'left', 'top', 'textAlign', 'margin'].forEach((k) => { p.style[k] = ''; }); p.removeAttribute('data-ctq'); });
         if (tk.querySelector('[data-talkbtns]') && tk.querySelector('[data-talkbtns]').style.position) undoTab();
         V('--talkh', 'calc(var(--vh,100dvh) - var(--headh,76px))'); V('--talkov', 'hidden'); V('--talkpad', '0'); V('--talkgh', '100%');
-        V('--talkai', 'center'); V('--talkcolpad', (this.ebTop ?? 80) + 'px 0 80px calc(var(--col1,110px) + var(--gutter,24px))'); V('--talkhmb', '0px'); V('--talkpm', '40px 0 auto'); V('--talkws', 'nowrap'); V('--talklws', 'pre');
+        V('--talkai', 'center'); V('--talkcolpad', this.ebTop + 'px 0 ' + this.btnGap + 'px calc(var(--col1,110px) + var(--gutter,24px))'); V('--talkhmb', '0px'); V('--talkpm', '40px 0 auto'); V('--talkws', 'nowrap'); V('--talklws', 'pre');
         const col = tk.querySelector('[data-talkcol]'), body = tk.querySelector('[data-talkbody]'), btn = col && col.querySelector('a');
         if (col && body && btn) {
-          const hmt = parseFloat(tk.style.getPropertyValue('--talkhmt')) || 24;
-          const avail = col.clientHeight - (this.ebTop ?? 80) - 80 - eb.offsetHeight - hmt - body.offsetHeight - 40 - btn.offsetHeight - 40;
+          const hmt = parseFloat(getComputedStyle(h2).marginTop) || 0;
+          const avail = col.clientHeight - this.ebTop - this.btnGap - eb.offsetHeight - hmt - body.offsetHeight - 40 - btn.offsetHeight - 40;
           const wMax = col.clientWidth - (parseFloat(getComputedStyle(col).paddingLeft) || 0);
           let lo = 40, hi = 400;
           for (let k = 0; k < 16; k++) {
@@ -4196,13 +4187,6 @@ class Component extends DCLogic {
           }
         }
       }
-      const target = eb.getBoundingClientRect().bottom - tk.getBoundingClientRect().top + (this.device === 'Mobile' ? 20 : 40) * ((tk.getBoundingClientRect().height / (tk.offsetHeight || 1)) || 1);
-      const tr = document.createRange(); tr.selectNodeContents(h2.querySelector('span') || h2);
-      const cur = tr.getBoundingClientRect().top - tk.getBoundingClientRect().top;
-      const sc = tk.getBoundingClientRect().height / (tk.offsetHeight || 1) || 1;
-      const now = parseFloat(tk.style.getPropertyValue('--talkhmt')) || 24;
-      const next = Math.max(8, Math.round(now + (target - cur) / sc));
-      if (Math.abs(next - now) >= 1) tk.style.setProperty('--talkhmt', next + 'px');
     };
     this._baCopyFit = () => { const root = this.rootRef.current; if (!root) return; const sec = root.querySelector('[data-screen-label="P5 Before After"]'); const c = sec && sec.querySelector('[data-bacopy]'); const h = sec && sec.querySelector('h2'); if (!c || !h) return; if (this.device !== 'Desktop') { root.style.removeProperty('--baCopyMt'); return; } const grid = c.parentElement.getBoundingClientRect(); const pad = parseFloat(getComputedStyle(c.parentElement).paddingTop) || 0; const sc = (sec.getBoundingClientRect().width / sec.offsetWidth) || 1; const want = Math.round((h.getBoundingClientRect().bottom - grid.top) / sc - pad + 20); const cur = parseFloat(root.style.getPropertyValue('--baCopyMt')) || 0; if (Math.abs(cur - want) > 0.5) root.style.setProperty('--baCopyMt', want + 'px'); };
     this._clSlT = setInterval(() => { if (this.isProjectView && !document.hidden && this._clSlN > 1 && this._secIn('P8 Client')) this.setState({ pjClSl: ((this.state.pjClSl || 0) + 1) % this._clSlN }); }, 4000);
@@ -4220,7 +4204,7 @@ class Component extends DCLogic {
     this._fitTick = () => {
       this._baCopyFit && this._baCopyFit();
       this._ctCols && this._ctCols();
-      this._fitMore(); this._fitSvVid(); this._fitTsPopImg && this._fitTsPopImg(); this._fitTalk(); this.pjFit(); this._introLayout();
+      this.rhythm(); this._fitMore(); this._fitSvVid(); this._fitTsPopImg && this._fitTsPopImg(); this._fitTalk(); this.pjFit(); this.rhythm(); this._introLayout();
       this._syncSecNav();
       if (this.isProjectView && !this.state.pjHeroHint) {
         const hs0 = this.rootRef.current && this.rootRef.current.querySelector('[data-screen-label="P1 Hero"]');
@@ -5280,9 +5264,56 @@ class Component extends DCLogic {
   // a tablet held sideways: the desktop design in full width
   get tabWide() { return typeof window !== 'undefined' && this.device === 'Desktop' && window.innerWidth <= (this.touch ? 1400 : 1024); }
   // DG OMNI's strip at the bottom of the screen (omni/omni-look.js): sections are laid out above it. On phones the strip is the contact bar, which sections already allow for.
-  // the owner's rule: the eyebrow's letters sit as far below the header as the text sits from the screen's sides.
-  // Returns the top padding that does it (the line box starts a little above the letters), or null where the rule is not on yet.
-  get ebTop() { return this.isProjectView ? null : this.tabWide ? 20 : this.device !== 'Desktop' ? this.gridM.m - 4 : null; }
+  // THE OWNER'S STANDING RULE, for every section of every page, future ones included (kept by rhythm(), checked by tests/rhythm.mjs):
+  // the eyebrow's letters start ebGap below the header, the title's letters TITLE_GAP below the eyebrow, and the bottom of LET'S TALK is BTN_GAP above the section's bottom.
+  // A new section only needs data-eb="1" on its eyebrow and data-btmrow="1" on its row of buttons.
+  get ebGap() { return this.tabWide ? 60 : this.device !== 'Desktop' ? this.gridM.m : window.innerHeight <= 740 ? 44 : 84; }
+  get ebTop() { return this.ebGap - 4; } // as a top padding: the line box starts a little above the letters
+  get btnGap() { return this.device === 'Desktop' && window.innerHeight <= 740 ? 72 : 100; } // a low window or a small tablet held sideways has no room for more
+  // where the letters of a line start and end inside its line box, from the font itself
+  _inkOf(el, cs) {
+    const M = this._inkM = this._inkM || {}, key = cs.fontWeight + '|' + cs.fontFamily;
+    let m = M[key];
+    if (!m) {
+      const c = this._inkC = this._inkC || document.createElement('canvas').getContext('2d');
+      c.font = cs.fontWeight + ' 100px ' + cs.fontFamily; const t = c.measureText('H');
+      m = { a: t.fontBoundingBoxAscent / 100, d: t.fontBoundingBoxDescent / 100, cap: t.actualBoundingBoxAscent / 100 };
+      if (document.fonts && document.fonts.status === 'loaded' && document.fonts.check(c.font)) M[key] = m;
+    }
+    const fs = parseFloat(cs.fontSize) || 16, lh = parseFloat(cs.lineHeight) || (m.a + m.d) * fs, half = (lh - (m.a + m.d) * fs) / 2;
+    return { top: half + (m.a - m.cap) * fs, bottom: half + m.d * fs };
+  }
+  rhythm() {
+    const root = this.rootRef.current; if (!root) return;
+    const TITLE_GAP = 31, TEXT_GAP = 80;
+    const top = (el) => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop + (e === el ? 0 : e.clientTop); return y; }; // layout position: entrance movements don't count
+    const px = (v) => Math.round(v * 2) / 2;
+    root.querySelectorAll('[data-homesec],[data-projsec]').forEach((sec) => {
+      if (!sec.offsetHeight) return;
+      const eb = [...sec.querySelectorAll('[data-eb]')].find((e) => e.offsetHeight);
+      if (eb) {
+        const ei = this._inkOf(eb, getComputedStyle(eb));
+        // the client section on a phone or an upright tablet: the picture comes first and the text stands on the bottom
+        if (!(this.device !== 'Desktop' && sec.dataset.screenLabel === 'P8 Client')) {
+          const d = this.ebGap - (top(eb) - top(sec) + ei.top);
+          if (Math.abs(d) >= .75) eb.style.setProperty('margin-top', px((parseFloat(getComputedStyle(eb).marginTop) || 0) + d) + 'px', 'important');
+        }
+        const hs = [...sec.querySelectorAll('h1,h2')].filter((h) => h.offsetHeight && (eb.compareDocumentPosition(h) & 4)), T = hs[0];
+        if (T) hs.filter((h) => h === T || (h.parentElement !== T.parentElement && h.parentElement.parentElement === T.parentElement.parentElement)).forEach((h) => { // titles that take turns in one place
+          const d = TITLE_GAP - (top(h) + this._inkOf(h, getComputedStyle(h)).top - (top(eb) + eb.offsetHeight - ei.bottom));
+          if (Math.abs(d) >= .75) h.style.setProperty('margin-top', px((parseFloat(getComputedStyle(h).marginTop) || 0) + d) + 'px', 'important');
+        });
+      }
+      const row = [...sec.querySelectorAll('[data-btmrow]')].find((e) => e.offsetHeight), btn = row && row.querySelector('a');
+      if (btn) {
+        const shift = (el, d) => { if (Math.abs(d) < .75) return; el.style.setProperty('top', px((parseFloat(el.style.top) || 0) + d) + 'px', 'important'); };
+        shift(row, top(sec) + sec.offsetHeight - this.btnGap - (top(btn) + btn.offsetHeight));
+        // the text above the button goes down with it, but never over its title
+        const tx = sec.querySelector('[data-btmtext]');
+        if (tx) shift(tx, this.device === 'Mobile' ? -(parseFloat(tx.style.top) || 0) : Math.max(-(parseFloat(tx.style.top) || 0), top(btn) - TEXT_GAP - (top(tx) + tx.offsetHeight)));
+      }
+    });
+  }
   get dockH() { return this.phoneWide ? 0 : this.device === 'Mobile' ? 26 : 40; } // on phones only the hill around the microphone: the bar itself is --stickyh
   get stageH() { return window.innerHeight - this.dockH; }
   get phoneWide() { return typeof window !== 'undefined' && window.innerWidth > 560 && window.innerWidth <= 1024 && window.innerHeight <= 480 && this.sideways; }
@@ -7080,7 +7111,7 @@ class Component extends DCLogic {
     const set = (el, k, v) => el && el.style.setProperty(k, v, 'important');
     const md = tk.querySelector('[data-ctmedia]'), gr = tk.querySelector('[data-talkgrad]'), col = tk.querySelector('[data-talkcol]'), bd = tk.querySelector('[data-talkbody]'), bb = tk.querySelector('[data-talkbtns]');
     const G = this.gridM;
-    V('--talkh', 'calc(var(--vh,100dvh) - var(--headh,76px))'); V('--talkov', 'hidden'); V('--talkgh', '100%'); const eT = this.ebTop ?? 40; V('--talkpad', eT + 'px 0 80px');
+    V('--talkh', 'calc(var(--vh,100dvh) - var(--headh,76px))'); V('--talkov', 'hidden'); V('--talkgh', '100%'); const eT = this.ebTop; V('--talkpad', eT + 'px 0 80px');
     const H = tk.offsetHeight;
     // video: full section height, square, pinned right (left part may run off-screen), under the text
     const vH = this.device === 'Mobile' ? H - 60 : H;
@@ -7091,10 +7122,10 @@ class Component extends DCLogic {
     set(col, 'position', 'relative'); set(col, 'z-index', '2'); set(col, 'margin-left', '0px'); set(col, 'width', Math.round(tc * G.cw + (tc - 1) * G.g) + 'px'); set(col, 'max-width', Math.round(tc * G.cw + (tc - 1) * G.g) + 'px'); if (!col.style.getPropertyValue('padding')) set(col, 'padding', '80px 0');
     set(col, 'align-self', 'stretch'); set(col, 'justify-content', 'flex-start');
     { const gp = col.parentElement; set(gp, 'padding-top', '0px'); set(gp, 'align-items', 'stretch'); set(gp, 'align-content', 'stretch'); }
-    set(h2, 'font-size', M ? 'var(--font-h2)' : 'calc(var(--h1) * .72)'); set(h2, 'margin', (M ? 35 : 40) + 'px 0 0'); set(h2, 'max-width', 'none');
+    set(h2, 'font-size', M ? 'var(--font-h2)' : 'calc(var(--h1) * .72)'); set(h2, 'margin-bottom', '0px'); set(h2, 'max-width', 'none');
     h2.querySelectorAll(':scope > span').forEach((sp) => sp.style.setProperty('white-space', 'pre-wrap', 'important'));
     set(bd, 'margin', (M ? 35 : 40) + 'px 0 0'); set(bd, 'max-width', 'none'); set(bd, 'width', 'auto');
-    if (bb) { ['position', 'left', 'top'].forEach((k) => bb.style.removeProperty(k)); set(bb, 'margin', (M ? 35 : 40) + 'px 0 0'); { const low = M; set(bb, 'flex-direction', low ? 'row' : 'column'); set(bb, 'flex-wrap', 'nowrap'); set(bb, 'align-items', low ? 'center' : 'flex-start'); } set(bb, 'gap', '16px'); if (false) { set(bb, 'width', 'max-content'); set(bb, 'align-items', 'center');
+    if (bb) { ['position', 'left', 'top'].forEach((k) => bb.style.removeProperty(k)); set(bb, 'margin', (M ? 35 : 40) + 'px 0 0'); set(bb, 'flex-direction', 'row'); set(bb, 'flex-wrap', 'nowrap'); set(bb, 'align-items', 'center'); set(bb, 'width', 'max-content'); set(bb, 'gap', '16px'); if (false) { set(bb, 'width', 'max-content'); set(bb, 'align-items', 'center');
       // both buttons use exactly the WHY HIRE ME mobile button box: same font, tracking, padding, line height, border
       this._talkBtnReset(tk);
       const lt = bb.querySelector('a'), sh = bb.querySelector('[data-sharebtn]');
@@ -7102,18 +7133,7 @@ class Component extends DCLogic {
       if (sh) { sh.querySelectorAll('br,[data-wtsarr],img,svg').forEach((ic) => ic.style.setProperty('display', 'none', 'important')); }
     } else {
       this._talkBtnReset(tk);
-      // tablet: centre SHARE THIS under LET'S TALK without moving LET'S TALK
-      const lt = bb.querySelector('a'), sh = bb.querySelector('[data-sharebtn]');
-      if (lt && sh) { const dx = (lt.offsetWidth - sh.offsetWidth) / 2; sh.style.setProperty('margin-left', Math.round(dx) + 'px', 'important'); }
     } }
-    { const sc = tk.getBoundingClientRect().height / (tk.offsetHeight || 1) || 1; const top = (eb.getBoundingClientRect().top - tk.getBoundingClientRect().top) / sc; const cur = parseFloat(col.style.getPropertyValue('padding-top')) || 0; const want = Math.max(0, Math.round(cur + eT - top)); if (Math.abs(top - eT) > 0.5) set(col, 'padding', want + 'px 0 80px'); }
-    if (M) {
-      set(eb, 'max-width', Math.round(3 * G.cw + 2 * G.g) + 'px');
-      const sc2 = tk.getBoundingClientRect().height / (tk.offsetHeight || 1) || 1;
-      const top2 = (eb.getBoundingClientRect().top - tk.getBoundingClientRect().top) / sc2;
-      const curT = parseFloat(col.style.getPropertyValue('translate').split(' ')[1]) || 0;
-      if (Math.abs(top2 - eT) > 0.5) col.style.setProperty('translate', '0 ' + Math.round(curT + eT - top2) + 'px', 'important');
-    } else col.style.removeProperty('translate');
     if (M) { const vol = tk.querySelector('[data-ctvol]'); if (vol) { vol.style.setProperty('bottom', 'auto', 'important'); vol.style.setProperty('top', '20px', 'important'); vol.style.setProperty('right', '60px', 'important'); } }
     tk._oc = true;
   }
@@ -7122,7 +7142,7 @@ class Component extends DCLogic {
     if (md) ['position', 'top', 'right', 'left', 'width', 'height', 'max-height', 'aspect-ratio', 'margin', 'z-index', 'border-radius'].forEach((k) => md.style.removeProperty(k));
     if (gr) gr.style.removeProperty('display');
     if (col) { ['position', 'z-index', 'margin-left', 'width', 'max-width', 'padding', 'align-self', 'justify-content', 'translate'].forEach((k) => col.style.removeProperty(k)); ['padding-top', 'align-items', 'align-content'].forEach((k) => col.parentElement.style.removeProperty(k)); }
-    if (h2) { ['font-size', 'margin', 'max-width'].forEach((k) => h2.style.removeProperty(k)); h2.querySelectorAll(':scope > span').forEach((sp) => sp.style.removeProperty('white-space')); }
+    if (h2) { ['font-size', 'margin-bottom', 'max-width'].forEach((k) => h2.style.removeProperty(k)); h2.querySelectorAll(':scope > span').forEach((sp) => sp.style.removeProperty('white-space')); }
     if (bd) ['margin', 'max-width', 'width'].forEach((k) => bd.style.removeProperty(k));
     if (bb) { ['margin', 'flex-direction', 'align-items', 'gap', 'flex-wrap', 'width'].forEach((k) => bb.style.removeProperty(k)); const sh0 = bb.querySelector('[data-sharebtn]'); if (sh0) { ['padding', 'padding-top', 'padding-bottom', 'height', 'line-height', 'font-size', 'letter-spacing', 'box-sizing', 'display', 'align-items', 'justify-content'].forEach((k) => sh0.style.removeProperty(k)); sh0.querySelectorAll('img,svg').forEach((ic) => ic.style.removeProperty('display')); } }
     tk._oc = false;
@@ -7351,43 +7371,15 @@ class Component extends DCLogic {
         }
       }
     }
-    // mobile: headline 20px under the eyebrow, first text 20px under the headline (same as the home page)
+    // mobile: first text 20px under the headline (same as the home page)
     root.querySelectorAll('[data-projsec] h1, [data-projsec] h2').forEach((h) => {
       const nx = h.nextElementSibling && h.nextElementSibling.tagName === 'P' ? h.nextElementSibling : null;
       if (this.device === 'Mobile') {
-        h.style.setProperty('margin-top', '20px', 'important');
         if (nx) nx.style.setProperty('margin-top', '20px', 'important');
         h._mobGap = true;
       } else if (h._mobGap) {
-        h.style.removeProperty('margin-top');
         if (nx) nx.style.removeProperty('margin-top');
         h._mobGap = false;
-      }
-    });
-    // mobile: every project section's eyebrow starts 40px below the section top
-    let ebTarget = 40;
-    if (this.device === 'Tablet') {
-      const hs = root.querySelector('[data-screen-label="P1 Hero"]'); const he = hs && hs.querySelector('[style*="--ebfs"]');
-      if (hs && he && hs.offsetHeight) { const k = hs.getBoundingClientRect().height / hs.offsetHeight || 1; ebTarget = Math.round((he.getBoundingClientRect().top - hs.getBoundingClientRect().top) / k); }
-    }
-    root.querySelectorAll('[data-projsec]').forEach((sec) => {
-      if (this.device === 'Tablet' && sec.getAttribute('data-screen-label') === 'P1 Hero') return;
-      const eb = sec.querySelector('[style*="--ebfs"]');
-      if (!eb) return;
-      let host = null, el = eb.parentElement;
-      while (el && el !== sec) { if (el._ebPad != null || parseFloat(getComputedStyle(el).paddingTop) >= 40) { host = el; break; } el = el.parentElement; }
-      if (!host) return;
-      if (this.device === 'Mobile' || this.device === 'Tablet') {
-        if (host._ebPad == null) host._ebPad = host.style.getPropertyValue('padding-top') || '';
-        const sc = sec.getBoundingClientRect().height / (sec.offsetHeight || 1) || 1;
-        const top = (eb.getBoundingClientRect().top - sec.getBoundingClientRect().top) / sc;
-        const cur = parseFloat(getComputedStyle(host).paddingTop) || 0;
-        const want = Math.max(0, Math.round(cur + ebTarget - top));
-        if (Math.abs(top - ebTarget) > 0.5) host.style.setProperty('padding-top', want + 'px', 'important');
-      } else if (host._ebPad != null) {
-        host.style.removeProperty('padding-top');
-        if (host._ebPad) host.style.setProperty('padding-top', host._ebPad);
-        host._ebPad = null;
       }
     });
     {
@@ -7530,7 +7522,7 @@ class Component extends DCLogic {
       if (md && col) {
         if (this.device === 'Mobile') {
           col.style.setProperty('height', 'calc(100% - 80px)', 'important');
-          col.style.setProperty('padding', '40px 0 0', 'important');
+          col.style.setProperty('padding', 'var(--ebpad,40px) 0 0', 'important');
           col.style.setProperty('overflow', 'visible', 'important');
           const tail = col.querySelector('[data-prtail]'); if (tail) tail.style.setProperty('display', 'none', 'important');
           md.style.setProperty('display', 'none', 'important');
@@ -7553,7 +7545,7 @@ class Component extends DCLogic {
       const cs = getComputedStyle(col);
       let h = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
       if (cs.display === 'grid') { let h2 = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0); Array.from(col.children).forEach((ch) => { const c = getComputedStyle(ch); if (c.position === 'absolute' || c.display === 'none') return; const inner = ch.firstElementChild && ch.firstElementChild.firstElementChild; const hh = Math.max(ch.offsetHeight, ch.scrollHeight, inner ? inner.offsetHeight : 0); h2 += hh + (parseFloat(c.marginTop) || 0) + (parseFloat(c.marginBottom) || 0); }); return h2; }
-      Array.from(col.children).forEach((ch) => { const c = getComputedStyle(ch); if (c.display === 'none') return; h += ch.offsetHeight + (c.marginTop === 'auto' ? 0 : (parseFloat(c.marginTop) || 0)) + (parseFloat(c.marginBottom) || 0); });
+      Array.from(col.children).forEach((ch) => { const c = getComputedStyle(ch); if (c.display === 'none') return; h += ch.offsetHeight * (parseFloat(c.zoom) || 1) + (c.marginTop === 'auto' ? 0 : (parseFloat(c.marginTop) || 0)) + (parseFloat(c.marginBottom) || 0); });
       return h;
     };
     root.querySelectorAll('[data-projsec] [data-pfit]').forEach((col) => {
@@ -8148,11 +8140,12 @@ class Component extends DCLogic {
       bx2.style.maxHeight = '';
       bx2.style.transform = '';
     }
-    root.style.setProperty('--sectop', this.ebTop != null ? this.ebTop + 'px' : d === 'Tablet' ? '80px' : d === 'Desktop' ? '24px' : '40px');
-    root.style.setProperty('--sectop2', this.ebTop != null ? this.ebTop + 'px' : d === 'Mobile' ? '40px' : '80px');
+    root.style.setProperty('--ebpad', this.ebTop + 'px'); root.style.setProperty('--btngap', this.btnGap + 'px');
+    root.style.setProperty('--sectop', this.ebTop + 'px');
+    root.style.setProperty('--sectop2', this.ebTop + 'px');
     root.style.setProperty('--learndisp', d === 'Desktop' ? 'inline-flex' : 'none');
     root.style.setProperty('--tspoph', d === 'Desktop' ? '119.36%' : '115%');
-    const pfTop = this.ebTop != null ? this.ebTop : d === 'Mobile' ? 40 : this.stageH < 600 ? 56 : 80; // a low laptop window: the button stays clear of OMNI's hill
+    const pfTop = this.ebTop;
     root.style.setProperty('--pftop', pfTop + 'px');
     root.style.setProperty('--pfgap', d === 'Desktop' ? 'clamp(32px,4vw,80px)' : '0px');
     root.style.setProperty('--pfcoldisp', d === 'Desktop' ? 'block' : 'contents');
@@ -8181,12 +8174,12 @@ class Component extends DCLogic {
     const pfMob = [['--pfgrid', 'repeat(6, minmax(0,1fr))'], ['--pfcgap', 'var(--gutter,16px)'], ['--pffull', '1 / -1'], ['--pftcol', '1 / 6'], ['--pftrow', '3'], ['--pftalign', 'start'], ['--pftm', '0 0 40px'], ['--pftmax', 'none'], ['--pfbcol', '1 / -1'], ['--pfbrow', '4'], ['--pfbalign', 'end'], ['--pfvcol', '2 / -1'], ['--pfvrow', '4']];
     if (pfM) pfMob.forEach(([k, v]) => root.style.setProperty(k, v));
     else if (!pfT) pfMob.forEach(([k]) => root.style.removeProperty(k));
-    if (!pfM) [['--pfgrid', 'repeat(6, minmax(0,1fr))'], ['--pfcgap', 'var(--gutter,20px)'], ['--pffull', '1 / -1'], ['--pfvcol', '3 / -1'], ['--pfvrow', '3 / span 2'], ['--pftcol', '1 / 3'], ['--pftrow', '3'], ['--pftalign', 'start'], ['--pftm', '0'], ['--pftmax', 'none'], ['--pfbrow', '3'], ['--pfbalign', 'start']].forEach(([k, v]) => { if (pfT) root.style.setProperty(k, v); else root.style.removeProperty(k); });
+    if (!pfM) [['--pfgrid', 'repeat(6, minmax(0,1fr))'], ['--pfcgap', 'var(--gutter,20px)'], ['--pffull', '1 / -1'], ['--pfvcol', '3 / -1'], ['--pfvrow', '3 / span 2'], ['--pftcol', '1 / 3'], ['--pftrow', '3'], ['--pftalign', 'start'], ['--pftm', '0'], ['--pftmax', 'none'], ['--pfbcol', '1 / 5'], ['--pfbrow', '3'], ['--pfbalign', 'start']].forEach(([k, v]) => { if (pfT) root.style.setProperty(k, v); else root.style.removeProperty(k); });
     root.style.setProperty('--pfvmt', '0px');
     root.style.setProperty('--pfbls', pfM ? '.14em' : '.12em');
     root.style.setProperty('--pfbpad', pfM ? '10px 16.5px' : '15px 26px');
     root.style.setProperty('--pfalign', d === 'Desktop' ? 'start' : 'center');
-    root.style.setProperty('--tstop', d === 'Mobile' || this.ebTop != null ? 'var(--sectop2,80px)' : '80px');
+    root.style.setProperty('--tstop', 'var(--sectop2,80px)');
     root.style.setProperty('--tsqfs', d === 'Desktop' ? '24vw' : '70vw');
     root.style.setProperty('--tspopnai', 'stretch');
     root.style.setProperty('--tspopnta', 'left');
@@ -8500,7 +8493,7 @@ class Component extends DCLogic {
           }
           return { before: t.titleBefore, accent: t.titleAccent, after: t.titleAfter, dot: '', gap: i === 0 ? '0px' : i === 1 ? 'var(--h1gap1,0px)' : 'var(--h1gapn,0px)' };
         });
-        const eyebrow = this.device === 'Desktop' && !this.tabWide ? String(sc.eyebrow || '').replace(/\.\s+/g, '.\n') : (sc.eyebrow || '');
+        const eyebrow = sc.eyebrow || ''; // one line everywhere, so the title starts where every other title does
         return { eyebrow, lines, paras: paras.map((t) => ({ parts: this.richParts(t) })), ...this.splitTitle(sc.headline, sc.accent) };
       })(),
       vcardHref: 'data:text/vcard;charset=utf-8,' + encodeURIComponent(

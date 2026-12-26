@@ -2,6 +2,7 @@
 // 1. the service cards are 1:1, their size follows the screen's height, and they stay above the bottom bar
 // 2. the longest text of the six services sets the room for all: the pictures never move between services and, on tablet, start 32px below it
 // 3. the eyebrow's letters sit as far below the header as the text sits from the side of the screen
+// 4. on a tablet, upright and sideways, a service with more than one card always shows part of the next one, and swiping reaches the last one in full
 // Run: node tests/services-cards.mjs   (REACT_DIR=<node_modules> serves React from disk where unpkg is not reachable)
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -49,6 +50,31 @@ for (const [name, w, bar, heights] of [['tablet', 834, 40, [1001, 1042, 1092]], 
     if (name === 'tablet' && Math.abs(tops[0] - Math.max(...ends) - 32) > 1.5) bad.push(`${name} ${w}x${h}: pictures start ${(tops[0] - Math.max(...ends)).toFixed(1)}px below the longest text, not 32`);
     await page.context().close();
   }
+}
+for (const [w, h] of [[834, 1042], [834, 1170], [1024, 1342], [1112, 764], [1180, 820], [1024, 660]]) {
+  const page = await (await browser.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true })).newPage();
+  if (process.env.REACT_DIR) await page.route('**://unpkg.com/**', (r) => { const n = r.request().url().includes('react-dom') ? 'react-dom' : 'react'; return r.fulfill({ path: `${process.env.REACT_DIR}/${n}/umd/${n}.production.min.js`, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }); });
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#services [data-svstrip]', { state: 'attached' });
+  await page.waitForTimeout(3500);
+  const tabs = await page.locator('#services [data-tab]').count();
+  let many = 0;
+  for (let t = 0; t < tabs; t++) {
+    await page.evaluate((t) => document.querySelectorAll('#services [data-tab]')[t].click(), t);
+    await page.waitForTimeout(900);
+    const cards = () => page.evaluate(() => [...document.querySelector('#services [data-svstrip]').children].map((c) => c.getBoundingClientRect()).map((c) => [c.left, c.right, c.width, c.height]));
+    const c = await cards(), at = `tablet ${w}x${h} tab ${t + 1}`;
+    c.forEach((x, i) => { if (!x[2] || Math.abs(x[2] - x[3]) > 1) bad.push(`${at}: card ${i + 1} is ${x[2]}x${x[3]}, not 1:1`); });
+    if (c.length < 2) continue;
+    many++;
+    if (w - c[1][0] < 60) bad.push(`${at}: only ${Math.round(w - c[1][0])}px of the next card show`);
+    await page.evaluate(() => { const s = document.querySelector('#services [data-svstrip]'); s.scrollTo({ left: 1e5, behavior: 'instant' }); });
+    await page.waitForTimeout(700);
+    const e = (await cards()).pop();
+    if (e[0] < 0 || e[1] > w) bad.push(`${at}: the last card cannot be reached in full`);
+  }
+  if (!many) bad.push(`tablet ${w}x${h}: no service with more than one card to check`);
+  await page.context().close();
 }
 await browser.close(); server.close();
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }

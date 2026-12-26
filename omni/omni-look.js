@@ -78,7 +78,7 @@ button { margin: 0; padding: 0; border: 0; background: none; font: inherit; colo
 svg { display: block; }
 p { margin: 0; }
 .iv-root, .iv-dock, .iv-say {
-  --iv-inset: 80px;
+  --iv-inset: 40px;
   --iv-mid: 50dvh; /* the waveform's centre line */
   --iv-gap: 40px;
   --iv-wave-h: clamp(88px, 18dvh, 176px);

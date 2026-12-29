@@ -1,16 +1,20 @@
 // ElevenLabs, with the same models, settings and voice as DG OMNI in DG Work Hub. The key never leaves the server.
 const API = 'https://api.elevenlabs.io';
 const VOICE_ID = process.env.OMNI_VOICE_ID || 'pFZP5JQG7iQjIQuC4Bku'; // "Lily"
+const HEBREW_VOICE_ID = process.env.OMNI_HEBREW_VOICE_ID || 'MEuFCMd6dNJqQaLoEa8r'; // "Dalit": every Hebrew reply (owner, Dec 29 2026)
 export const MAX_SPEAK_CHARS = 600;
 export const SAMPLE_RATE = 24000;
 
 export async function speech(text, lang, signal) {
-  const r = await fetch(`${API}/v1/text-to-speech/${encodeURIComponent(VOICE_ID)}/stream?output_format=pcm_${SAMPLE_RATE}`, {
+  const say = (voice) => fetch(`${API}/v1/text-to-speech/${encodeURIComponent(voice)}/stream?output_format=pcm_${SAMPLE_RATE}`, {
     method: 'POST',
     headers: { 'xi-api-key': process.env.ELEVENLABS_API_KEY, 'content-type': 'application/json', accept: 'audio/pcm' },
     body: JSON.stringify({ text, model_id: 'eleven_v4_turbo', language_code: lang, voice_settings: { stability: 0.5, similarity_boost: 0.75, speed: 1 } }),
     signal,
   });
+  let r = await say(lang === 'he' ? HEBREW_VOICE_ID : VOICE_ID);
+  // Refused because of the voice itself (not found, not on this plan): the other voice answers.
+  if (lang === 'he' && [400, 402, 403, 404, 422].includes(r.status)) { console.error(`[omni] Hebrew voice refused: ${r.status}`); r = await say(VOICE_ID); }
   if (!r.ok || !r.body) { console.error(`[omni] speech refused: ${r.status}`); return null; }
   return r.body;
 }
